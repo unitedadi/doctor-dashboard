@@ -1597,7 +1597,10 @@ function PrescribeView({
           items,
           ...(isAmendMode ? { reason: amendReason.trim() } : {}),
         };
-      if (!isQuickWlpMode && !initialRefillRequestId && !initialConsultationId && !isAmendMode) {
+      // An expired membership must not route a clinician's follow-up into care-plan eligibility.
+      if (!isQuickWlpMode && !initialRefillRequestId && !isAmendMode && (
+        !initialConsultationId || (patientChart?.program?.subscription_status || patient.subscriptionStatus) === "EXPIRED"
+      )) {
         payload.issue_mode = "DIRECT";
         const request = JSON.stringify({ endpoint, payload });
         if (prescriptionAttempt.current?.request !== request) {

@@ -133,6 +133,7 @@ test("expired WLP chart preserves clinical history from the chart response", asy
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const requests = [];
     const prescriptions = [];
+    let membershipStatus = "EXPIRED";
     const errors = [];
     await context.route("**/*", async (route) => {
       const request = route.request();
@@ -144,12 +145,14 @@ test("expired WLP chart preserves clinical history from the chart response", asy
         prescriptions.push(request.postDataJSON());
         return route.fulfill(prescriptions.length === 1
           ? { status: 503, json: { error: 'synthetic_retry' } }
+          : prescriptions.length === 3
+            ? { status: 503, json: { error: 'synthetic_expired_retry' } }
           : { status: 201, json: { prescription_checkout: { created: true, prescription_id: 'synthetic-rx' }, checkout_url: 'https://example.test/prescription' } });
       }
       if (request.method() !== "GET") return route.abort();
       if (url.pathname.endsWith('/prescribable-patients')) return route.fulfill({ json: { patients: [{
         patient_id: 'expired-wlp-test', customer_id: 'synthetic-customer', name: 'Synthetic Member',
-        track_key: 'weight-loss', doctor_id: 'doctor_sami_dev', subscription_status: 'EXPIRED', can_prescribe: true
+        track_key: 'weight-loss', doctor_id: 'doctor_sami_dev', subscription_status: membershipStatus, can_prescribe: true
       }] } });
       if (url.pathname.endsWith('/prescribable-products')) return route.fulfill({ json: { products: [{
         product_id: 'synthetic-medication', name: 'Synthetic Medication', price_fils: 10000, active: true,
@@ -157,7 +160,7 @@ test("expired WLP chart preserves clinical history from the chart response", asy
       }] } });
       if (url.pathname.endsWith("/chart")) {
         const allowed = url.pathname.includes("/expired-wlp-test/") && url.searchParams.get("doctor_id") === "doctor_sami_dev";
-        return route.fulfill(allowed ? { json: expiredChart } : { status: 404, json: { error: "patient_not_found" } });
+        return route.fulfill(allowed ? { json: { ...expiredChart, program: { ...expiredChart.program, subscription_status: membershipStatus } } } : { status: 404, json: { error: "patient_not_found" } });
       }
       if (url.pathname.endsWith("/demographics")) return route.fulfill({ json: { patient: { name: "Synthetic Member", gender: "other", missing_fields: [] } } });
       // Reproduces the old endpoint's default PENDING_REVIEW response.
@@ -250,13 +253,31 @@ test("expired WLP chart preserves clinical history from the chart response", asy
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       assert.equal((await page.evaluate(() => window.lastPrescriptionAction)).patientId, 'unpaid-expired-test');
     });
-    await t.test("consultation-scoped prescribing retains its existing care-plan path", async () => {
+    await t.test("expired consultation follow-ups use direct mode and retain a safe retry key", async () => {
+      await page.evaluate(() => window.mountPrescribe('expired-follow-up'));
+      await page.locator('.rx-product-row').filter({ hasText: 'Synthetic Medication' }).getByRole('button', { name: 'Add', exact: true }).click();
+      await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
+      await page.getByText('synthetic_expired_retry', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
+      await page.getByText('Prescription issued', { exact: true }).first().waitFor();
+      assert.equal(prescriptions.length, 4);
+      assert.equal(prescriptions[2].issue_mode, 'DIRECT');
+      assert.equal(prescriptions[3].issue_mode, 'DIRECT');
+      assert.equal(prescriptions[2].idempotency_key, prescriptions[3].idempotency_key);
+      assert.ok(prescriptions[2].idempotency_key);
+      assert.notEqual(prescriptions[2].idempotency_key, prescriptions[0].idempotency_key);
+      assert.equal(prescriptions[2].customer_id, 'synthetic-customer');
+      assert.equal(prescriptions[2].doctor_id, 'doctor_sami_dev');
+      await page.screenshot({ path: `${cwd}output/expired-followup-direct-confirmed.png`, fullPage: true });
+    });
+    await t.test("active consultation-scoped prescribing retains its existing care-plan path", async () => {
+      membershipStatus = "ACTIVE";
       await page.evaluate(() => window.mountPrescribe('explicit-rx-consultation'));
       await page.locator('.rx-product-row').filter({ hasText: 'Synthetic Medication' }).getByRole('button', { name: 'Add', exact: true }).click();
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('Prescription issued', { exact: true }).first().waitFor();
-      assert.equal(prescriptions.length, 3);
-      assert.equal(prescriptions[2].issue_mode, undefined);
+      assert.equal(prescriptions.length, 5);
+      assert.equal(prescriptions[4].issue_mode, undefined);
     });
     await t.test("an unrelated doctor's denied chart never falls back to fetching clinical history", async () => {
       const start = requests.length;
