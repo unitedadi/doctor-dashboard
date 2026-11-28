@@ -554,9 +554,58 @@ function isQuickConsultChart(chart, context) {
   return chartSourceLabel(chart, context) === "Quick Consult";
 }
 
+// Prescriber-only: the backend refuses anyone who is not the signed-in prescribing doctor.
+function WithdrawPrescriptionButton({ prescription, onWithdrawn }) {
+  const [open, setOpen] = useStatePC(false);
+  const [reason, setReason] = useStatePC("");
+  const [saving, setSaving] = useStatePC(false);
+  const [error, setError] = useStatePC("");
+  const label = prescription.rx_number || "this prescription";
+  if (!open) return <button type="button" onClick={() => { setOpen(true); setError(""); }}>Withdraw</button>;
+  const submit = async () => {
+    const trimmed = reason.trim();
+    if (trimmed.length < 5) { setError("Please write the reason (at least 5 characters)."); return; }
+    setSaving(true);
+    setError("");
+    try {
+      await fetchJson(`${API_BASE}/doctor/prescriptions/${encodeURIComponent(prescription.id)}/withdraw`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: trimmed, doctor_id: DOCTOR_ID || undefined }),
+      });
+      setOpen(false);
+      setReason("");
+      await onWithdrawn?.();
+    } catch (err) {
+      const code = String(err?.payload?.error || err?.message || "");
+      setError(code.includes("already_paid") ? "This prescription is already paid and cannot be withdrawn."
+        : code.includes("payment_processing") ? "A payment is in progress on this prescription. Try again shortly."
+        : code.includes("not_prescribing_doctor") || code.includes("mismatch") ? "Only the prescribing doctor can withdraw this prescription."
+        : "Could not withdraw the prescription. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <div className="prescription-withdraw-form">
+      <label>
+        <span>Reason for withdrawing {label} (kept on record)</span>
+        <textarea rows={2} value={reason} onChange={(event) => setReason(event.target.value)} disabled={saving} />
+      </label>
+      {error ? <p className="form-error">{error}</p> : null}
+      <div>
+        <button type="button" onClick={submit} disabled={saving}>{saving ? "Withdrawing…" : "Confirm withdraw"}</button>
+        <button type="button" className="btn-ghost" onClick={() => setOpen(false)} disabled={saving}>Cancel</button>
+      </div>
+    </div>
+  );
+}
+
 function prescriptionStatusLabel(prescription) {
   const status = String(prescription?.status || "").toUpperCase();
   if (status === "PUBLISHED") return "Issued, unpaid";
+  if (status === "ISSUED") return "Issued, unpaid";
+  if (prescription?.withdrawal) return "Withdrawn";
   if (status === "ACTIVE") return "Active";
   if (status === "SUPERSEDED") return "Re-issued";
   return titleCase(prescription?.status || "Issued");
@@ -2018,9 +2067,11 @@ function PatientChart({
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
                           <strong>{itemLabel(prescription.items) || prescription.title || "Prescription"}</strong>
-                          <p>{[prescriptionStatusLabel(prescription), formatMoneyFils(prescription.amount_fils)].filter(Boolean).join(" · ")}</p>
+                          <p>{[prescriptionStatusLabel(prescription), prescription.rx_number, formatMoneyFils(prescription.amount_fils), prescription.issued_at ? `Issued ${formatDateTime(prescription.issued_at)}` : ""].filter(Boolean).join(" · ")}</p>
+                          {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>
                         {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Re-issue</button> : null}
+                        {prescription.can_withdraw ? <WithdrawPrescriptionButton prescription={prescription} onWithdrawn={refreshChart} /> : null}
                       </div>
                     ))}
                   </div>
