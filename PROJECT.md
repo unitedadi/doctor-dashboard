@@ -220,3 +220,10 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Removed the `For Doctors` capsule from the sidebar brand area.
 - Added `VITE_SKIP_CLERK` support so automated screenshots can bypass Clerk and render the actual dashboard shell.
 - Verification: `npm run build` passed locally and on the Mac mini; skip-Clerk dashboard screenshot was attached to Linear.
+
+### 2026-12-01 - Preserve refill needle choice
+
+- Source: Sarah's refill approval report; DEV-only fix with no patient data changes.
+- Changed prescribing to consult the refill's existing patient-scoped previous purchase before automatically adding Mounjaro needles. A previous purchase without needles suppresses the automatic line across cart edits; with needles or no previous purchase preserves existing behavior. Cart additions wait for refill context.
+- Verification: synthetic browser tests cover all three history cases, remove/re-add, approval payloads, and delayed context. Lint, development and production builds passed. Browser plugin unavailable; used Playwright with all API calls intercepted.
+- Shipping boundary: isolated Vercel Preview on doctor-dashboard-dev with RealBackend DEV; no main push, live-domain alias change, Production deployment, or clinical submission.

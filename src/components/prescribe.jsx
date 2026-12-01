@@ -1084,6 +1084,10 @@ function PrescribeView({
   );
   const hasClinicalBlocker = !isQuickWlpMode && missingClinicalFields.length > 0;
   const refillContextReady = !initialRefillRequestId || Boolean(refillContext && !refillContextLoading && !refillContextError);
+  const previousPurchase = initialRefillRequestId ? refillContext?.medicationContext?.previous_purchase : null;
+  const refillWithoutNeedles = Array.isArray(previousPurchase?.items)
+    && !previousPurchase.items.some((item) => item.product_id === NEEDLES_PRODUCT_ID);
+  const dismissAutoNeedles = autoNeedlesDismissed || refillWithoutNeedles;
   const canPublish = Boolean(refillContextReady && cart.length && !hasUnpricedCartItems && !hasClinicalBlocker && !publishing && patient && (!isQuickWlpMode || demographicsReady) && (isQuickWlpMode || patient.customerId) && (!isAmendMode || amendReason.trim().length >= 3));
   const labPatientId = isQuickWlpMode ? patient?.labPatientId : patient?.id;
   const labConsultationId = initialConsultationId || patient?.latestCompletedConsultationId || "";
@@ -1406,13 +1410,14 @@ function PrescribeView({
   }, [isQuickWlpMode, needlesProduct, quickWlpSellerId]);
 
   const addProductToCart = async (product) => {
+    if (!refillContextReady) return;
     const quantityLimit = productQuantityLimit(product, productCatalogKey);
     if (quantityLimit <= 0) {
       setError(`${product.name} is out of stock.`);
       return;
     }
     let nextNeedlesProduct = needlesProduct;
-    if (isMounjaroProduct(product) && !autoNeedlesDismissed && !nextNeedlesProduct) {
+    if (isMounjaroProduct(product) && !dismissAutoNeedles && !nextNeedlesProduct) {
       try {
         nextNeedlesProduct = await loadNeedlesProduct();
       } catch {
@@ -1433,7 +1438,7 @@ function PrescribeView({
     };
     setCart((current) => {
       if (current.some((entry) => entry.product_id === item.product_id)) return current;
-      return syncAutoNeedles([...current, item], nextNeedlesProduct, autoNeedlesDismissed);
+      return syncAutoNeedles([...current, item], nextNeedlesProduct, dismissAutoNeedles);
     });
   };
 
@@ -1449,7 +1454,7 @@ function PrescribeView({
           : entry);
       const hasMounjaro = requiredNeedlesQuantity(nextItems) > 0;
       if (!hasMounjaro && autoNeedlesDismissed) setAutoNeedlesDismissed(false);
-      return syncAutoNeedles(nextItems, needlesProduct, hasMounjaro ? autoNeedlesDismissed : false);
+      return syncAutoNeedles(nextItems, needlesProduct, hasMounjaro ? dismissAutoNeedles : false);
     });
   };
 
@@ -1464,7 +1469,7 @@ function PrescribeView({
       const nextItems = current.filter((item) => item.id !== id);
       const hasMounjaro = requiredNeedlesQuantity(nextItems) > 0;
       if (!hasMounjaro && autoNeedlesDismissed) setAutoNeedlesDismissed(false);
-      return syncAutoNeedles(nextItems, needlesProduct, hasMounjaro ? autoNeedlesDismissed : false);
+      return syncAutoNeedles(nextItems, needlesProduct, hasMounjaro ? dismissAutoNeedles : false);
     });
   };
 
