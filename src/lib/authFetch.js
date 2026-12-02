@@ -20,18 +20,40 @@ function shouldAttachAuth(url) {
   }
 }
 
+// The backend answers 401 with these reasons when the sign-in itself is stale, not when the doctor lacks access.
+// One retry with a freshly minted token fixes them (2 Dec 2026: 45 inbox loads refused as "token_expired").
+const STALE_TOKEN_REASONS = new Set(["token_expired", "token_not_yet_valid"]);
+
+async function isStaleTokenRefusal(response) {
+  if (response.status !== 401) return false;
+  try {
+    const body = await response.clone().json();
+    return STALE_TOKEN_REASONS.has(String(body?.reason || ""));
+  } catch {
+    return false;
+  }
+}
+
 export async function authFetch(url, options = {}) {
   const headers = new Headers(options.headers || {});
+  const attach = shouldAttachAuth(url) && apiTokenProvider && !headers.has("Authorization");
 
-  if (shouldAttachAuth(url) && apiTokenProvider && !headers.has("Authorization")) {
+  if (attach) {
     const token = await apiTokenProvider();
     if (token) headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(url, {
+  let response = await fetch(url, {
     ...options,
     headers,
   });
+  if (attach && (await isStaleTokenRefusal(response))) {
+    const fresh = await apiTokenProvider({ skipCache: true });
+    if (fresh) {
+      headers.set("Authorization", `Bearer ${fresh}`);
+      response = await fetch(url, { ...options, headers });
+    }
+  }
   if (response.ok && !["GET", "HEAD"].includes(String(options.method || "GET").toUpperCase()) && shouldAttachAuth(url)) {
     window.dispatchEvent(new Event("doctor-data-changed"));
   }
