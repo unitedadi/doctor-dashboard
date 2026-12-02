@@ -215,7 +215,7 @@ function Sidebar({
                 aria-current={activeInboxCategory === "message_needs_response" ? "page" : undefined}
                 onClick={() => onOpenInboxCategory?.("message_needs_response")}
               >
-                <span>Needs reply</span><strong>{clinicalInboxBreakdown.needsReply}</strong>
+                <span>Needs reply</span><strong>{clinicalInboxBreakdown.needsReply ?? 'Unknown'}</strong>
               </button>
               <button
                 type="button"
@@ -225,7 +225,7 @@ function Sidebar({
               >
                 <span>Refill review</span><strong>{clinicalInboxBreakdown.refillReview}</strong>
               </button>
-              <button type="button" className={activeInboxCategory === "earlier" ? "active" : ""} onClick={() => onOpenInboxCategory?.("earlier")}><span>Earlier work &amp; record checks</span><strong>{clinicalInboxBreakdown.earlier ?? 0}</strong></button>
+              <button type="button" className={activeInboxCategory === "earlier" ? "active" : ""} onClick={() => onOpenInboxCategory?.("earlier")}><span>Earlier work &amp; record checks</span><strong>{clinicalInboxBreakdown.earlier ?? 'Unknown'}</strong></button>
             </div>
           ) : null}
         </React.Fragment>

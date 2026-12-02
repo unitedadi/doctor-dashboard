@@ -10,6 +10,10 @@ export async function loadClinicalInbox(fetcher, apiBase, doctorId, signal, onPa
     const params = new URLSearchParams({ doctor_id: doctorId, lookback_days: '90', limit: '200', offset: String(offset), categories: INBOX_CATEGORIES.join(',') });
     const page = await fetcher(`${apiBase}/doctor/clinical-inbox?${params}`, { signal });
     first ??= page;
+    if (page.chat_tasks?.status === 'unavailable') first = { ...first, chat_tasks: page.chat_tasks,
+      counts: { ...first.counts, message_needs_response: null },
+      current_counts: { ...first.current_counts, message_needs_response: null },
+      earlier_counts: { ...first.earlier_counts, message_needs_response: null } };
     tasks.push(...(page.tasks || []));
     onPage?.({ ...first, tasks: [...new Map(tasks.map(task => [task.id, task])).values()] });
     if (!page.has_more) break;

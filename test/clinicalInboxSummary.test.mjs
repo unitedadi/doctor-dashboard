@@ -60,3 +60,11 @@ test("provides visible recovery guidance when browser notifications are blocked"
   });
   assert.equal(doctorChatPushRecovery("on"), null);
 });
+
+
+test("keeps chat and total counts unknown when chat tasks are unavailable", () => {
+  const summary = summarizeClinicalInboxTasks([], { message_needs_response: null, refill_review: 3 });
+  assert.equal(summary.needsReply, null);
+  assert.equal(summary.total, null);
+  assert.equal(summary.refillReview, 3);
+});

@@ -41,9 +41,9 @@ export function isDoctorClinicalTask(task) {
 
 export function summarizeClinicalInboxTasks(tasks, counts) {
   const visibleTasks = Array.isArray(tasks) ? tasks.filter(isDoctorClinicalTask) : [];
-  const count = category => counts ? Number(counts[category] || 0) : visibleTasks.filter(task => clinicalTaskCategory(task) === category).length;
+  const count = category => counts?.[category] === null ? null : counts ? Number(counts[category] || 0) : visibleTasks.filter(task => clinicalTaskCategory(task) === category).length;
   return {
-    total: counts ? [...DOCTOR_TASK_CATEGORIES].reduce((total, category) => total + count(category), 0) : visibleTasks.length,
+    total: counts?.message_needs_response === null ? null : counts ? [...DOCTOR_TASK_CATEGORIES].reduce((total, category) => total + count(category), 0) : visibleTasks.length,
     needsOutcome: count("needs_outcome"),
     purchaseReview: count("purchase_review"),
     purchaseIntake: count("purchase_intake"),

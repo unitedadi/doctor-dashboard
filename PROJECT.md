@@ -78,6 +78,14 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-02 - Clinical inbox chat outage resilience
+
+- Source: Adi approved the coordinated outage release.
+- Show a visible chat-unavailable warning with retry; retain unknown chat counts and available non-chat work.
+- Verification: focused count tests, production build, and rendered outage/retry smoke.
+- Remaining risk: live Stream recovery depends on the provider; authentication failures remain errors.
+
+
 ### 2026-10-29 - Patient chart deep links
 
 - Source: Aditya requested direct patient-ID links to the doctor chart.
