@@ -295,6 +295,7 @@ function actionState(appointment, nowMs, sessionOpened = false) {
 
 function humanizeStatus(status) {
   const normalized = String(status || "").toLowerCase();
+  if (normalized === "awaiting_outcome") return "Awaiting outcome";
   if (normalized === "no_show") return "No-show";
   if (normalized === "upcoming" || normalized === "booked") return "Upcoming";
   if (normalized === "completed") return "Completed";
@@ -313,12 +314,14 @@ const APPOINTMENT_STATUS_FILTERS = [
   { key: "all", label: "All" },
   { key: "needs_action", label: "Needs action" },
   { key: "upcoming", label: "Upcoming" },
+  { key: "awaiting_outcome", label: "Awaiting outcome" },
   { key: "completed", label: "Completed" },
   { key: "no_show", label: "No-show" },
 ];
 
 function appointmentStatusBucket(status) {
   const normalized = String(status || "").toLowerCase();
+  if (normalized === "awaiting_outcome") return "awaiting_outcome";
   if (normalized === "completed") return "completed";
   if (normalized === "no_show") return "no_show";
   if (normalized === "cancelled" || normalized === "canceled") return "cancelled";
@@ -334,7 +337,7 @@ function appointmentIsLiveNow(appointment, nowMs) {
 }
 
 function appointmentOutcomeActionsAvailable(appointment, nowMs) {
-  if (appointmentStatusBucket(appointment?.status) !== "upcoming") return false;
+  if (!["upcoming", "awaiting_outcome"].includes(appointmentStatusBucket(appointment?.status))) return false;
   const startMs = new Date(appointment?.scheduledStartAt || "").getTime();
   if (!Number.isFinite(startMs)) return true;
   return nowMs >= startMs;
@@ -354,7 +357,7 @@ function appointmentSlotEnded(appointment, nowMs) {
 function appointmentNeedsAction(appointment, nowMs) {
   if (!appointment) return false;
   const bucket = appointmentStatusBucket(appointment.status);
-  if (bucket === "no_show") return true;
+  if (bucket === "no_show" || bucket === "awaiting_outcome") return true;
   if (bucket === "upcoming") return appointmentIsLiveNow(appointment, nowMs);
   if (bucket !== "completed") return false;
   if (consultationNeedsOutcome(appointment)) return true;
@@ -667,7 +670,15 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
     }
   }, [profilesLoaded, profilesLoading]);
 
-  const allAppointments = useMemoA(() => [...today, ...week], [today, week]);
+  const allAppointments = useMemoA(() => [...today, ...week].map((appointment) => {
+    const status = String(appointment.status || "").toLowerCase();
+    const endMs = new Date(appointment.scheduledEndAt || "").getTime();
+    // Older API responses retain BOOKED until a doctor records attendance.
+    return appointment.source === "quickwlp" && ["booked", "upcoming"].includes(status)
+      && Number.isFinite(endMs) && nowMs >= endMs
+      ? { ...appointment, status: "awaiting_outcome" }
+      : appointment;
+  }), [nowMs, today, week]);
   const selected = allAppointments.find((appointment) => appointment.id === selectedId) || null;
   const selectedPatient = selected?.patient || null;
   const selectedIsQuickWlp = selected?.source === "quickwlp";
@@ -756,18 +767,18 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
     selectedAssessment.latest_submitted_at
   );
   const scheduleAppointments = useMemoA(() => (
-    scheduleScope === "week" ? allAppointments : today
-  ), [allAppointments, scheduleScope, today]);
+    scheduleScope === "week" ? allAppointments : allAppointments.slice(0, today.length)
+  ), [allAppointments, scheduleScope, today.length]);
   const statusCounts = useMemoA(() => {
     return scheduleAppointments.reduce((counts, appointment) => {
       const bucket = appointmentStatusBucket(appointment.status);
       counts.all += 1;
       if (appointmentNeedsAction(appointment, nowMs)) counts.needs_action += 1;
-      if (bucket === "upcoming" || bucket === "completed" || bucket === "no_show") {
+      if (bucket === "upcoming" || bucket === "awaiting_outcome" || bucket === "completed" || bucket === "no_show") {
         counts[bucket] += 1;
       }
       return counts;
-    }, { all: 0, needs_action: 0, upcoming: 0, completed: 0, no_show: 0 });
+    }, { all: 0, needs_action: 0, upcoming: 0, awaiting_outcome: 0, completed: 0, no_show: 0 });
   }, [nowMs, scheduleAppointments]);
   const visibleAppointments = useMemoA(() => {
     if (statusFilter === "all") return scheduleAppointments;
