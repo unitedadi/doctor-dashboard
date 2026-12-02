@@ -542,7 +542,7 @@ function ClinicalInboxView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescri
     <div className="screen clinical-inbox-screen fade-in">
       <Topbar
         title="Clinical inbox"
-        subtitle={loading ? (activeTasks.length ? "Refreshing clinical work…" : "Loading clinical work…") : `${queueTotal} ${queue === "earlier" ? "earlier tasks and record checks" : `current task${queueTotal === 1 ? "" : "s"}`}.`}
+        subtitle={inbox.chat_tasks?.status === 'unavailable' ? "Chat task count unknown; available work shown below." : loading ? (activeTasks.length ? "Refreshing clinical work…" : "Loading clinical work…") : `${queueTotal} ${queue === "earlier" ? "earlier tasks and record checks" : `current task${queueTotal === 1 ? "" : "s"}`}.`}
         search={search}
         onSearch={setSearch}
         searchPlaceholder="Search tasks or patients"
@@ -566,6 +566,12 @@ function ClinicalInboxView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescri
               Could not load {error}. Please refresh and try again.
             </div>
           )}
+          {inbox.chat_tasks?.status === 'unavailable' ? (
+            <div className="clinical-inbox-warning" role="alert">
+              Chat tasks unavailable. Counts are unknown. Other clinical work is available.
+              <button type="button" className="clinical-secondary-action" onClick={inbox.refresh} disabled={loading}>Retry chat tasks</button>
+            </div>
+          ) : null}
           {actionError ? <div className="clinical-inbox-warning" role="alert">{actionError}</div> : null}
 
           {selectedGroup ? (
