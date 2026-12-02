@@ -159,7 +159,8 @@ function DoctorAuthShell() {
       return
     }
 
-    setApiTokenProvider(() => getToken())
+    // skipCache mints a new token when the cached one was refused as expired.
+    setApiTokenProvider((options?: { skipCache?: boolean }) => getToken(options))
     return () => setApiTokenProvider(null)
   }, [getToken, isSignedIn])
 
