@@ -31,6 +31,7 @@ declare global {
     DD_PrescribeView: ComponentType<Record<string, unknown>>
     DD_RefillsView: ComponentType<Record<string, unknown>>
     DD_QuickWlpView: ComponentType<Record<string, unknown>>
+    DD_TreatmentGuidesView: ComponentType<Record<string, unknown>>
   }
 }
 

@@ -10178,3 +10178,24 @@ body {
 .clinical-inbox-screen > .topbar, .clinical-inbox-queues { flex-shrink: 0; }
 .clinical-inbox-screen .clinical-inbox-layout { flex: 1; height: auto; min-height: 0; overflow: hidden; }
 .clinical-inbox-queue-explanation { padding: 14px 14px 0; }
+
+.treatment-guides-page { display: flex; flex-direction: column; min-height: 100%; }
+.treatment-guides-layout { display: grid; gap: 20px; padding: 24px 30px 40px; max-width: 1120px; width: 100%; }
+.treatment-guides-upload-card, .treatment-guides-list-card { padding: 20px 22px; }
+.treatment-guides-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.treatment-guides-card-head h2 { margin: 0 0 4px; font-size: 17px; }
+.treatment-guides-card-head p { margin: 0; font-size: 13px; color: #607c78; }
+.treatment-guides-form { display: grid; gap: 14px; }
+.treatment-guides-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.treatment-guides-field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+.treatment-guides-field input[type="text"], .treatment-guides-field input[type="file"] { padding: 9px 12px; border: 1px solid #d8ded7; border-radius: 10px; background: #fff; font: inherit; }
+.treatment-guides-selected { padding: 10px 12px; border-radius: 10px; background: #f7f4ec; font-size: 13px; }
+.treatment-guides-selected ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.treatment-guides-selected li { display: flex; justify-content: space-between; gap: 12px; }
+.treatment-guides-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.treatment-guides-status { margin: 4px 0; font-size: 13px; }
+.treatment-guides-status.success { color: #175c3e; }
+.treatment-guides-status.error { color: #a12c2c; }
+.treatment-guides-empty { margin: 8px 0; font-size: 14px; color: #607c78; }
+.treatment-guide-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.treatment-guide-upload-trigger { cursor: pointer; display: inline-flex; align-items: center; }

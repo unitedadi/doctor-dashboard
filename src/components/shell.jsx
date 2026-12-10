@@ -147,6 +147,7 @@ function Sidebar({
     { id: "appointments", label: "Schedule", icon: I.calendar, count: appointmentCount },
     { id: "clinical-inbox", label: "Clinical inbox", icon: I.shieldCheck, count: clinicalInboxCount, urgent: true },
     { id: "patient-hub", label: "Patient hub", icon: I.message, count: unreadChats },
+    { id: "treatment-guides", label: "Treatment guides", icon: I.shield },
   ];
   const D = window.DD_DATA.DOCTOR;
   const alertRecovery = doctorChatPushRecovery(notificationState);
