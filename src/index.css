@@ -78,4 +78,6 @@ html.mobile-device-blocked-root #root {
 .inbox-review-form form { gap: 16px; }
 .inbox-review-form input:not([type=checkbox]), .inbox-review-form textarea, .inbox-review-form select { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #c7ceca; border-radius: 7px; background: white; color: #173b3d; font: inherit; }
 .inbox-review-form .inbox-review-confirm { display: flex; align-items: flex-start; line-height: 1.5; }
+.inbox-review-form .inbox-intake-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.inbox-review-form .inbox-intake-whatsapp { margin-top: 16px; padding-top: 14px; border-top: 1px solid #dedbc9; display: grid; gap: 10px; }
 .inbox-review-form [role=alert] { color: #a62d35; }
