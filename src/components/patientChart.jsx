@@ -10,6 +10,12 @@ import {
   consultOutcomeErrorMessage,
   defaultDubaiFollowUpValue,
 } from "../lib/consultOutcome.js";
+import {
+  archiveTreatmentGuide,
+  downloadTreatmentGuidePdf,
+  formatFileSize,
+  uploadTreatmentGuideBatch,
+} from "../lib/treatmentGuides.js";
 
 /* global React */
 const { useEffect: useEffectPC, useMemo: useMemoPC, useState: useStatePC } = React;
@@ -122,6 +128,126 @@ function LabResultHandoffs({ reports }) {
           </article>
         ))}
       </div>
+    </ChartSection>
+  );
+}
+
+function PatientTreatmentGuides({ patientId, guides, onUpdated }) {
+  const items = asArray(guides);
+  const [uploading, setUploading] = useStatePC(false);
+  const [status, setStatus] = useStatePC("");
+  const [error, setError] = useStatePC("");
+  const [busyId, setBusyId] = useStatePC(null);
+  const inputRef = React.useRef(null);
+
+  const handleSelectFiles = async (event) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length || !patientId || uploading) return;
+    setUploading(true);
+    setStatus("");
+    setError("");
+    try {
+      const result = await uploadTreatmentGuideBatch({
+        apiBase: API_BASE,
+        doctorId: DOCTOR_ID,
+        patientId,
+        files,
+      });
+      if (result.uploaded.length) {
+        setStatus(`Uploaded ${result.uploaded.length} treatment guide PDF${result.uploaded.length === 1 ? "" : "s"}.`);
+        onUpdated?.();
+      }
+      if (result.failed.length) {
+        setError(result.failed.map((f) => `${f.filename}: ${f.error}`).join(" "));
+      }
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  };
+
+  const handleArchive = async (guide) => {
+    if (!window.confirm(`Archive "${guide.title}" from this patient's chart?`)) return;
+    setBusyId(guide.guide_id);
+    try {
+      await archiveTreatmentGuide({
+        apiBase: API_BASE,
+        doctorId: DOCTOR_ID,
+        patientId,
+        guideId: guide.guide_id,
+      });
+      onUpdated?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not archive treatment guide.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <ChartSection
+      title="Treatment guides"
+      subtitle="Upload personalized treatment guide PDFs for this patient."
+      action={
+        <label className="btn-ghost treatment-guide-upload-trigger">
+          {uploading ? "Uploading..." : "Upload PDF(s)"}
+          <input
+            ref={inputRef}
+            type="file"
+            accept="application/pdf,.pdf"
+            multiple
+            disabled={uploading || !patientId}
+            onChange={handleSelectFiles}
+            hidden
+          />
+        </label>
+      }
+    >
+      {status ? <p className="treatment-guides-status success" role="status">{status}</p> : null}
+      {error ? <p className="treatment-guides-status error" role="alert">{error}</p> : null}
+      {items.length ? (
+        <div className="patient-lab-request-list">
+          {items.map((guide) => (
+            <article className="patient-lab-request treatment-guide-row" key={guide.guide_id}>
+              <div>
+                <strong>{guide.title}</strong>
+                <span>
+                  {[
+                    guide.medication_name,
+                    guide.filename,
+                    formatFileSize(guide.size_bytes),
+                    formatDateTime(guide.created_at),
+                  ].filter(Boolean).join(" · ")}
+                </span>
+                {guide.notes ? <p>{guide.notes}</p> : null}
+              </div>
+              <div className="treatment-guide-row-actions">
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => downloadTreatmentGuidePdf({
+                    apiBase: API_BASE,
+                    pdfUrl: guide.pdf_url,
+                    filename: guide.filename,
+                  }).catch((err) => window.alert(err.message))}
+                >
+                  Download PDF
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  disabled={busyId === guide.guide_id}
+                  onClick={() => void handleArchive(guide)}
+                >
+                  {busyId === guide.guide_id ? "Archiving..." : "Archive"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <EmptyInline>No treatment guide PDFs uploaded for this patient yet.</EmptyInline>
+      )}
     </ChartSection>
   );
 }
@@ -2029,6 +2155,11 @@ function PatientChart({
         ) : null}
 
         <LabResultHandoffs reports={chart.lab_result_handoffs} />
+        <PatientTreatmentGuides
+          patientId={chart.patient?.id || patientId}
+          guides={chart.treatment_guides}
+          onUpdated={refreshChart}
+        />
         <LabRequestsSummary requests={chart.lab_requests} />
 
         <ChartSection title="Prescription lifecycle" subtitle={focusedMode ? "" : "Consult, prescription, payment, delivery, and refill state in one place."} className="patient-lifecycle-section">

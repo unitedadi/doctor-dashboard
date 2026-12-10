@@ -10,6 +10,7 @@ import './components/patients.jsx'
 import './components/chat.jsx'
 import './components/prescribe.jsx'
 import './components/refills.jsx'
+import './components/treatmentGuides.jsx'
 import './styles/dashboard.css'
 import { API_BASE, DOCTOR_ID } from './config'
 import { fetchJson } from './lib/authFetch.js'
@@ -114,6 +115,7 @@ function initialNavigation(): { route: string; context: Record<string, string> }
       context: { category: params.get('category') || '' },
     }
   }
+  if (view === 'treatment-guides') return { route: 'treatment-guides', context: {} }
   if (view === 'appointments') return { route: 'appointments', context: {} }
   return { route: 'appointments', context: {} }
 }
@@ -137,6 +139,7 @@ function App({ doctorEmail = '', onSignOut }: AppProps) {
   const ChatView = window.DD_ChatView
   const PrescribeView = window.DD_PrescribeView
   const RefillsView = window.DD_RefillsView
+  const TreatmentGuidesView = window.DD_TreatmentGuidesView
   const unreadChats = clinicalInboxBreakdown?.needsReply ?? null
 
   const routeLabel = (id: string) => ({
@@ -146,6 +149,7 @@ function App({ doctorEmail = '', onSignOut }: AppProps) {
     patients: 'Patient hub',
     chat: 'Patient hub',
     refills: 'Clinical inbox',
+    'treatment-guides': 'Treatment guides',
   }[id] || 'Clinical workspace')
 
   const go = (id: string, ctx: Record<string, string> = {}) => {
@@ -371,6 +375,7 @@ function App({ doctorEmail = '', onSignOut }: AppProps) {
             onPrescribe={(id: string, trackKey?: string, customerId?: string, refillRequestId?: string) => go('prescribe', { patientId: id || '', trackKey: trackKey || 'weight-loss', customerId: customerId || '', refillRequestId: refillRequestId || '', prescriptionMode: 'refill' })}
           />
         )}
+        {route === 'treatment-guides' && <TreatmentGuidesView />}
         {route === 'prescribe' && (
           <PrescribeView
             initialPatientId={routeContext.patientId}
