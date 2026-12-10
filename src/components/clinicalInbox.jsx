@@ -23,7 +23,7 @@ const GROUPS = [
 const CATEGORY_COPY = {
   prescription_reconciliation: { label: "Prescription record check", reason: "An existing prescription was found for this patient. Check whether it covers this visit; do not issue a duplicate to clear the inbox.", closes: "Closed after the existing prescription is confirmed for this visit.", tone: "steady" },
   purchase_review: { label: "Purchase review", reason: "Review the medication purchased for this patient.", closes: "Closed after a doctor records approval.", tone: "critical" },
-  purchase_intake: { label: "Patient details needed", reason: "The patient has not completed intake for this paid order.", closes: "Patient details must be completed before a prescription can be reviewed.", tone: "steady" },
+  purchase_intake: { label: "Patient details needed", reason: "The patient paid before completing intake. Enter their details after calling them to approve here, or request details on WhatsApp.", closes: "Closed once patient details are saved and a doctor approves the prescription.", tone: "steady" },
   needs_prescription: {
     label: "Needs prescription",
     queueLabel: "Issue prescription",
@@ -331,7 +331,7 @@ function PatientCallButton({ name, phone }) {
   );
 }
 
-function TaskDetail({ onResolved, task, onOpenPatient, onOpenChat, onOpenContextChat, onPrescribeRx, onPrescribeQuickWlp, onRecordOutcome, onDismissRefill, refillActionId }) {
+function TaskDetail({ onResolved, onRefresh, task, onOpenPatient, onOpenChat, onOpenContextChat, onPrescribeRx, onPrescribeQuickWlp, onRecordOutcome, onDismissRefill, refillActionId }) {
   const { I, Avatar, StatusChip, ClinicalContextBanner } = window.DD_UI;
   if (!task) {
     return (
@@ -404,7 +404,7 @@ function TaskDetail({ onResolved, task, onOpenPatient, onOpenChat, onOpenContext
         <p>{copy.closes}</p>
       </section>
 
-      <InboxReviewActions key={task.id} task={task} onResolved={onResolved} />
+      <InboxReviewActions key={task.id} task={task} onResolved={onResolved} onRefresh={onRefresh} />
 
       <section className="clinical-detail-section">
         <div className="clinical-detail-label">Clinical thread</div>
@@ -620,6 +620,7 @@ function ClinicalInboxView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescri
           onOpenContextChat={setChatTask}
           onRecordOutcome={setOutcomeTask}
           onResolved={inbox.resolveTask}
+          onRefresh={inbox.refresh}
           onPrescribeRx={onPrescribeRx}
           onPrescribeQuickWlp={onPrescribeQuickWlp}
           onDismissRefill={setDismissTask}
