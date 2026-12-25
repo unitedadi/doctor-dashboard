@@ -78,6 +78,15 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-25 UTC - DOCLABEL1225B Quick Consult labels and support notes
+
+- Source: screen-only label/support-note request; one feature branch and PR to main, no merge or manual deployment.
+- Changed: lab and neutral Quick Consult labels share an explicit track/kind mapper; weight-loss and peptide text and workflow fields stay unchanged. Schedule reads booking_notes only from the selected authorized detail response, renders plain text with wrapping/line breaks, and cancels stale reads.
+- Contract: read-only Azure DevOps main and dev appointment/lead/note source agrees. List normalizes missing legacy lead tracks to weight-loss; detail also emits QUICK_WLP / QUICK_PEPTIDES / QUICK_LAB. The legacy Quick WLP service name alone is ambiguous and is not a track fallback. Notes are already in the detail contract; no backend change or release is needed for this UI.
+- Verification: synthetic browser regression and before/after desktop/390px screenshots saved offline in output/doclabel1225; focused label tests, full suite, lint and production build. Final counts/results are recorded in the PR.
+- Release: README configures Vercel Preview and Production against the production API; PROJECT.md documents the main-branch Vercel release path. Tracked files do not establish automatic build triggers or public preview access. Hosted previews were not opened or tested. General-question booking type remains separate product/backend work; existing phone-width horizontal layout is unchanged.
+
+
 ### 2026-12-02 - Clinical inbox chat outage resilience
 
 - Source: Adi approved the coordinated outage release.

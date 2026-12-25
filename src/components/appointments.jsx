@@ -1,3 +1,4 @@
+import { quickConsultTrackLabel } from "../lib/quickConsultLabel.js";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
 import { authFetch, fetchJson } from "../lib/authFetch.js";
@@ -412,7 +413,7 @@ function sourceTagLabel(value) {
 
 function appointmentContextLabel(appointment) {
   if (appointment.source === "quickwlp") {
-    const track = appointment.trackKey === "peptides" ? "Peptides" : "Weight Loss";
+    const track = quickConsultTrackLabel(appointment.trackKey, appointment.consultationKind);
     return ["Quick Consult", track, appointment.sourceTag ? sourceTagLabel(appointment.sourceTag) : ""].filter(Boolean).join(" · ");
   }
   const track = appointment.trackKey === "weight-loss" ? "Weight Loss" : toTitle(appointment.trackKey || "Rx");
@@ -560,6 +561,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
   const [today, setToday] = useStateA([]);
   const [week, setWeek] = useStateA([]);
   const [selectedId, setSelectedId] = useStateA(null);
+  const [detailNote, setDetailNote] = useStateA(null);
   const [loading, setLoading] = useStateA(true);
   const [error, setError] = useStateA("");
   const [refreshError, setRefreshError] = useStateA("");
@@ -680,8 +682,14 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
       : appointment;
   }), [nowMs, today, week]);
   const selected = allAppointments.find((appointment) => appointment.id === selectedId) || null;
+  // Detail-only data never enters the schedule arrays or action/prescribing payloads.
+  const selectedBookingNotes = detailNote && detailNote.id === selected?.id ? detailNote.text : "";
+  const selectedNoteError = detailNote && detailNote.id === selected?.id && detailNote.error;
   const selectedPatient = selected?.patient || null;
   const selectedIsQuickWlp = selected?.source === "quickwlp";
+  const selectedTrackLabel = selected?.trackKey === "weight-loss" ? "Weight loss"
+    : selectedIsQuickWlp ? quickConsultTrackLabel(selected.trackKey, selected.consultationKind) || "Quick Consult"
+    : toTitle(selected?.trackKey || "Rx");
   const selectedWorkbench = selected?.workbench || null;
   const selectedAssessment = selectedWorkbench?.assessment || {};
   const selectedPrescription = selectedWorkbench?.prescription || {};
@@ -815,6 +823,29 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
     if (visibleAppointments.some((appointment) => appointment.id === selectedId)) return;
     setSelectedId(visibleAppointments[0].id);
   }, [selectedId, visibleAppointments]);
+
+  useEffectA(() => {
+    if (!selectedId) return;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
+    let active = true;
+    setDetailNote(null);
+    fetchJson(`${API_BASE}/doctor/appointments/${encodeURIComponent(selectedId)}`, {
+      signal: controller.signal,
+      cache: "no-store",
+    }).then((detail) => {
+      if (!active || controller.signal.aborted) return;
+      if (detail.id !== selectedId) throw new Error("Invalid appointment detail");
+      setDetailNote({ id: selectedId, text: typeof detail.booking_notes === "string" ? detail.booking_notes : "" });
+    }).catch(() => {
+      if (active) setDetailNote({ id: selectedId, text: "", error: true });
+    }).finally(() => window.clearTimeout(timeout));
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearTimeout(timeout);
+    };
+  }, [selectedId, lastUpdated]);
 
   const joinAppointment = async (appointment, event) => {
     event.stopPropagation();
@@ -1076,6 +1107,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
                 <Avatar initials={selectedPatient.initials} name={selectedPatient.name} size="lg" />
                 <div className="workbench-identity">
                   <div className="workbench-name">{selectedPatient.name}</div>
+                  {selectedIsQuickWlp && <div className="workbench-meta">{appointmentContextLabel(selected)}</div>}
                   <div className="workbench-meta">
                     {[selectedPatient.phone, selectedPatient.email].filter(Boolean).join(" · ") || "Contact not provided"}
                   </div>
@@ -1083,10 +1115,18 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
                 <StatusChip label={humanizeStatus(selected.status)} tone={statusTone(selected.status)} className="workbench-status" />
               </div>
 
+              {selectedBookingNotes?.trim() && (
+                <section className="workbench-section">
+                  <div className="workbench-section-title">Note from the support team</div>
+                  <div className="workbench-booking-note">{selectedBookingNotes}</div>
+                </section>
+              )}
+              {selectedNoteError && <div className="workbench-empty" role="status">Could not load the support note.</div>}
+
               <div className={`workbench-overview${hasMedicationOrderDetails ? "" : " compact"}`}>
                 <WorkbenchMetric label="Slot" value={`${selected.time} · ${selected.duration} min`} />
                 <WorkbenchMetric label="Service" value={selected.service || (selectedIsQuickWlp ? "Quick Consult" : "Lifestyle Rx")} />
-                <WorkbenchMetric label="Track" value={selected.trackKey === "weight-loss" ? "Weight loss" : toTitle(selected.trackKey || "Rx")} />
+                <WorkbenchMetric label="Track" value={selectedTrackLabel} />
                 {hasMedicationOrderDetails && (
                   <WorkbenchMetric label="Order" value={medicationOrderState(selected)} tone={selectedFulfillment.delivered_at ? "done" : selectedPrescription.status === "ISSUED" ? "current" : ""} />
                 )}

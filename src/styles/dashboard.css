@@ -10199,3 +10199,11 @@ body {
 .treatment-guides-empty { margin: 8px 0; font-size: 14px; color: #607c78; }
 .treatment-guide-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .treatment-guide-upload-trigger { cursor: pointer; display: inline-flex; align-items: center; }
+
+/* Support notes are plain text and may contain long unbroken questions. */
+.workbench-booking-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  line-height: 1.6;
+}

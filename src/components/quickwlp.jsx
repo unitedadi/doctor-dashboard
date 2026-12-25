@@ -1,3 +1,4 @@
+import { quickConsultTrackLabel } from "../lib/quickConsultLabel.js";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
 import { fetchJson } from "../lib/authFetch.js";
@@ -59,10 +60,6 @@ function formatSourceTag(value) {
   return "Regular";
 }
 
-function quickConsultTrackLabel(value) {
-  return String(value || "").toLowerCase() === "peptides" ? "Peptides" : "Weight Loss";
-}
-
 function formatMetric(value, suffix) {
   if (value === null || value === undefined || value === "") return "";
   return `${value}${suffix}`;
@@ -112,6 +109,7 @@ function mapQuickWlpRequest(item) {
     consultationId: item.consultation_id,
     doctorId: item.doctor_id || "",
     trackKey: item.track_key || "weight-loss",
+    trackLabel: quickConsultTrackLabel(item.track_key, item.consultation_kind),
     status: item.status || "PENDING",
     scheduledAt: item.scheduled_start_at,
     scheduledEnd: item.scheduled_end_at,
@@ -232,7 +230,7 @@ function QuickWlpRequestDetail({ request, onFinalize, onPrescribe, onRecreate, r
 
       <div className="refill-status-strip">
           <span>{titleCase(request.status)}</span>
-          <strong>{quickConsultTrackLabel(request.trackKey)} · Quick Consult</strong>
+          <strong>{[request.trackLabel, "Quick Consult"].filter(Boolean).join(" · ")}</strong>
       </div>
 
       <div className="refill-kv-list">
@@ -619,7 +617,7 @@ function QuickWlpView({ onPrescribe }) {
                 <div>
                   <div className="nm">{request.patient.name}</div>
                   <div className="ds">
-                    <MedicationLabel medication={request.assessment.preferredMedication || quickConsultTrackLabel(request.trackKey)} compact />
+                    <MedicationLabel medication={request.assessment.preferredMedication || request.trackLabel || "Quick Consult"} compact />
                     {[request.patient.phone, request.patient.whatsapp].filter(Boolean).map((value, index) => (
                       <React.Fragment key={`${value}-${index}`}> · {value}</React.Fragment>
                     ))}
