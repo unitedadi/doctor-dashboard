@@ -1,4 +1,5 @@
 import { loadDoctorSupplementProducts } from "../lib/doctorSupplementProducts.js";
+import { bHealthUrl, fetchBHealth, failedBHealth, isBHealthItem, bHealthIssue, prescriptionItems } from "../lib/bHealthFormulary.js";
 import PatientDemographics from "./patientDemographics.jsx";
 import RefillMedicationContext from "./refillMedicationContext.jsx";
 import * as React from "react";
@@ -711,6 +712,7 @@ function AmendmentReviewPanel({
   setAmendReason,
   removeCart,
   hasUnpricedCartItems,
+  supplementIssue,
   canPublish,
   publishPrescription,
   publishing,
@@ -751,7 +753,7 @@ function AmendmentReviewPanel({
         </div>
       </div>
 
-      {hasUnpricedCartItems ? (
+      {supplementIssue ? <div className="rx-issue-note">{supplementIssue}</div> : hasUnpricedCartItems ? (
         <div className="rx-issue-note">A current catalogue price is unavailable. Refresh the catalogue before re-issuing.</div>
       ) : null}
 
@@ -1076,7 +1078,16 @@ function PrescribeView({
         ? "refill"
         : initialPrescriptionMode || "issue";
   const workflowCopy = prescriptionWorkflowCopy(workflowMode, activeTrack, patientsLoading);
-  const [formulary,setFormulary]=useStateR(null);
+  const [formulary, setFormulary] = useStateR(null);
+  const refreshFormulary = useRefR(null);
+  const includesBH = cart.some(isBHealthItem);
+  const watchBH = patient && orderMode === "medication" && (productCatalogKey === BH.key || includesBH);
+  const formularyUrl = watchBH ? bHealthUrl({
+    apiBase: API_BASE, doctorId: DOCTOR_ID, trackKey,
+    quickWlp: isQuickWlpMode ? { doctorId: patient.doctorId || quickWlpDoctorId, trackKey: quickWlpTrackKey } : null,
+  }) : "";
+  const catalogue = formulary?.url === formularyUrl ? formulary : {};
+  const supplementIssue = bHealthIssue(cart, catalogue);
   const activeProductCatalog = productCatalogKey===BH.key?BH:productCatalogKey === SUPPLEMENTS_CATALOG.key
     ? SUPPLEMENTS_CATALOG
     : TRACKS.find((track) => track.key === productCatalogKey) || activeTrack;
@@ -1089,7 +1100,7 @@ function PrescribeView({
   );
   const hasClinicalBlocker = !isQuickWlpMode && missingClinicalFields.length > 0;
   const refillContextReady = !initialRefillRequestId || Boolean(refillContext && !refillContextLoading && !refillContextError);
-  const canPublish = Boolean(refillContextReady && cart.length && !hasUnpricedCartItems && !hasClinicalBlocker && !publishing && patient && (!isQuickWlpMode || demographicsReady) && (isQuickWlpMode || patient.customerId) && (!isAmendMode || amendReason.trim().length >= 3));
+  const canPublish = Boolean(refillContextReady && cart.length && !supplementIssue && !hasUnpricedCartItems && !hasClinicalBlocker && !publishing && patient && (!isQuickWlpMode || demographicsReady) && (isQuickWlpMode || patient.customerId) && (!isAmendMode || amendReason.trim().length >= 3));
   const labPatientId = isQuickWlpMode ? patient?.labPatientId : patient?.id;
   const labConsultationId = initialConsultationId || patient?.latestCompletedConsultationId || "";
   const labConsultationSource = initialConsultationSource || (isQuickWlpMode ? "QUICKWLP" : "RX");
@@ -1276,24 +1287,38 @@ function PrescribeView({
     setAmendReason("");
   }, [initialAmendId]);
 
-  useEffectR(()=>{
-    if(productCatalogKey!==BH.key||!patient||orderMode!=="medication")return;
-    let stopped=false,busy=false;
-    const reload=async()=>{
-      if(stopped||busy||document.hidden)return;
-      busy=true;
-      try{
-        const data=await fetchJson(API_BASE+"/doctor/b-health/formulary");
-        if(!stopped)setFormulary(data);
-      }catch{if(!stopped)setFormulary(null);}
-      finally{busy=false;if(!stopped)setProductsLoading(false);}
+  // Keep checking selected supplements even when the doctor returns to another tab.
+  useEffectR(() => {
+    setFormulary(null);
+    if (!formularyUrl) return;
+    let stopped = false;
+    let busy = false;
+    const reload = async () => {
+      if (stopped || busy || document.hidden) return;
+      busy = true;
+      setFormulary(previous => previous?.error ? { ...previous, retrying: true } : previous);
+      try {
+        const next = await fetchBHealth(fetchJson, formularyUrl);
+        if (!stopped) setFormulary({ url: formularyUrl, ...next });
+      } catch (err) {
+        if (!stopped) setFormulary(previous => ({ url: formularyUrl, ...failedBHealth(previous, err) }));
+      } finally {
+        busy = false;
+      }
     };
-    setProductsLoading(true);
+    refreshFormulary.current = reload;
     reload();
-    const timer=setInterval(reload,15000);
-    window.addEventListener("focus",reload);
-    return ()=>{stopped=true;clearInterval(timer);window.removeEventListener("focus",reload);};
-  },[productCatalogKey,patient,orderMode]);
+    const timer = setInterval(reload, 15000);
+    window.addEventListener("focus", reload);
+    document.addEventListener("visibilitychange", reload);
+    return () => {
+      stopped = true;
+      refreshFormulary.current = null;
+      clearInterval(timer);
+      window.removeEventListener("focus", reload);
+      document.removeEventListener("visibilitychange", reload);
+    };
+  }, [formularyUrl]);
   useEffectR(() => {
     if(productCatalogKey===BH.key){setProducts([]);return;}
     let cancelled = false;
@@ -1589,16 +1614,17 @@ function PrescribeView({
 
   const publishPrescription = async () => {
     if (!canPublish) return;
+    // A sleeping browser can miss the polling interval. Require a fresh check and a new click.
+    if (includesBH && Date.now() - catalogue.checkedAt > 30000) {
+      setFormulary(previous => ({ ...previous, error: "Refreshing B. Health stock. Review your selection before issuing." }));
+      refreshFormulary.current?.();
+      return;
+    }
     setPublishing(true);
     setError("");
     setSentToast("");
     try {
-      const items = cart.map((item) => ({
-        ...(item.need_id?{need_id:item.need_id,formulary_version:item.formulary_version}:{}),
-        product_id: item.product_id,
-        quantity: item.quantity,
-        doctor_instructions: item.doctor_instructions,
-      }));
+      const items = prescriptionItems(cart);
       const endpoint = isQuickWlpMode
         ? isAmendMode
           ? `${API_BASE}/doctor/quickwlp/prescriptions/${encodeURIComponent(initialAmendId)}/amend`
@@ -1899,9 +1925,13 @@ function PrescribeView({
                 </div>
 
                 <div className="rx-product-list">
-                  {productsLoading ? (
+                  {productCatalogKey === BH.key ? (
+                    <BHealthPicker data={catalogue.data} error={catalogue.error} retrying={catalogue.retrying}
+                      retry={() => refreshFormulary.current?.()} query={query} cart={cart}
+                      add={addProductToCart} change={changeProductQuantity} formatPrice={formatPrice} />
+                  ) : productsLoading ? (
                     <div className="patient-loading"><div /><div /><div /></div>
-                  ) : productCatalogKey===BH.key ? <BHealthPicker data={formulary} query={query} cart={cart} add={addProductToCart} change={changeProductQuantity} formatPrice={formatPrice}/> : visibleProducts.length ? visibleProducts.map((product) => {
+                  ) : visibleProducts.length ? visibleProducts.map((product) => {
                     const stockLabel = productStockLabel(product, productCatalogKey);
                     const outOfStock = isOutOfStock(product, productCatalogKey);
                     const cartItem = cart.find((item) => item.product_id === product.product_id);
@@ -1965,6 +1995,7 @@ function PrescribeView({
               setAmendReason={setAmendReason}
               removeCart={removeCart}
               hasUnpricedCartItems={hasUnpricedCartItems}
+              supplementIssue={supplementIssue}
               canPublish={canPublish}
               publishPrescription={publishPrescription}
               publishing={publishing}
@@ -2102,6 +2133,8 @@ function PrescribeView({
                       ? "Update the clinical profile before issuing."
                       : cart.length === 0
                       ? "Select at least one item to continue."
+                      : supplementIssue
+                      ? supplementIssue
                       : hasUnpricedCartItems
                         ? "A current catalogue price is unavailable. Refresh before issuing."
                         : "Complete the required prescription details to continue."}

@@ -80,6 +80,13 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-28 13:44 +04 - B. Health catalogue recovery
+
+- Samarth reported a failed B. Health catalogue on the follow-up prescription screen. The previous loader hid the access refusal behind a stock message.
+- Updated prescribe.jsx, BHealthPicker.jsx and lib/bHealthFormulary.js to request the active doctor and track, distinguish session and workspace failures, provide retry and continue checking selected supplements across tabs. Transient errors keep the last catalogue read-only. A changed price, stock or catalogue version blocks issuance until reviewed.
+- Blank instructions are omitted from prescription items. The new payload passed the production backend's care plan, direct and QuickWLP validation schemas with fictional inputs.
+- All 86 non-browser tests passed, including eight new B. Health checks. Both JSX files transpiled. A local render covered all 90 reference packs with simulated stock. Verify the Vercel build and authenticated catalogue after the matching backend release. No prescription was issued in these checks.
+
 ### 2026-12-28 13:29 +04 - Doctor sign-in during the B. Health rollout
 
 - During Samarth's live rollout check, Clerk returned HTTP 400 with `origin_invalid` on rx.dardoc.com. The sign-in form loaded on rx.dardoc.co. Both domains served the same build.

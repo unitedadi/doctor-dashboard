@@ -9,10 +9,18 @@ const reasons = {
   STOCK_UNKNOWN: "Stock unknown",
 };
 
-export default function BHealthPicker({ data, query, cart, add, change, formatPrice }) {
+export default function BHealthPicker({ data, error, retry, retrying, query, cart, add, change, formatPrice }) {
   const [routine, setRoutine] = React.useState(false);
   const [programme, setProgramme] = React.useState("");
-  if (!data?.programmes?.length) return <p role="status">B. Health is unavailable. Try again shortly.</p>;
+  const notice = error ? (
+    <div role="alert" className="api-state rx-api-state">
+      <span>{error}{data ? " Showing the last catalogue. Adding items is paused until stock refreshes." : ""}</span>
+      <button type="button" className="btn-ghost" disabled={retrying} onClick={retry}>
+        {retrying ? "Retrying…" : "Retry"}
+      </button>
+    </div>
+  ) : null;
+  if (!data) return notice || <p role="status">Checking B. Health stock…</p>;
   const products = new Map(data.products.map((p) => [p.key, p]));
   const offers = new Map(data.offers.map((o) => [o.sku, o]));
   const term = query.trim().toLowerCase();
@@ -57,7 +65,7 @@ export default function BHealthPicker({ data, query, cart, add, change, formatPr
               <button
                 type="button"
                 aria-label={"Increase " + p.name}
-                disabled={!p.available || current.quantity >= 12}
+                disabled={!!error || !p.available || current.quantity >= 12}
                 onClick={() => change(current.id, 1, 12)}
               >
                 +
@@ -66,7 +74,7 @@ export default function BHealthPicker({ data, query, cart, add, change, formatPr
           ) : (
             <button
               type="button"
-              disabled={!p.available}
+              disabled={!!error || !p.available}
               className="rx-product-add"
               onClick={() =>
                 add({
@@ -75,7 +83,7 @@ export default function BHealthPicker({ data, query, cart, add, change, formatPr
                   vertical_id: "shipments",
                   need_id: need.key,
                   formulary_version: data.version,
-                  details: { category: "B. Health", instructions: "", price, packSize: p.variant },
+                  details: { category: "B. Health", price, packSize: p.variant },
                 })
               }
             >
@@ -127,6 +135,7 @@ export default function BHealthPicker({ data, query, cart, add, change, formatPr
     .filter(Boolean);
   return (
     <div className="bh-picker">
+      {notice}
       <select
         aria-label="Clinical programme"
         value={programme}
