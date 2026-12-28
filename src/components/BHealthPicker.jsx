@@ -1,3 +1,4 @@
+import { BHealthPhoto } from "./BHealthPhoto.js";
 import * as React from "react";
 
 const reasons = {
@@ -45,10 +46,13 @@ export default function BHealthPicker({ data, error, retry, retrying, query, car
           key={p.sku}
           className={`rx-product-row${current ? " selected" : ""}${p.available ? "" : " out-of-stock"}`}
         >
-          <div>
-            <div className="nm">{p.name}</div>
-            <div className="ds">
-              <span className="bh-badge">{p.role === "MAIN" ? "Main" : "Alternative"}</span> {p.brand} · {p.sku}
+          <div className="bh-pack">
+            <BHealthPhoto item={p} />
+            <div>
+              <div className="nm">{p.name}</div>
+              <div className="ds">
+                <span className="bh-badge">{p.role === "MAIN" ? "Main" : "Alternative"}</span> {p.brand} · {p.sku}
+              </div>
             </div>
           </div>
           <div className="rx-product-price">{p.available ? price : reasons[p.reason] || "Unavailable"}</div>

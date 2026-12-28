@@ -6,10 +6,11 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
-const source = await readFile(new URL('../src/components/refillMedicationContext.jsx', import.meta.url), 'utf8');
+const moduleUrl = new URL('../src/components/refillMedicationContext.jsx', import.meta.url);
+const source = await readFile(moduleUrl, 'utf8');
 const compiled = ts.transpileModule(source, { fileName: 'refillMedicationContext.jsx', compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React } });
 const exports = {};
-new Function('require', 'exports', compiled.outputText)(createRequire(import.meta.url), exports);
+new Function('require', 'exports', compiled.outputText)(createRequire(moduleUrl), exports);
 const render = context => renderToStaticMarkup(React.createElement(exports.default, { context }));
 const purchase = { order_id: 'synthetic-order', paid_at: '2026-09-10T10:00:00Z', delivered_at: '2026-09-11T10:00:00Z', items: [{ name: 'Medication 5 mg', quantity: 1 }] };
 
@@ -60,4 +61,14 @@ test('prescription review loads its exact request and has visible retry recovery
   assert.equal((prescribe.match(/refillMedicationContext=\{refillContext\?\.medicationContext\}/g) || []).length, 2);
   assert.ok(prescribe.includes('workflowMode === "refill" ? "Refill request" : "Last consultation"'));
   assert.ok(!prescribe.includes('status: "all", limit: "100", offset: "0"'));
+});
+
+test('refill review shows only exact historical B. Health products with available photos', () => {
+  const items = ['bh-primePB', 'bh-primepb', 'primePB', 'bh-../primePB', 'fake'].map(product_id => ({
+    product_id, name: 'Synthetic supplement', quantity: 2,
+  }));
+  const html = render({ previous_purchase: { ...purchase, items } });
+  assert.equal((html.match(/<img /g) || []).length, 1);
+  assert.match(html, /src="\/assets\/product\/b-health\/primePB\.png"/);
+  assert.equal((html.match(/Synthetic supplement/g) || []).length, 5);
 });

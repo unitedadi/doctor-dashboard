@@ -1,3 +1,5 @@
+import PrescriptionItems from "./PrescriptionItems.jsx";
+import { BHealthPhoto } from "./BHealthPhoto.js";
 import { loadDoctorSupplementProducts } from "../lib/doctorSupplementProducts.js";
 import { bHealthUrl, fetchBHealth, failedBHealth, isBHealthItem, bHealthIssue, prescriptionItems } from "../lib/bHealthFormulary.js";
 import PatientDemographics from "./patientDemographics.jsx";
@@ -385,6 +387,10 @@ function publishButtonLabel(workflowCopy, publishing) {
   return publishing ? workflowCopy.pendingCta : workflowCopy.cta;
 }
 
+function issuedItemLabel(item) {
+  return `${item.name} ×${item.quantity}`;
+}
+
 function PrescriptionCompletion({ completion, onBack, originLabel }) {
   return (
     <section className="rx-completion" role="status">
@@ -392,7 +398,14 @@ function PrescriptionCompletion({ completion, onBack, originLabel }) {
       <h2>{completion.title}</h2>
       <p>{completion.patient}</p>
       <dl>
-        <div><dt>{completion.itemLabel || "Issued"}</dt><dd>{completion.items}</dd></div>
+        <div>
+          <dt>{completion.itemLabel || "Issued"}</dt>
+          <dd>
+            <PrescriptionItems items={completion.lines} label={issuedItemLabel}>
+              {completion.items}
+            </PrescriptionItems>
+          </dd>
+        </div>
         <div><dt>Total</dt><dd>{completion.total}</dd></div>
         <div><dt>Dubai time</dt><dd>{completion.at}</dd></div>
       </dl>
@@ -692,6 +705,7 @@ function AmendmentOriginalPrescription({ items, compact = false }) {
       <div className="rx-amend-original-list">
         {lines.map((item, index) => (
           <div className="rx-amend-original-item" key={`${item?.product_id || item?.name || index}-${index}`}>
+            <BHealthPhoto item={item} />
             <strong>{amendmentLineLabel(item)}</strong>
             {(item?.doctor_instructions || item?.doctorInstructions) && (
               <p>{item.doctor_instructions || item.doctorInstructions}</p>
@@ -740,6 +754,7 @@ function AmendmentReviewPanel({
             <div className="empty">Select medication from the catalog.</div>
           ) : cart.map((item) => (
             <div key={item.id} className="rx-cart-item">
+              <BHealthPhoto item={item} />
               <span className="x" onClick={() => removeCart(item.id)}>{I.x}</span>
               <div className="nm">{item.name}</div>
               <div className="rx-cart-meta">
@@ -1666,11 +1681,12 @@ function PrescribeView({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const issuedItems = cart.map((item) => `${item.name} ×${item.quantity}`).join(", ");
+      const issuedItems = cart.map(issuedItemLabel).join(", ");
       setCompletion({
         title: workflowCopy.success,
         patient: patient.name,
         items: issuedItems || "Prescription issued",
+        lines: cart.map(({ product_id, name, quantity }) => ({ product_id, name, quantity })),
         total: formatPrice(cartTotal),
         at: formatDateTime(data.prescription?.issued_at || data.prescription?.created_at || new Date().toISOString()),
       });
@@ -2096,6 +2112,7 @@ function PrescribeView({
                   <div className="empty">Nothing selected yet. Add items from the catalog.</div>
                 ) : cart.map((item) => (
                   <div key={item.id} className="rx-cart-item">
+                    <BHealthPhoto item={item} />
                     <span className="x" onClick={() => removeCart(item.id)}>{I.x}</span>
                     <div className="nm">{item.name}</div>
                     <div className="rx-cart-meta">

@@ -1,3 +1,4 @@
+import { BHealthPhoto } from "./BHealthPhoto.js";
 import * as React from "react";
 
 function historyDate(value) {
@@ -14,6 +15,7 @@ function recordLabel(value) {
 function MedicationItems({ items }) {
   return <ul className="refill-medications">{(items || []).map((item, index) => (
     <li key={`${item.product_id || "item"}-${index}`}>
+      <BHealthPhoto item={item} />
       <div className="refill-medication-line">
         <strong>{item.name || "Medication name not recorded"}</strong>
         {item.quantity ? <span>Qty {item.quantity}</span> : null}

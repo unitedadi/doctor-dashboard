@@ -1,3 +1,5 @@
+import PrescriptionItems from "./PrescriptionItems.jsx";
+import { BHealthPhoto } from "./BHealthPhoto.js";
 import PatientDemographics from "./patientDemographics.jsx";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
@@ -274,10 +276,22 @@ function actorRoleLabel(value) {
   return titleCase(normalized);
 }
 
+function itemLineLabel(item) {
+  return `${item.name || item.title || "Medication"}${Number(item.quantity || 1) > 1 ? ` x${Number(item.quantity || 1)}` : ""}`;
+}
+
 function itemLabel(items) {
-  return asArray(items)
-    .map((item) => `${item.name || item.title || "Medication"}${Number(item.quantity || 1) > 1 ? ` x${Number(item.quantity || 1)}` : ""}`)
-    .join(", ");
+  return asArray(items).map(itemLineLabel).join(", ");
+}
+
+function PrescriptionTitle({ prescription }) {
+  return (
+    <strong>
+      <PrescriptionItems items={prescription.items} label={itemLineLabel}>
+        {itemLabel(prescription.items) || prescription.title || "Prescription"}
+      </PrescriptionItems>
+    </strong>
+  );
 }
 
 const pendingCharts = new Map();
@@ -1809,7 +1823,7 @@ function HubPatientChart({
             <div className="hub-chart-flat-list">
               {clinical.current_medications.map((item, index) => (
                 <div className="hub-chart-flat-row" key={`${item.name}-${index}`}>
-                  <div><strong>{item.name}</strong><span>{item.schedule || "Current medication"}</span></div>
+                  <div><BHealthPhoto item={item} /><strong>{item.name}</strong><span>{item.schedule || "Current medication"}</span></div>
                   {item.since ? <time>Since {formatDate(item.since)}</time> : null}
                 </div>
               ))}
@@ -1820,7 +1834,7 @@ function HubPatientChart({
             <div className="hub-chart-latest-prescription">
               <span>Latest prescription</span>
               <div>
-                <strong>{itemLabel(latestPrescription.items) || latestPrescription.title || "Prescription"}</strong>
+                <PrescriptionTitle prescription={latestPrescription} />
                 <em>{[prescriptionStatusLabel(latestPrescription), formatMoneyFils(latestPrescription.amount_fils), formatShortDate(latestPrescription.issued_at)].filter(Boolean).join(" · ")}</em>
               </div>
               {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button> : null}
@@ -2181,6 +2195,7 @@ function PatientChart({
                     {clinical.current_medications.map((item, index) => (
                       <div key={`${item.name}-${index}`} className="patient-medication-row">
                         <div>
+                          <BHealthPhoto item={item} />
                           <strong>{item.name}</strong>
                           {item.schedule ? <p>{item.schedule}</p> : null}
                         </div>
@@ -2197,7 +2212,7 @@ function PatientChart({
                     {prescriptions.slice(0, focusedMode ? 1 : 6).map((prescription) => (
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
-                          <strong>{itemLabel(prescription.items) || prescription.title || "Prescription"}</strong>
+                          <PrescriptionTitle prescription={prescription} />
                           <p>{[prescriptionStatusLabel(prescription), prescription.rx_number, formatMoneyFils(prescription.amount_fils), prescription.issued_at ? `Issued ${formatDateTime(prescription.issued_at)}` : ""].filter(Boolean).join(" · ")}</p>
                           {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>

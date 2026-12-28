@@ -10207,3 +10207,71 @@ body {
 .bh-picker select { font: inherit; color: inherit; background: inherit; max-width: 100%; padding: 6px; border: 1px solid #1e4c4e40; border-radius: 8px; margin-right: 12px; }
 .bh-badge { display: inline-block; padding: 2px 7px; font-size: 11px; background: #f7eee0; color: #133334; border-radius: 12px; }
 .bh-picker button:disabled { cursor: default; opacity: .45; }
+
+/* Reserve the pack silhouette as photos load, without framing or cropping the label. */
+.bh-photo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+.bh-pack {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bh-pack > .bh-photo {
+  width: clamp(48px, 4vw, 60px);
+  height: clamp(48px, 4vw, 60px);
+}
+.bh-picker h4 { font-weight: 400; cursor: default; }
+.bh-picker .rx-product-row { cursor: default; }
+.bh-picker .selected .bh-badge { background: var(--dd-bg); }
+.rx-cart-item:has(> .bh-photo) > .x { margin-inline-start: 8px; }
+.bh-picker .rx-product-row.out-of-stock { opacity: 1; }
+.bh-picker .out-of-stock :is(.nm, .rx-product-price) { color: var(--dd-text-secondary); }
+.bh-picker :is(.rx-product-price, .rx-product-add, .rx-product-qty > span) {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+:is(.rx-cart-item, .rx-amend-original-item, .refill-medications li):has(> .bh-photo) {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+:is(.rx-cart-item, .rx-amend-original-item, .refill-medications li) > .bh-photo {
+  float: inline-start;
+  margin-inline-end: 10px;
+}
+.rx-amend-compare:has(.bh-photo) { grid-template-columns: 1fr; }
+.bh-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.bh-summary-item + .bh-summary-item { margin-top: 6px; }
+.bh-summary-item .bh-photo { width: 36px; height: 36px; }
+.rx-completion .bh-summary-item { justify-content: flex-end; }
+:is(.hub-chart-flat-row, .patient-medication-row) > div > .bh-photo {
+  float: inline-start;
+  margin-inline-end: 10px;
+}
+.bh-picker .rx-product-qty {
+  border-radius: var(--dd-radius-pill);
+  background: var(--dd-bg);
+  border: 1px solid rgba(30, 76, 78, .2);
+  color: #133334;
+}
+.bh-picker .rx-product-qty button {
+  width: 34px;
+  height: 34px;
+  font: 400 18px/1 var(--dd-font);
+}
+.bh-picker .rx-product-qty button:hover:not(:disabled) {
+  background: #1E4C4E;
+  color: var(--dd-bg);
+}

@@ -80,6 +80,12 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-28 14:41 +04 - B. Health pack photos
+
+- Samarth requested the correct supplement photos during prescribing and review.
+- The picker, selected items, reissue, refill history, confirmation and Patient Hub prescription details use exact `bh-` product IDs. Keep `src/lib/bHealthPhotos.json` and `public/assets/product/b-health/` in sync. Unmapped products retain their text. The prescription payload is unchanged.
+- All 90 non-browser tests passed with local shared dependencies. Two isolated Chrome checks used fictional follow-up and QuickWLP consultations. They covered flavour matching, failed image loads, quantity zero, retry and confirmation with no live requests. The production build needs remote verification due to limited local disk space.
+
 ### 2026-12-28 13:44 +04 - B. Health catalogue recovery
 
 - Samarth reported a failed B. Health catalogue on the follow-up prescription screen. The previous loader hid the access refusal behind a stock message.

@@ -98,15 +98,21 @@ test("submission preserves doctor text and the chosen need but never sends a bla
   }
 });
 
-test("the live picker shows retry, prevents stale adds and increases, then enables the recovered offer", async () => {
-  const source = await readFile(new URL("../src/components/BHealthPicker.jsx", import.meta.url), "utf8");
+async function loadPicker() {
+  const moduleUrl = new URL("../src/components/BHealthPicker.jsx", import.meta.url);
+  const source = await readFile(moduleUrl, "utf8");
   const compiled = ts.transpileModule(source, {
     fileName: "BHealthPicker.jsx",
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
   });
   const exports = {};
-  new Function("require", "exports", compiled.outputText)(createRequire(import.meta.url), exports);
-  const render = (state, cart = []) => renderToStaticMarkup(React.createElement(exports.default, {
+  new Function("require", "exports", compiled.outputText)(createRequire(moduleUrl), exports);
+  return exports.default;
+}
+
+test("the live picker shows retry, prevents stale adds and increases, then enables the recovered offer", async () => {
+  const Picker = await loadPicker();
+  const render = (state, cart = []) => renderToStaticMarkup(React.createElement(Picker, {
     ...state, query: "", cart, formatPrice: String,
   }));
   assert.match(render({}), /Checking B. Health stock/);
@@ -120,4 +126,20 @@ test("the live picker shows retry, prevents stale adds and increases, then enabl
   const restored = render(await fetchBHealth(async () => data, url));
   assert.match(restored, /Test pack.*>Add/);
   assert.doesNotMatch(restored, /Retry|disabled/);
+});
+
+test("picker pairs main and alternative photos with exact variants, preserving prices and stock controls", async () => {
+  const Picker = await loadPicker();
+  const packs = ["primePB", "primeberry"];
+  const catalogue = {
+    version: "v1",
+    programmes: [{ key: "PG", title: "General", headings: [{ key: "H", title: "Protein", type: "Routine",
+      rows: [{ key: "N", options: packs.map((key, rank) => ({ product_key: key, role: rank ? "ALTERNATIVE" : "MAIN", rank })) }] }] }],
+    products: packs.map(key => ({ key, packs: [{ supplier_sku: key }] })),
+    offers: packs.map((sku, i) => ({ ...offer, sku, product_id: "bh-" + sku, available: !!i, reason: i ? null : "OUT_OF_STOCK" })),
+  };
+  const html = renderToStaticMarkup(React.createElement(Picker, { data: catalogue, query: "", cart: [], formatPrice: String }));
+  assert.match(html, /primePB\.png.*Main.*Out of stock.*disabled=""[^>]*>Add/);
+  assert.match(html, /primeberry\.png.*Alternative.*1900.*>Add/);
+  assert.equal((html.match(/referrerPolicy="no-referrer"/gi) || []).length, 2);
 });
