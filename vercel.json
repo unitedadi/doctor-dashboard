@@ -2,6 +2,26 @@
   "framework": "vite",
   "buildCommand": "npm run build:prod",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "rx.dardoc.com" }],
+      "destination": "https://rx.dardoc.co/",
+      "permanent": false
+    },
+    {
+      "source": "/:id([Pp][Aa][Tt]-[0-9A-Fa-f]{32})",
+      "has": [{ "type": "host", "value": "rx.dardoc.com" }],
+      "destination": "https://rx.dardoc.co/:id",
+      "permanent": false
+    },
+    {
+      "source": "/patients/:id([Pp][Aa][Tt]-[0-9A-Fa-f]{32})",
+      "has": [{ "type": "host", "value": "rx.dardoc.com" }],
+      "destination": "https://rx.dardoc.co/patients/:id",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

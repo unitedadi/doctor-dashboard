@@ -70,6 +70,8 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Current Known Decisions
 
+- Use `https://rx.dardoc.co` for doctor sign-in. The .com alias points to the same Vercel project but is rejected by the current Clerk instance. Send its entry and chart URLs to .co before loading Clerk.
+
 - Use Linear as the review board for Mac mini tasks.
 - Keep Doctor Dashboard as the first repo for proving the automation flow before expanding to other projects.
 - UI changes should be reviewed from screenshots attached to Linear.
@@ -77,6 +79,12 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Code changes should stay local/reviewable until Aditya approves push.
 
 ## Task History
+
+### 2026-12-28 13:29 +04 - Doctor sign-in during the B. Health rollout
+
+- During Samarth's live rollout check, Clerk returned HTTP 400 with `origin_invalid` on rx.dardoc.com. The sign-in form loaded on rx.dardoc.co. Both domains served the same build.
+- Added temporary redirects in vercel.json for the .com homepage and both existing chart link formats. Authentication, role checks and preview hosts are unchanged.
+- Recheck the live sign-in form, chart path and workspace query. Only a clinician can confirm the signed-in order flow.
 
 ### 2026-12-28 13:19 +04 - B. Health prescribing
 
