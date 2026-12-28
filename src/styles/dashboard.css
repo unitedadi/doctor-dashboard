@@ -10199,3 +10199,11 @@ body {
 .treatment-guides-empty { margin: 8px 0; font-size: 14px; color: #607c78; }
 .treatment-guide-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .treatment-guide-upload-trigger { cursor: pointer; display: inline-flex; align-items: center; }
+.rx-catalog-toolbar .rx-product-source-tabs { flex-wrap: wrap; }
+.bh-picker { width: 100%; padding: 8px; }
+.bh-picker summary, .bh-picker h4 { padding: 10px 4px; margin: 0; cursor: pointer; }
+.bh-picker details { border-top: 1px solid #1e4c4e20; }
+.bh-picker details details { margin-left: 16px; font-size: .92em; }
+.bh-picker select { font: inherit; color: inherit; background: inherit; max-width: 100%; padding: 6px; border: 1px solid #1e4c4e40; border-radius: 8px; margin-right: 12px; }
+.bh-badge { display: inline-block; padding: 2px 7px; font-size: 11px; background: #f7eee0; color: #133334; border-radius: 12px; }
+.bh-picker button:disabled { cursor: default; opacity: .45; }

@@ -64,6 +64,13 @@ try {
       if (url.pathname.endsWith('/dashboard/appointments')) return route.fulfill({ json: { today: [appointment(track, source)], week: [] } })
       if (url.pathname.endsWith('/demographics')) return route.fulfill({ json: { patient: { patient_id: `patient_${track}`, name: `Test ${track}`, date_of_birth: '1990-01-01', gender: 'male', missing_fields: [] } } })
       if (url.pathname.endsWith('/rx/prescribable-patients')) return route.fulfill({ json: { patients: [] } })
+      if(url.pathname.endsWith('/doctor/b-health/formulary'))return route.fulfill({json:{
+        version:'test',programmes:[{key:'P',title:'Programme',headings:[{key:'H',type:'Routine',title:'Test need',rows:[
+          {key:'N',options:[{rank:0,role:'MAIN',product_key:'A'},{rank:1,role:'ALTERNATIVE',product_key:'B'}]}
+        ]}]}],
+        products:['A','B'].map(key=>({key,packs:[{supplier_sku:key}]})),
+        offers:['A','B'].map(sku=>({sku,product_id:'bh-'+sku,name:'Pack '+sku,customer_unit_fils:1000,available:sku==='B',reason:sku==='A'?'OUT_OF_STOCK':null}))
+      }})
       if (url.pathname.endsWith('/quickwlp/products')) {
         const catalog = url.searchParams.get('catalog')
         catalogRequests.push(catalog)
@@ -111,11 +118,20 @@ try {
     await gs1Row.getByRole('button', { name: 'Add', exact: true }).click()
     assert.equal((await gs1Row.locator('.rx-product-qty').textContent()).trim(), '1')
     assert.ok(catalogRequests.includes('supplements'), 'Patient context must load the supplements catalog')
+    await page.locator('.rx-product-source-tabs button').filter({hasText:'B. Health'}).click()
+    await page.locator('.bh-picker summary').first().click({timeout:5000})
+    assert.ok(await page.locator('.bh-picker').getByText('Out of stock').isVisible())
+    const alternate=page.locator('.bh-picker .rx-product-row').filter({hasText:'Pack B'})
+    assert.ok(await alternate.isVisible())
+    await alternate.getByRole('button',{name:'Add',exact:true}).click()
+    assert.ok(await alternate.locator('.rx-product-qty').isVisible())
+    await page.locator('.bh-picker summary').first().click()
+    assert.equal(await alternate.isVisible(),false)
     assert.deepEqual(writes, [], 'No prescription or other API writes in smoke test')
     assert.deepEqual(errors, [], 'No browser errors')
     await context.close()
   }
-  console.log('PASS: 7 QuickWLP/Rx consultation contexts select medicines, peptides, supplements and the exact GS1 together without changing consultation identity or making API writes')
+  console.log('PASS: 7 QuickWLP/Rx consultation contexts select medicines, peptides, supplements and the exact GS1 and a B. Health alternative together without changing consultation identity or making API writes')
 } finally {
   await browser?.close()
   server.kill('SIGTERM')

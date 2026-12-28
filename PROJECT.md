@@ -78,6 +78,13 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-28 13:19 +04 - B. Health prescribing
+
+- Samarth requested the B. Health rollout for the doctor dashboard, both checkout paths and pharmacy operations.
+- The prescription picker now has a separate B. Health tab with grouped products, stock updates, alternatives, search and a Routine filter. The order carries the selected need and formulary version.
+- All four implementation files match the staging preview. The existing synthetic browser check covered seven consultation contexts. Rechecked 78 Node tests and exercised rendering, stock, alternatives, search, pricing and quantity limits with synthetic data.
+- Verify the production deployment and the authenticated prescription handoff. An authenticated clinical order was not issued during these checks.
+
 ### 2026-12-02 - Clinical inbox chat outage resilience
 
 - Source: Adi approved the coordinated outage release.

@@ -8,6 +8,8 @@ import { fetchJson } from "../lib/authFetch.js";
 /* global React */
 const { useEffect: useEffectR, useMemo: useMemoR, useRef: useRefR, useState: useStateR } = React;
 
+import BHealthPicker from "./BHealthPicker.jsx";
+const BH = {key:"b-health",label:"B. Health"};
 const TRACKS = [
   { key: "weight-loss", label: "Weight loss", summary: "Doctor-prescribed weight loss medication with ongoing support." },
   { key: "peptides", label: "Peptides", summary: "Doctor-prescribed peptide care plan with ongoing support." },
@@ -79,6 +81,7 @@ function supplementQuantityLimit(product) {
 }
 
 function productQuantityLimit(product, catalogKey) {
+  if (catalogKey===BH.key) return product.available?12:0;
   if (catalogKey !== SUPPLEMENTS_CATALOG.key) return 5;
   return supplementQuantityLimit(product);
 }
@@ -319,6 +322,7 @@ function syncAutoNeedles(items, needlesProduct, dismissed = false) {
 
 function cartItemCatalogLabel(item, fallbackTrackLabel) {
   if (item.autoAdded) return "Auto-added needles";
+  if (item.catalogKey===BH.key) return BH.label;
   if (item.catalogKey === SUPPLEMENTS_CATALOG.key) return "Supplements";
   if (item.catalogKey === NEEDLES_CATALOG.key) return "Needles";
   return TRACKS.find((track) => track.key === item.catalogKey)?.label || fallbackTrackLabel;
@@ -1072,10 +1076,11 @@ function PrescribeView({
         ? "refill"
         : initialPrescriptionMode || "issue";
   const workflowCopy = prescriptionWorkflowCopy(workflowMode, activeTrack, patientsLoading);
-  const activeProductCatalog = productCatalogKey === SUPPLEMENTS_CATALOG.key
+  const [formulary,setFormulary]=useStateR(null);
+  const activeProductCatalog = productCatalogKey===BH.key?BH:productCatalogKey === SUPPLEMENTS_CATALOG.key
     ? SUPPLEMENTS_CATALOG
     : TRACKS.find((track) => track.key === productCatalogKey) || activeTrack;
-  const productCatalogs = [...TRACKS, SUPPLEMENTS_CATALOG];
+  const productCatalogs = [...TRACKS, SUPPLEMENTS_CATALOG, BH];
   const hasUnpricedCartItems = cart.some((item) => priceFils(item.price_fils) === undefined);
   const chartClinicalBlockerFields = useMemoR(() => incompleteClinicalFields(patientChart), [patientChart]);
   const missingClinicalFields = useMemoR(
@@ -1271,7 +1276,26 @@ function PrescribeView({
     setAmendReason("");
   }, [initialAmendId]);
 
+  useEffectR(()=>{
+    if(productCatalogKey!==BH.key||!patient||orderMode!=="medication")return;
+    let stopped=false,busy=false;
+    const reload=async()=>{
+      if(stopped||busy||document.hidden)return;
+      busy=true;
+      try{
+        const data=await fetchJson(API_BASE+"/doctor/b-health/formulary");
+        if(!stopped)setFormulary(data);
+      }catch{if(!stopped)setFormulary(null);}
+      finally{busy=false;if(!stopped)setProductsLoading(false);}
+    };
+    setProductsLoading(true);
+    reload();
+    const timer=setInterval(reload,15000);
+    window.addEventListener("focus",reload);
+    return ()=>{stopped=true;clearInterval(timer);window.removeEventListener("focus",reload);};
+  },[productCatalogKey,patient,orderMode]);
   useEffectR(() => {
+    if(productCatalogKey===BH.key){setProducts([]);return;}
     let cancelled = false;
     const loadProducts = async () => {
       setProductsLoading(true);
@@ -1287,7 +1311,7 @@ function PrescribeView({
           });
           if (query.trim()) params.set("q", query.trim());
           const data = await fetchJson(`${API_BASE}/doctor/quickwlp/products?${params.toString()}`);
-          if (!cancelled) setProducts((data.products || []).map(normalizeProductIdentity));
+          if (!cancelled) setProducts((data.products || []).filter(p=>!p.product_id?.startsWith("bh-")).map(normalizeProductIdentity));
         } else if (productCatalogKey === SUPPLEMENTS_CATALOG.key) {
           const products = await loadDoctorSupplementProducts({
             fetchJson, apiBase: API_BASE, doctorId: DOCTOR_ID,
@@ -1353,7 +1377,7 @@ function PrescribeView({
           const productId = item.product_id || item.productId;
           if (!productId) return null;
           const product = byId.get(productId);
-          const catalogKey = item.catalogKey || (productId === NEEDLES_PRODUCT_ID ? NEEDLES_CATALOG.key : productCatalogKey || patient.trackKey);
+          const catalogKey = productId.startsWith("bh-")?BH.key:item.catalogKey || (productId === NEEDLES_PRODUCT_ID ? NEEDLES_CATALOG.key : productCatalogKey || patient.trackKey);
           const currentPrice = priceFils(product?.price_fils) ?? priceFils(item.price_fils);
           const details = product?.details || {
             price: currentPrice === undefined ? "" : formatPrice(currentPrice),
@@ -1366,6 +1390,7 @@ function PrescribeView({
           return {
             id: `${catalogKey}:${productId}`,
             product_id: productId,
+            need_id:item.need_id,formulary_version:item.formulary_version,
             vertical_id: product?.vertical_id || item.vertical_id || "",
             name: product?.name || item.name || item.product_name || "Medication",
             price_fils: currentPrice,
@@ -1422,6 +1447,7 @@ function PrescribeView({
     }
     const item = {
       id: `${productCatalogKey}:${product.product_id}`,
+      need_id:product.need_id,formulary_version:product.formulary_version,
       product_id: product.product_id,
       vertical_id: product.vertical_id,
       name: product.name,
@@ -1568,6 +1594,7 @@ function PrescribeView({
     setSentToast("");
     try {
       const items = cart.map((item) => ({
+        ...(item.need_id?{need_id:item.need_id,formulary_version:item.formulary_version}:{}),
         product_id: item.product_id,
         quantity: item.quantity,
         doctor_instructions: item.doctor_instructions,
@@ -1874,7 +1901,7 @@ function PrescribeView({
                 <div className="rx-product-list">
                   {productsLoading ? (
                     <div className="patient-loading"><div /><div /><div /></div>
-                  ) : visibleProducts.length ? visibleProducts.map((product) => {
+                  ) : productCatalogKey===BH.key ? <BHealthPicker data={formulary} query={query} cart={cart} add={addProductToCart} change={changeProductQuantity} formatPrice={formatPrice}/> : visibleProducts.length ? visibleProducts.map((product) => {
                     const stockLabel = productStockLabel(product, productCatalogKey);
                     const outOfStock = isOutOfStock(product, productCatalogKey);
                     const cartItem = cart.find((item) => item.product_id === product.product_id);
