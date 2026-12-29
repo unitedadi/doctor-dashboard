@@ -47,7 +47,8 @@
     "deploymentEnabled": {
       "staging/lifestyle-rx": false,
       "codex/lifestyle-rx-devtest": false,
-      "codex/lrx-review-actions": false
+      "codex/lrx-review-actions": false,
+      "codex/lrx-rx-pdf": false
     }
   }
 }

@@ -97,3 +97,7 @@ No Ops handoff approves a prescription. Rejected orders stay blocked.
 The paired local harness uses the real portal components, backend routes, disposable SQL and synthetic directory records.
 It simulates paid orders and does not contact a gateway or messaging provider. Hosted staging remains unproven and required before Done.
 Screenshots only: `/workspace/lrx-usage-videos/lrx-review-actions/`, also published separately on Doctor Portal branch `proof/lrx-review-actions`.
+
+## Direct Purchase prescription PDF
+
+The patient file exposes authenticated **Open prescription PDF** controls for stored Direct Purchase prescriptions and retains the complete prescription list. Opening uses the existing signed-in API token and an object URL, with no token in a document URL. The paired RealBackend `scripts/devtest/prescription-usage.mjs` drives the real synthetic sign-in, purchase approval, chart, PDF and refresh journey. The local memory-only doctor session requires signing in again after refresh; the test then reopens the same persisted patient file. No production auth or routing is changed. Automatic Vercel deployment is disabled for this feature branch, which targets the existing `staging/lifestyle-rx` integration branch.
