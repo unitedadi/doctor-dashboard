@@ -153,6 +153,7 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
       onResolved?.(task.id);
     } catch (err) {
       const messages = {
+        prescription_pdf_configuration_required: 'The doctor signing details are unavailable. The prescription has not been approved. Please ask the clinic administrator to check them.',
         order_already_has_prescription: 'This order already has a prescription. Refreshing the inbox.',
         purchase_review_changed: 'This review changed. Refresh the inbox before trying again.',
         patient_profile_incomplete: 'Patient details are incomplete. Open the chart and complete the required patient details before approving.'
