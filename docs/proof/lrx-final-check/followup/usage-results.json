@@ -1,0 +1,418 @@
+{
+  "video": false,
+  "finalAcceptance": false,
+  "mode": "preparatory current-source local checks",
+  "results": [
+    {
+      "id": "LRX-02.local-isolation",
+      "task": 2,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-04.doctor-signin",
+      "task": 4,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.open-chart",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.save-refresh",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.timeline-readback",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS",
+      "details": {
+        "notes": 110
+      }
+    },
+    {
+      "id": "LRX-13.household-isolation",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.complete-retains-notes",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-07.lab-empty-state",
+      "task": 7,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-10.pdf-fields",
+      "task": 10,
+      "environment": "local-integrated",
+      "status": "BLOCKED",
+      "reason": "No generated Direct Purchase PDF fixture yet: guarded doctor cannot approve legacy-routed order; field checks require actual PDF bytes"
+    },
+    {
+      "id": "LRX-12.doctor-filter",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-12.backend-totals",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-08.review-controls",
+      "task": 8,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-01.paid-link-readback",
+      "task": 1,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-14.treating-doctor",
+      "task": 14,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "returning_patient_not_routed_to_treating_doctor"
+    },
+    {
+      "id": "LRX-08.action-approve",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-08.action-reject",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-08.action-request-info",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-08.action-no-answer",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-12.api-doctor-a",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-doctor-b",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-doctor-b-unqualified",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-empty-date",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.root",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.retention",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "FAIL",
+      "reason": "lost_filter:date_from"
+    },
+    {
+      "id": "LRX-03.customer-bookmark",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "FAIL",
+      "reason": "legacy_destination"
+    },
+    {
+      "id": "LRX-03.bucket-no_show_recovery",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-completed_without_prescription",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-prescribed_unpaid",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-consultation_prescribed_unpaid",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-refill_due",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-refill_request_incomplete",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.ops-filter",
+      "task": 12,
+      "environment": "local-component-real-backend",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "LRX-09.unapproved",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "unapproved:dispense_gate"
+    },
+    {
+      "id": "LRX-09.rejected",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "rejected:dispense_gate"
+    },
+    {
+      "id": "LRX-09.approved",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-09.waiting-reason",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "LRX-14.doctor-impersonation-denied",
+      "task": 14,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-01.hosted-purchase",
+      "task": 1,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "No qualified shared dataset, provider test mode or hosted role accounts; do not submit payment"
+    },
+    {
+      "id": "LRX-02.hosted-roles",
+      "task": 2,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "No dedicated qualified Doctor/Ops/pharmacy deployment"
+    },
+    {
+      "id": "LRX-04.ops-signin",
+      "task": 4,
+      "environment": "local-integrated",
+      "status": "BLOCKED",
+      "reason": "Published Ops staging source has no full-portal synthetic sign-in; component identity is explicitly a fixture"
+    },
+    {
+      "id": "LRX-05.hosted",
+      "task": 5,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-06.hosted",
+      "task": 6,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-07.hosted",
+      "task": 7,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-08.hosted",
+      "task": 8,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-09.hosted",
+      "task": 9,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-10.hosted",
+      "task": 10,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-11.hosted",
+      "task": 11,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-12.hosted",
+      "task": 12,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-13.hosted",
+      "task": 13,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-14.hosted",
+      "task": 14,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-15.hosted",
+      "task": 15,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-16.artifacts",
+      "task": 16,
+      "environment": "artifact-review",
+      "status": "BLOCKED",
+      "reason": "Existing sanitized historical server/payment/query evidence was not present; no production investigation authorized"
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/doctor/patients/engineer_dev_patient_a/notes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_b/chart",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/doctor/appointments/engineer_dev_completion_1798544624356/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 403
+    }
+  ]
+}

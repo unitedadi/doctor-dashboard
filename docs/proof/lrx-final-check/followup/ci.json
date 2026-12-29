@@ -1,0 +1,58 @@
+{
+  "pr9089": {
+    "status": "completed",
+    "mergeSha": "69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8"
+  },
+  "exactMergeRuns": [
+    {
+      "id": 24118,
+      "definition": 93,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8",
+      "reason": "individualCI"
+    }
+  ],
+  "recentRuns": [
+    {
+      "id": 24145,
+      "definition": 93,
+      "status": "completed",
+      "result": "failed",
+      "sha": "c5f63a1fbaa0282dd476881b1b83dc5f861735a5",
+      "reason": "individualCI"
+    },
+    {
+      "id": 24139,
+      "definition": 93,
+      "status": "completed",
+      "result": "failed",
+      "sha": "16a0c8772c3ea1dd44648ae0c703e541ca0185d4",
+      "reason": "individualCI"
+    },
+    {
+      "id": 24135,
+      "definition": 93,
+      "status": "completed",
+      "result": "failed",
+      "sha": "0f7e1d233c81fbf0109596b5eb021a3c5315a5e3",
+      "reason": "individualCI"
+    },
+    {
+      "id": 24127,
+      "definition": 93,
+      "status": "completed",
+      "result": "failed",
+      "sha": "5e0c531144182c2a17a8082b9c4915180cace75a",
+      "reason": "individualCI"
+    },
+    {
+      "id": 24123,
+      "definition": 93,
+      "status": "completed",
+      "result": "failed",
+      "sha": "895217310b25c972ea4b86269ab1df3bacc636ca",
+      "reason": "individualCI"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "local-component-harness",
+  "actor_role": "support_team",
+  "real_stripe_test_mode": false,
+  "checks": [
+    "pause 1 month(s), anchored resume date, early resume and retained history",
+    "pause 2 month(s), anchored resume date, early resume and retained history",
+    "tampered 3-month request refused; UI has no 3-month option",
+    "inactive member: medication link withheld; renewal link offered without messaging",
+    "existing cancellation dialog, reason, completion and history"
+  ],
+  "screenshots": [
+    "/workspace/lrx-final-check/followup/membership/01-active.png",
+    "/workspace/lrx-final-check/followup/membership/02-paused-1-month.png",
+    "/workspace/lrx-final-check/followup/membership/02-paused-2-month.png",
+    "/workspace/lrx-final-check/followup/membership/03-three-month-request-refused.png",
+    "/workspace/lrx-final-check/followup/membership/04-inactive-renewal-only.png",
+    "/workspace/lrx-final-check/followup/membership/05-cancellation-confirmation.png",
+    "/workspace/lrx-final-check/followup/membership/06-cancellation-kept.png"
+  ],
+  "status": "passed",
+  "video": false
+}

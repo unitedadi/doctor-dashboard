@@ -1,0 +1,31 @@
+{
+  "pr": 9107,
+  "status": "active",
+  "mergeStatus": "succeeded",
+  "sourceSha": "ec03e024f971ce4b82a08250717d25cc99978d84",
+  "mergeSha": "537daadda0c5d169d1b151e557f2f0103e6b31f3",
+  "policies": [
+    {
+      "type": "Build",
+      "required": true,
+      "status": "queued",
+      "expired": false
+    }
+  ],
+  "builds": [
+    {
+      "id": 24159,
+      "definition": 103,
+      "status": "notStarted",
+      "result": null,
+      "sha": "537daadda0c5d169d1b151e557f2f0103e6b31f3"
+    },
+    {
+      "id": 24155,
+      "definition": 103,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "a5e55bdbb16c65b4feb9df46e74ab69a9dd4d39c"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "timezone": "Asia/Dubai",
+  "total": 6,
+  "counts": {
+    "unqualified": 1,
+    "weight_loss_program": 2,
+    "follow_up": 2,
+    "lab_result_consultation": 1
+  },
+  "doctors": [
+    {
+      "doctor_id": "engineer_dev_doctor",
+      "name": "Dr. Engineer Test (dev)"
+    },
+    {
+      "doctor_id": "engineer_dev_doctor_b",
+      "name": "Synthetic Doctor B"
+    }
+  ],
+  "items": [
+    {
+      "consultation_id": "engineer_dev_accept_initial",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor",
+      "doctor_name": "Dr. Engineer Test (dev)",
+      "scheduled_start_at": "2026-12-29T08:00:00.000Z",
+      "call_type": "weight_loss_program",
+      "call_type_label": "Weight Loss Program"
+    },
+    {
+      "consultation_id": "engineer_dev_accept_follow",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor",
+      "doctor_name": "Dr. Engineer Test (dev)",
+      "scheduled_start_at": "2026-12-29T09:00:00.000Z",
+      "call_type": "follow_up",
+      "call_type_label": "Follow-up"
+    },
+    {
+      "consultation_id": "engineer_dev_accept_negative",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor",
+      "doctor_name": "Dr. Engineer Test (dev)",
+      "scheduled_start_at": "2026-12-29T10:00:00.000Z",
+      "call_type": "unqualified",
+      "call_type_label": "Unqualified"
+    },
+    {
+      "consultation_id": "engineer_dev_accept_lab",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor",
+      "doctor_name": "Dr. Engineer Test (dev)",
+      "scheduled_start_at": "2026-12-29T11:00:00.000Z",
+      "call_type": "lab_result_consultation",
+      "call_type_label": "Lab Result Consultation"
+    },
+    {
+      "consultation_id": "engineer_dev_accept_other_initial",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor_b",
+      "doctor_name": "Synthetic Doctor B",
+      "scheduled_start_at": "2026-12-29T12:00:00.000Z",
+      "call_type": "weight_loss_program",
+      "call_type_label": "Weight Loss Program"
+    },
+    {
+      "consultation_id": "engineer_dev_accept_other_follow",
+      "source": "rx",
+      "doctor_id": "engineer_dev_doctor_b",
+      "doctor_name": "Synthetic Doctor B",
+      "scheduled_start_at": "2026-12-29T13:00:00.000Z",
+      "call_type": "follow_up",
+      "call_type_label": "Follow-up"
+    }
+  ]
+}

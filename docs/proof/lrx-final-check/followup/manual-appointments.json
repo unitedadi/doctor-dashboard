@@ -1,0 +1,38 @@
+[
+  {
+    "id": "engineer_dev_accept_initial",
+    "doctor": "engineer_dev_doctor",
+    "date": "2026-12-29",
+    "class": "weight_loss_program"
+  },
+  {
+    "id": "engineer_dev_accept_follow",
+    "doctor": "engineer_dev_doctor",
+    "date": "2026-12-29",
+    "class": "follow_up"
+  },
+  {
+    "id": "engineer_dev_accept_negative",
+    "doctor": "engineer_dev_doctor",
+    "date": "2026-12-29",
+    "class": "unqualified"
+  },
+  {
+    "id": "engineer_dev_accept_lab",
+    "doctor": "engineer_dev_doctor",
+    "date": "2026-12-29",
+    "class": "lab_result_consultation"
+  },
+  {
+    "id": "engineer_dev_accept_other_initial",
+    "doctor": "engineer_dev_doctor_b",
+    "date": "2026-12-29",
+    "class": "weight_loss_program"
+  },
+  {
+    "id": "engineer_dev_accept_other_follow",
+    "doctor": "engineer_dev_doctor_b",
+    "date": "2026-12-29",
+    "class": "follow_up"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "services.json": {
+    "success": true,
+    "numTotalTests": 51,
+    "numPassedTests": 51,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "persistence.json": {
+    "success": true,
+    "numTotalTests": 34,
+    "numPassedTests": 34,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "checkout.json": {
+    "success": true,
+    "numTotalTests": 58,
+    "numPassedTests": 58,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "storefront.json": {
+    "success": true,
+    "numTotalTests": 19,
+    "numPassedTests": 19,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "prescription-acceptance.json": {
+    "success": false,
+    "numTotalTests": 3,
+    "numPassedTests": 1,
+    "numFailedTests": 2,
+    "numPendingTests": 0
+  },
+  "notes-panels.json": {
+    "success": true,
+    "numTotalTests": 6,
+    "numPassedTests": 6,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "safety-baseline.json": {
+    "success": true,
+    "numTotalTests": 48,
+    "numPassedTests": 48,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  }
+}

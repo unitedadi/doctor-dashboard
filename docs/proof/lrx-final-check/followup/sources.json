@@ -1,0 +1,23 @@
+{
+  "backend": {
+    "branch": "engineer/lrx-final-check-usage",
+    "sha": "ec03e024f971ce4b82a08250717d25cc99978d84"
+  },
+  "doctor": {
+    "branch": "staging/lifestyle-rx",
+    "sha": "4fe3922ed3c5b8cc6d416c5aa722c415f1b8e258"
+  },
+  "ops": {
+    "branch": "staging/lifestyle-rx",
+    "sha": "09f769f0662b51bbf1b880fc0ebcab8180769c2b"
+  },
+  "checkout": {
+    "branch": "staging/lifestyle-rx",
+    "sha": "8171acb20e9c73507f771faaa113c4892a2f1b21"
+  },
+  "storefront": {
+    "branch": "lifestyle-rx-staging",
+    "sha": "6209cb714991279c44a6798dedda5ac19f7b3a2c"
+  },
+  "testedBackendProductBase": "895217310b25c972ea4b86269ab1df3bacc636ca"
+}

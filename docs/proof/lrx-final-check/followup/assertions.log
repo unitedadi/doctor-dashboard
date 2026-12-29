@@ -1,0 +1,229 @@
+PASS LRX-02.local-isolation 
+PASS LRX-04.doctor-signin 
+PASS LRX-13.open-chart 
+PASS LRX-13.save-refresh 
+PASS LRX-13.timeline-readback 
+PASS LRX-13.household-isolation 
+PASS LRX-13.complete-retains-notes 
+FAIL LRX-07.lab-empty-state locator.waitFor: Timeout 3500ms exceeded.
+BLOCKED LRX-10.pdf-fields No generated Direct Purchase PDF fixture yet: guarded doctor cannot approve legacy-routed order; field checks require actual PDF bytes
+FAIL LRX-12.doctor-filter locator.waitFor: Timeout 3500ms exceeded.
+PASS LRX-12.backend-totals 
+FAIL LRX-08.review-controls locator.waitFor: Timeout 3500ms exceeded.
+PASS LRX-01.paid-link-readback 
+FAIL LRX-14.treating-doctor returning_patient_not_routed_to_treating_doctor
+PASS LRX-08.action-approve 
+FAIL LRX-08.action-reject locator.waitFor: Timeout 3500ms exceeded.
+FAIL LRX-08.action-request-info locator.waitFor: Timeout 3500ms exceeded.
+FAIL LRX-08.action-no-answer locator.waitFor: Timeout 3500ms exceeded.
+PASS LRX-12.api-doctor-a 
+PASS LRX-12.api-doctor-b 
+PASS LRX-12.api-doctor-b-unqualified 
+PASS LRX-12.api-empty-date 
+PASS LRX-03.root 
+FAIL LRX-03.retention lost_filter:date_from
+FAIL LRX-03.customer-bookmark legacy_destination
+PASS LRX-03.bucket-no_show_recovery 
+PASS LRX-03.bucket-completed_without_prescription 
+PASS LRX-03.bucket-prescribed_unpaid 
+PASS LRX-03.bucket-consultation_prescribed_unpaid 
+PASS LRX-03.bucket-refill_due 
+PASS LRX-03.bucket-refill_request_incomplete 
+FAIL LRX-12.ops-filter locator.waitFor: Timeout 5000ms exceeded.
+FAIL LRX-09.unapproved unapproved:dispense_gate
+FAIL LRX-09.rejected rejected:dispense_gate
+PASS LRX-09.approved 
+FAIL LRX-09.waiting-reason locator.waitFor: Timeout 5000ms exceeded.
+PASS LRX-14.doctor-impersonation-denied 
+BLOCKED LRX-01.hosted-purchase No qualified shared dataset, provider test mode or hosted role accounts; do not submit payment
+BLOCKED LRX-02.hosted-roles No dedicated qualified Doctor/Ops/pharmacy deployment
+BLOCKED LRX-04.ops-signin Published Ops staging source has no full-portal synthetic sign-in; component identity is explicitly a fixture
+BLOCKED LRX-05.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-06.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-07.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-08.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-09.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-10.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-11.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-12.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-13.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-14.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-15.hosted Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+BLOCKED LRX-16.artifacts Existing sanitized historical server/payment/query evidence was not present; no production investigation authorized
+PASS services.json:doctorPurchaseIntakeCompletion.test.ts:1  doctor post-payment direct-purchase intake completion and approval lets the doctor enter details and approve in one step when the patient paid before intake, unblocking pharmacy dispense
+PASS services.json:doctorPurchaseIntakeCompletion.test.ts:2  doctor post-payment direct-purchase intake completion and approval supports saving details only on an already-linked NOT_SUBMITTED patient, moving it to purchase_review for separate approval
+PASS services.json:doctorPurchaseIntakeCompletion.test.ts:3  doctor post-payment direct-purchase intake completion and approval enforces auth, version, adult DOB, meaningful name, member lock, and lookalike safety guards
+PASS services.json:doctorPurchaseIntakeCompletion.test.ts:4  doctor post-payment direct-purchase intake completion and approval lets the doctor pick an already-complete existing member and approve, and rejects changing a bound patient
+PASS services.json:routePaidDirectPurchaseToDoctorReview.test.ts:1  routes a paid direct purchase with a known patient into doctor review once
+PASS services.json:routePaidDirectPurchaseToDoctorReview.test.ts:2  leaves true post-payment intake (no patient yet) as NOT_SUBMITTED
+PASS services.json:routePaidDirectPurchaseToDoctorReview.test.ts:3  ignores non-direct shipment purchases
+PASS services.json:directPurchaseReviewEvidence.test.ts:1  direct-purchase prescription evidence accepts the exact existing clinician approval without inventing an uploaded document
+PASS services.json:directPurchaseReviewEvidence.test.ts:2  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched patient
+PASS services.json:directPurchaseReviewEvidence.test.ts:3  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched customer
+PASS services.json:directPurchaseReviewEvidence.test.ts:4  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched future issuance
+PASS services.json:directPurchaseReviewEvidence.test.ts:5  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched expired approval
+PASS services.json:directPurchaseReviewEvidence.test.ts:6  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched cart quantity
+PASS services.json:directPurchaseReviewEvidence.test.ts:7  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review member
+PASS services.json:directPurchaseReviewEvidence.test.ts:8  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review cart
+PASS services.json:directPurchaseReviewEvidence.test.ts:9  direct-purchase prescription evidence reports an unverified document as uploaded, preserving the database guard
+PASS services.json:directPurchaseReviewEvidence.test.ts:10  direct-purchase prescription evidence includes purchase-review prescriptions in the correct doctor chart without crossing patient or doctor boundaries
+PASS services.json:directPurchaseReviewEvidence.test.ts:11  legacy mixed-case basket repair uses the same signature as PostgreSQL for mixed-case SKUs, duplicate rows and reversed input
+PASS services.json:directPurchaseReviewEvidence.test.ts:12  legacy mixed-case basket repair repairs only the legacy binding, backs up before/after, and creates no prescription, order, booking or approval
+PASS services.json:directPurchaseReviewEvidence.test.ts:13  legacy mixed-case basket repair refuses repair for wrong patient without writes
+PASS services.json:directPurchaseReviewEvidence.test.ts:14  legacy mixed-case basket repair refuses repair for wrong dose without writes
+PASS services.json:directPurchaseReviewEvidence.test.ts:15  legacy mixed-case basket repair refuses repair for revoked without writes
+PASS services.json:directPurchaseReviewEvidence.test.ts:16  legacy mixed-case basket repair refuses repair for expired without writes
+PASS services.json:directPurchaseReviewEvidence.test.ts:17  legacy mixed-case basket repair refuses repair for missing clinician approval without writes
+PASS services.json:directPurchaseReviewEvidence.test.ts:18  legacy mixed-case basket repair refuses to promote an unverified review even when a clinician record exists
+PASS services.json:directPurchaseReviewEvidence.test.ts:19  legacy mixed-case basket repair refuses a stale version without changing the review or audit
+PASS services.json:directPurchaseReviewEvidence.test.ts:20  legacy mixed-case basket repair refuses dispatched orders without touching shipment state
+PASS services.json:directPurchaseReviewEvidence.test.ts:21  paid review replay leaves paid-review signatures unchanged during payment replay
+PASS services.json:shipmentPrescriptionVisibility.test.ts:1  evaluateShipmentPrescriptionVisibility flags a paid Rx shipment with no document and no linked clinician Rx (DL-MX5CQ shape)
+PASS services.json:shipmentPrescriptionVisibility.test.ts:2  evaluateShipmentPrescriptionVisibility treats an attached document as prescription_attached even before pharmacist VERIFY
+PASS services.json:shipmentPrescriptionVisibility.test.ts:3  evaluateShipmentPrescriptionVisibility treats a linked clinician weight-loss Rx as attached without a purchase-review document
+PASS services.json:shipmentPrescriptionVisibility.test.ts:4  evaluateShipmentPrescriptionVisibility does not invent Rx blockers for non-prescription paid shipments
+PASS services.json:shipmentPrescriptionVisibility.test.ts:5  direct purchase release projection does not treat a stored VERIFIED marker as releasable (document=false)
+PASS services.json:shipmentPrescriptionVisibility.test.ts:6  direct purchase release projection does not treat a stored VERIFIED marker as releasable (document=true)
+PASS services.json:patientNoteTimeline.test.ts:1  patient notes in isolated in-memory PostgreSQL completes the actual Rx service without losing earlier notes or unrelated metadata, including an empty completion payload
+PASS services.json:patientNoteTimeline.test.ts:2  patient notes in isolated in-memory PostgreSQL keeps earlier consultation text visible when a completion reuses the note field
+PASS services.json:patientNoteTimeline.test.ts:3  patient notes in isolated in-memory PostgreSQL preserves original and edited snapshots, author and time for all four sources, and rolls history back with a failed save
+PASS services.json:patientNoteTimeline.test.ts:4  patient notes in isolated in-memory PostgreSQL orders every source together, returns more than 100 notes, and excludes other patients and ambiguous Ops identity
+PASS services.json:patientNoteTimeline.test.ts:5  patient notes in isolated in-memory PostgreSQL captures a pre-migration note on its first edit without fabricating historical versions
+PASS services.json:appointmentCallTypes.test.ts:1  appointment call types classifies {"consultation_kind":"INITIAL"} once as weight_loss_program
+PASS services.json:appointmentCallTypes.test.ts:2  appointment call types classifies {"consultation_kind":"FOLLOW_UP"} once as follow_up
+PASS services.json:appointmentCallTypes.test.ts:3  appointment call types classifies {"consultation_kind":"LAB_REVIEW"} once as lab_result_consultation
+PASS services.json:appointmentCallTypes.test.ts:4  appointment call types classifies {"consultation_kind":"INITIAL","outcome":"NOT_ELIGIBLE"} once as unqualified
+PASS services.json:appointmentCallTypes.test.ts:5  appointment call types classifies {"consultation_kind":"FOLLOW_UP","doctor_outcome":"INELIGIBLE"} once as unqualified
+PASS services.json:appointmentCallTypes.test.ts:6  appointment call types classifies {"consultation_kind":"LAB_REVIEW","outcome":"NOT_ELIGIBLE"} once as unqualified
+PASS services.json:appointmentCallTypes.test.ts:7  appointment call types classifies {"consultation_kind":null} once as weight_loss_program
+PASS services.json:appointmentCallTypes.test.ts:8  appointment call types classifies {"consultation_kind":"follow_up","outcome":" not_eligible "} once as unqualified
+PASS services.json:appointmentCallTypes.test.ts:9  appointment call types counts a mirrored appointment once and preserves negative evidence in either order
+PASS services.json:appointmentCallTypes.test.ts:10  appointment call types keeps distinct IDs even with identical doctor, patient and time
+PASS services.json:appointmentCallTypes.test.ts:11  appointment call types retains lab review evidence from a mirror
+PASS services.json:appointmentCallTypes.test.ts:12  appointment call types filters after deduplication, and totals equal the manual sample-day count
+PASS persistence.json:rxSubscriptionPause.test.ts:1  whole anchored billing cycles skips exactly 1 cycle(s), including February, without drifting from the 31st
+PASS persistence.json:rxSubscriptionPause.test.ts:2  whole anchored billing cycles skips exactly 2 cycle(s), including February, without drifting from the 31st
+PASS persistence.json:rxSubscriptionPause.test.ts:3  whole anchored billing cycles refuses invalid length 0
+PASS persistence.json:rxSubscriptionPause.test.ts:4  whole anchored billing cycles refuses invalid length 3
+PASS persistence.json:rxSubscriptionPause.test.ts:5  whole anchored billing cycles refuses invalid length 12
+PASS persistence.json:rxSubscriptionPause.test.ts:6  whole anchored billing cycles refuses invalid length -1
+PASS persistence.json:rxSubscriptionPause.test.ts:7  whole anchored billing cycles refuses invalid length 1.5
+PASS persistence.json:rxSubscriptionPause.test.ts:8  whole anchored billing cycles refuses invalid length NaN
+PASS persistence.json:rxSubscriptionPause.test.ts:9  whole anchored billing cycles retains leap-year month ends and the time of day
+PASS persistence.json:rxSubscriptionPause.test.ts:10  durable Ops pause / resume pauses 1 cycle(s), shows Paused, denies medication links and audits the actor
+PASS persistence.json:rxSubscriptionPause.test.ts:11  durable Ops pause / resume pauses 2 cycle(s), shows Paused, denies medication links and audits the actor
+PASS persistence.json:rxSubscriptionPause.test.ts:12  durable Ops pause / resume rejects three months before provider reads or writes
+PASS persistence.json:rxSubscriptionPause.test.ts:13  durable Ops pause / resume resumes early without changing the anchor or losing history
+PASS persistence.json:rxSubscriptionPause.test.ts:14  durable Ops pause / resume auto-resumes by provider readback, once, even with no webhook
+PASS persistence.json:rxSubscriptionPause.test.ts:15  durable Ops pause / resume never retries an uncertain write; a fresh GET confirms the accepted exact request
+PASS persistence.json:rxSubscriptionPause.test.ts:16  durable Ops pause / resume keeps an unaccepted request pending and refuses changed identity or a second write
+PASS persistence.json:rxSubscriptionPause.test.ts:17  durable Ops pause / resume refuses pause of PAST_DUE
+PASS persistence.json:rxSubscriptionPause.test.ts:18  durable Ops pause / resume refuses pause of EXPIRED
+PASS persistence.json:rxSubscriptionPause.test.ts:19  durable Ops pause / resume refuses pause of CANCELS_AT_PERIOD_END
+PASS persistence.json:rxSubscriptionPause.test.ts:20  durable Ops pause / resume refuses pause of TRIALING
+PASS persistence.json:rxSubscriptionPause.test.ts:21  durable Ops pause / resume cannot act on another customer or a non-monthly Stripe schedule
+PASS persistence.json:rxSubscriptionPause.test.ts:22  fresh provider state defeats delayed pause and resume webhooks without losing the staff audit
+PASS persistence.json:rxSubscriptionPause.test.ts:23  maps the native Stripe paused status to PAUSED, never PAST_DUE
+PASS persistence.json:rxSubscriptionPause.test.ts:24  medication membership policy for ACTIVE
+PASS persistence.json:rxSubscriptionPause.test.ts:25  medication membership policy for TRIALING
+PASS persistence.json:rxSubscriptionPause.test.ts:26  medication membership policy for CANCELS_AT_PERIOD_END
+PASS persistence.json:rxSubscriptionPause.test.ts:27  medication membership policy for PAST_DUE
+PASS persistence.json:rxSubscriptionPause.test.ts:28  medication membership policy for EXPIRED
+PASS persistence.json:rxSubscriptionPause.test.ts:29  terminal Stripe status wins over residual collection-pause metadata
+PASS persistence.json:rxSubscriptionPause.test.ts:30  pause overrides a valid paid medication-purchase access overlay
+PASS persistence.json:directPurchaseCreateIdempotency.test.ts:1  Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated adyen requests
+PASS persistence.json:directPurchaseCreateIdempotency.test.ts:2  Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated tabby requests
+PASS persistence.json:directPurchaseCreateIdempotency.test.ts:3  Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated tamara requests
+PASS persistence.json:directPurchaseCreateIdempotency.test.ts:4  Direct Purchase HTTP keyed create keeps an uncertain order blocked across request retries instead of executing the provider again
+PASS checkout.json:Summary.paymentRecovery.test.tsx:1 Summary commit-free payment preparation keeps payment controls closed when an existing payment needs collection recovery
+PASS checkout.json:Summary.paymentRecovery.test.tsx:2 Summary commit-free payment preparation reuses the shipments attempt key after a rejected request and remount
+PASS checkout.json:Summary.paymentRecovery.test.tsx:3 Summary commit-free payment preparation blocks a refreshed shipments checkout whose create response was lost
+PASS checkout.json:Summary.paymentRecovery.test.tsx:4 Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (SDK_ERROR)
+PASS checkout.json:Summary.paymentRecovery.test.tsx:5 Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (NETWORK_ERROR)
+PASS checkout.json:Summary.paymentRecovery.test.tsx:6 Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (4111111111111111)
+PASS checkout.json:Summary.paymentRecovery.test.tsx:7 Summary commit-free payment preparation reconciles SDK errors after submission using the in-memory order when storage is unavailable
+PASS checkout.json:Summary.paymentRecovery.test.tsx:8 Summary commit-free payment preparation checks a restored submitted order before displaying payment controls
+PASS checkout.json:Summary.paymentRecovery.test.tsx:9 Summary commit-free payment preparation reconciles SDK errors during an in-flight submission even before an order reference returns
+PASS checkout.json:Summary.paymentRecovery.test.tsx:10 Summary commit-free payment preparation blocks a double submission, then requests review of a changed visit price
+PASS checkout.json:Summary.paymentRecovery.test.tsx:11 Summary commit-free payment preparation returns to slot selection only when the server proves payment never started
+PASS checkout.json:Summary.paymentRecovery.test.tsx:12 Summary commit-free payment preparation reconciles uncertain create (409) without resubmitting
+PASS checkout.json:Summary.paymentRecovery.test.tsx:13 Summary commit-free payment preparation reconciles uncertain create (500) without resubmitting
+PASS checkout.json:Summary.paymentRecovery.test.tsx:14 Summary commit-free payment preparation reconciles uncertain create (0) without resubmitting
+PASS checkout.json:Summary.paymentRecovery.test.tsx:15 Summary commit-free payment preparation allows another submission only after canonical retryable status
+PASS checkout.json:Summary.paymentRecovery.test.tsx:16 Summary commit-free payment preparation resolves a successful Adyen action even when browser storage throws
+PASS checkout.json:Summary.paymentRecovery.test.tsx:17 Summary commit-free payment preparation offers card recovery for tabby_checkout_rejected
+PASS checkout.json:Summary.paymentRecovery.test.tsx:18 Summary commit-free payment preparation offers card recovery for tabby_customer_required
+PASS checkout.json:Summary.paymentRecovery.test.tsx:19 Summary commit-free payment preparation offers card recovery for contact_needed
+PASS checkout.json:Summary.paymentRecovery.test.tsx:20 Summary commit-free payment preparation offers Tamara only after eligibility and sends its exact quote including the 5% fee
+PASS checkout.json:Summary.paymentRecovery.test.tsx:21 Summary commit-free payment preparation keeps wallet credit off when a checkout opens with Tamara already selected
+PASS checkout.json:Summary.paymentRecovery.test.tsx:22 Summary commit-free payment preparation preserves the Rx follow-up flow when reopening a paid Tamara checkout
+PASS checkout.json:Summary.paymentRecovery.test.tsx:23 Summary commit-free payment preparation quotes and pays only new IV bundle add-ons with Tamara, without promo or wallet fields
+PASS checkout.json:Summary.paymentRecovery.test.tsx:24 Summary commit-free payment preparation falls back to card when a Tamara URL hint is opened before the backend enables it
+PASS checkout.json:Summary.paymentRecovery.test.tsx:25 Summary commit-free payment preparation does not show Tamara after an ineligible pre-check
+PASS checkout.json:Summary.paymentRecovery.test.tsx:26 Summary commit-free payment preparation resumes an existing Tamara checkout before allowing another payment
+PASS checkout.json:Summary.paymentRecovery.test.tsx:27 Summary commit-free payment preparation reopens the same verified unpaid tabby session after returning
+PASS checkout.json:Summary.paymentRecovery.test.tsx:28 Summary commit-free payment preparation reopens the same verified unpaid tamara session after returning
+PASS checkout.json:Summary.paymentRecovery.test.tsx:29 Summary commit-free payment preparation keeps Tamara resume closed for received
+PASS checkout.json:Summary.paymentRecovery.test.tsx:30 Summary commit-free payment preparation keeps Tamara resume closed for other-order
+PASS checkout.json:Summary.paymentRecovery.test.tsx:31 Summary commit-free payment preparation shows only the shipping charge returned by the backend: {"rxCart":true,"shipping":2900}
+PASS checkout.json:Summary.paymentRecovery.test.tsx:32 Summary commit-free payment preparation shows only the shipping charge returned by the backend: {"rxCart":true,"shipping":0}
+PASS checkout.json:Summary.paymentRecovery.test.tsx:33 Summary commit-free payment preparation shows only the shipping charge returned by the backend: {"rxCart":false,"shipping":2900}
+PASS checkout.json:Summary.paymentRecovery.test.tsx:34 Summary commit-free payment preparation shows only the shipping charge returned by the backend: {"rxCart":false,"shipping":0}
+PASS checkout.json:Summary.paymentRecovery.test.tsx:35 Summary commit-free payment preparation loads Adyen payment methods without creating an order
+PASS checkout.json:Summary.paymentRecovery.test.tsx:36 Summary commit-free payment preparation keeps the non-Safari Apple Pay code in a modal rather than a disconnected popup
+PASS checkout.json:Summary.paymentRecovery.test.tsx:37 Summary commit-free payment preparation validates embedded Apple Pay against the website domain without creating an order
+PASS checkout.json:Summary.paymentRecovery.test.tsx:38 Summary commit-free payment preparation refreshes pricing when cart quantities change without creating an order
+PASS checkout.json:Summary.paymentRecovery.test.tsx:39 Summary commit-free payment preparation quotes every product and quantity in a mixed Rx basket and uses the server payable total
+PASS checkout.json:Summary.paymentRecovery.test.tsx:40 Summary commit-free payment preparation loads hosted-summary payment methods with the checkout intent and no Firebase session
+PASS checkout.json:Summary.paymentRecovery.test.tsx:41 Summary commit-free payment preparation creates one order only after explicit confirmation when wallet covers the full total
+PASS checkout.json:Summary.paymentRecovery.test.tsx:42 Summary commit-free payment preparation does not create an order or reserve the promo when Apple Pay is cancelled and Tabby is selected
+PASS checkout.json:Summary.paymentRecovery.test.tsx:43 Summary commit-free payment preparation creates exactly one order only when Adyen submits valid payment data
+PASS checkout.json:api.test.ts:1 summary Adyen API sends the same Idempotency-Key for shipments adyen retries
+PASS checkout.json:api.test.ts:2 summary Adyen API sends the same Idempotency-Key for shipments tabby retries
+PASS checkout.json:api.test.ts:3 summary Adyen API sends the same Idempotency-Key for shipments tamara retries
+PASS checkout.json:api.test.ts:4 summary Adyen API authenticates read-only payment-method preparation with Firebase
+PASS checkout.json:api.test.ts:5 summary Adyen API uses a checkout intent as the hosted-summary credential without an empty bearer token
+PASS checkout.json:api.test.ts:6 summary Adyen API authenticates 3DS details with the same Firebase identity
+PASS checkout.json:api.test.ts:7 canonical member proof transport adds the member proof only to known own-backend quote/create paths
+PASS checkout.json:api.test.ts:8 canonical member proof transport does not send member proof when the body has no matching intent
+PASS checkout.json:api.test.ts:9 canonical payment status and deadline recognizes a recorded payment whose collection still needs attention
+PASS checkout.json:api.test.ts:10 canonical payment status and deadline maps PAID conservatively
+PASS checkout.json:api.test.ts:11 canonical payment status and deadline maps PENDING_PAYMENT conservatively
+PASS checkout.json:api.test.ts:12 canonical payment status and deadline maps FAILED conservatively
+PASS checkout.json:api.test.ts:13 canonical payment status and deadline does not turn unknown status or a missing reference into pending or confirmed
+PASS checkout.json:api.test.ts:14 canonical payment status and deadline never offers another checkout while payment evidence exists
+PASS checkout.json:api.test.ts:15 canonical payment status and deadline aborts a stalled mutation at 30 seconds without resubmitting
+PASS storefront.json:open-rx-purchase-cart.test.ts:1 immediate product cart opens immediately, sends the updated quantity and creates only one cart during rapid clicks
+PASS storefront.json:open-rx-purchase-cart.test.ts:2 immediate product cart reuses its key after a timeout and changes it only for a changed basket
+PASS storefront.json:open-rx-purchase-cart.test.ts:3 immediate product cart reopens the existing cart without creating another checkout
+PASS storefront.json:open-rx-purchase-cart.test.ts:4 immediate product cart keeps a failed addition retryable and rejects untrusted checkout URLs
+PASS storefront.json:open-rx-purchase-cart.test.ts:5 immediate product cart does not create or open an empty cart
+PASS storefront.json:open-rx-purchase-cart.test.ts:6 immediate product cart never uses the local preview adapter in production
+PASS storefront.json:open-rx-purchase-cart.test.ts:7 immediate product cart uses the actual API even for old development preview links
+PASS storefront.json:route.test.ts:1 Rx checkout URL contract forwards the supplied idempotency key and rejects malformed keys before calling upstream
+PASS storefront.json:route.test.ts:2 Rx checkout URL contract normalizes the production .co alias while preserving the intent and query
+PASS storefront.json:route.test.ts:3 Rx checkout URL contract keeps canonical checkout links unchanged
+PASS storefront.json:route.test.ts:4 Rx checkout URL contract rejects untrusted origin https://checkout.dardoc.co.evil.example/c/test
+PASS storefront.json:route.test.ts:5 Rx checkout URL contract rejects untrusted origin http://checkout.dardoc.co/c/test
+PASS storefront.json:route.test.ts:6 Rx checkout URL contract rejects untrusted origin https://checkout.dardoc.co:8443/c/test
+PASS storefront.json:route.test.ts:7 Rx staging purchase routing posts only to the configured purchase backend and returns staging checkout
+PASS storefront.json:route.test.ts:8 Rx staging purchase routing does not fall back to catalogue or assessment when the purchase target is absent
+PASS storefront.json:route.test.ts:9 Rx staging purchase routing does not contact a backend with enable flag false
+PASS storefront.json:route.test.ts:10 Rx staging purchase routing does not contact a backend with enable flag 
+PASS storefront.json:route.test.ts:11 Rx staging purchase routing does not contact a backend with enable flag TRUE
+PASS storefront.json:route.test.ts:12 Rx staging purchase routing rejects a production checkout link when staging checkout is configured
+FAIL prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:1  LRX-10: a clinical prescription has a retrievable PDF in the patient-file read model
+FAIL prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:2  LRX-15: paid prescription remains amendable before dispatch
+PASS prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:3  LRX-15: dispatched prescription is not amendable
+PASS LRX-13.five-surfaces-real-sql  records the real paired Portal and backend note journey against isolated PostgreSQL
+PASS LRX-06.membership-browser-1 pause 1 month(s), anchored resume date, early resume and retained history
+PASS LRX-06.membership-browser-2 pause 2 month(s), anchored resume date, early resume and retained history
+PASS LRX-06.membership-browser-3 tampered 3-month request refused; UI has no 3-month option
+PASS LRX-06.membership-browser-4 inactive member: medication link withheld; renewal link offered without messaging
+PASS LRX-06.membership-browser-5 existing cancellation dialog, reason, completion and history
+PASS simulator-1 fails closed for production, missing flag, unsafe database and provider credentials
+PASS simulator-2 idempotent seed; 1/2 skipped invoices retain Jan-31 anchor, auto resume and audit
+PASS simulator-3 early resume preserves history and next payment date
+PASS simulator-4 accepted charge then lost response/retry/refresh creates one order and one charge
+PASS simulator-5 processing and failed attempts never charge on retry
+PASS simulator-6 signed synthetic webhooks reject tampering and stale timestamps

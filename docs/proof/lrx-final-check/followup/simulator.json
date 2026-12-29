@@ -1,0 +1,30 @@
+{
+  "environment": "local-simulator",
+  "tests": [
+    {
+      "name": "fails closed for production, missing flag, unsafe database and provider credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "idempotent seed; 1/2 skipped invoices retain Jan-31 anchor, auto resume and audit",
+      "status": "PASS"
+    },
+    {
+      "name": "early resume preserves history and next payment date",
+      "status": "PASS"
+    },
+    {
+      "name": "accepted charge then lost response/retry/refresh creates one order and one charge",
+      "status": "PASS"
+    },
+    {
+      "name": "processing and failed attempts never charge on retry",
+      "status": "PASS"
+    },
+    {
+      "name": "signed synthetic webhooks reject tampering and stale timestamps",
+      "status": "PASS"
+    }
+  ],
+  "video": false
+}

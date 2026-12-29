@@ -1,0 +1,2688 @@
+{
+  "preparation": true,
+  "finalAcceptance": false,
+  "video": false,
+  "counts": {
+    "pass": 198,
+    "fail": 15,
+    "blocked": 16
+  },
+  "byTask": [
+    {
+      "task": 1,
+      "title": "Paid order patient linking",
+      "pass": 29,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 28,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 2,
+      "title": "Safe staging environment inventory",
+      "pass": 2,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 3,
+      "title": "Legacy Ops bookmarks and filters",
+      "pass": 7,
+      "fail": 2,
+      "blocked": 0,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 7,
+          "fail": 2,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 4,
+      "title": "Doctor, Ops and pharmacist verification tools",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 1
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 5,
+      "title": "Payment retries and Ops statuses",
+      "pass": 65,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 62,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 3,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 6,
+      "title": "Pause, resume, reactivation and membership",
+      "pass": 37,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 30,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 2,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 7,
+      "title": "Immediate lab PDF visibility and task closure",
+      "pass": 0,
+      "fail": 1,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 8,
+      "title": "Review decisions, DOB and unambiguous matching",
+      "pass": 1,
+      "fail": 4,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 1,
+          "fail": 3,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 9,
+      "title": "Approval and rejected-order pharmacy lock",
+      "pass": 1,
+      "fail": 3,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 1,
+          "fail": 3,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 10,
+      "title": "Exact ERX PDF and pharmacy handoff",
+      "pass": 6,
+      "fail": 1,
+      "blocked": 2,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 6,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 11,
+      "title": "Storefront → checkout → staging records",
+      "pass": 19,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 19,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 12,
+      "title": "Four appointment types, filters and deduplication",
+      "pass": 17,
+      "fail": 2,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 5,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 12,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 13,
+      "title": "All notes, history, refresh and unified timeline",
+      "pass": 11,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 5,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 1,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 14,
+      "title": "Treating-doctor routing and queue isolation",
+      "pass": 1,
+      "fail": 1,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 1,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 15,
+      "title": "Amend paid prescriptions before dispatch",
+      "pass": 1,
+      "fail": 1,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-regression": {
+          "pass": 1,
+          "fail": 1,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "task": 16,
+      "title": "Sanitized 14 December evidence",
+      "pass": 0,
+      "fail": 0,
+      "blocked": 1,
+      "environments": {
+        "local-integrated": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-current-doctor": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-router": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-backend": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-queue-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "hosted-staging": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "artifact-review": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 1
+        },
+        "local-regression": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-real-sql": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-component-billing-double": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        },
+        "local-simulator": {
+          "pass": 0,
+          "fail": 0,
+          "blocked": 0
+        }
+      }
+    }
+  ],
+  "environments": {
+    "local-integrated": {
+      "pass": 14,
+      "fail": 4,
+      "blocked": 2
+    },
+    "local-component-current-doctor": {
+      "pass": 1,
+      "fail": 3,
+      "blocked": 0
+    },
+    "local-component-real-router": {
+      "pass": 7,
+      "fail": 2,
+      "blocked": 0
+    },
+    "local-component-real-backend": {
+      "pass": 0,
+      "fail": 1,
+      "blocked": 0
+    },
+    "local-component-queue-double": {
+      "pass": 1,
+      "fail": 3,
+      "blocked": 0
+    },
+    "hosted-staging": {
+      "pass": 0,
+      "fail": 0,
+      "blocked": 13
+    },
+    "artifact-review": {
+      "pass": 0,
+      "fail": 0,
+      "blocked": 1
+    },
+    "local-regression": {
+      "pass": 163,
+      "fail": 2,
+      "blocked": 0
+    },
+    "local-component-real-sql": {
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0
+    },
+    "local-component-billing-double": {
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0
+    },
+    "local-simulator": {
+      "pass": 6,
+      "fail": 0,
+      "blocked": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "LRX-02.local-isolation",
+      "task": 2,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-04.doctor-signin",
+      "task": 4,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.open-chart",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.save-refresh",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.timeline-readback",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS",
+      "details": {
+        "notes": 110
+      }
+    },
+    {
+      "id": "LRX-13.household-isolation",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-13.complete-retains-notes",
+      "task": 13,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-07.lab-empty-state",
+      "task": 7,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "id": "LRX-10.pdf-fields",
+      "task": 10,
+      "environment": "local-integrated",
+      "status": "BLOCKED",
+      "reason": "No generated Direct Purchase PDF fixture yet: guarded doctor cannot approve legacy-routed order; field checks require actual PDF bytes"
+    },
+    {
+      "id": "LRX-12.doctor-filter",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded.",
+      "disposition": "WAITING_ON_TASK_12"
+    },
+    {
+      "id": "LRX-12.backend-totals",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-08.review-controls",
+      "task": 8,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded.",
+      "disposition": "WAITING_ON_TASK_8"
+    },
+    {
+      "id": "LRX-01.paid-link-readback",
+      "task": 1,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-14.treating-doctor",
+      "task": 14,
+      "environment": "local-integrated",
+      "status": "FAIL",
+      "reason": "returning_patient_not_routed_to_treating_doctor"
+    },
+    {
+      "id": "LRX-08.action-approve",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-08.action-reject",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded.",
+      "disposition": "WAITING_ON_TASK_8"
+    },
+    {
+      "id": "LRX-08.action-request-info",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded.",
+      "disposition": "WAITING_ON_TASK_8"
+    },
+    {
+      "id": "LRX-08.action-no-answer",
+      "task": 8,
+      "environment": "local-component-current-doctor",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 3500ms exceeded.",
+      "disposition": "WAITING_ON_TASK_8"
+    },
+    {
+      "id": "LRX-12.api-doctor-a",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-doctor-b",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-doctor-b-unqualified",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.api-empty-date",
+      "task": 12,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.root",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.retention",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "FAIL",
+      "reason": "lost_filter:date_from"
+    },
+    {
+      "id": "LRX-03.customer-bookmark",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "FAIL",
+      "reason": "legacy_destination"
+    },
+    {
+      "id": "LRX-03.bucket-no_show_recovery",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-completed_without_prescription",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-prescribed_unpaid",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-consultation_prescribed_unpaid",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-refill_due",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-03.bucket-refill_request_incomplete",
+      "task": 3,
+      "environment": "local-component-real-router",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-12.ops-filter",
+      "task": 12,
+      "environment": "local-component-real-backend",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 5000ms exceeded.",
+      "disposition": "WAITING_ON_TASK_12"
+    },
+    {
+      "id": "LRX-09.unapproved",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "unapproved:dispense_gate"
+    },
+    {
+      "id": "LRX-09.rejected",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "rejected:dispense_gate"
+    },
+    {
+      "id": "LRX-09.approved",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-09.waiting-reason",
+      "task": 9,
+      "environment": "local-component-queue-double",
+      "status": "FAIL",
+      "reason": "locator.waitFor: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "LRX-14.doctor-impersonation-denied",
+      "task": 14,
+      "environment": "local-integrated",
+      "status": "PASS"
+    },
+    {
+      "id": "LRX-01.hosted-purchase",
+      "task": 1,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "No qualified shared dataset, provider test mode or hosted role accounts; do not submit payment"
+    },
+    {
+      "id": "LRX-02.hosted-roles",
+      "task": 2,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "No dedicated qualified Doctor/Ops/pharmacy deployment"
+    },
+    {
+      "id": "LRX-04.ops-signin",
+      "task": 4,
+      "environment": "local-integrated",
+      "status": "BLOCKED",
+      "reason": "Published Ops staging source has no full-portal synthetic sign-in; component identity is explicitly a fixture"
+    },
+    {
+      "id": "LRX-05.hosted",
+      "task": 5,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-06.hosted",
+      "task": 6,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-07.hosted",
+      "task": 7,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-08.hosted",
+      "task": 8,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-09.hosted",
+      "task": 9,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-10.hosted",
+      "task": 10,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-11.hosted",
+      "task": 11,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-12.hosted",
+      "task": 12,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-13.hosted",
+      "task": 13,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-14.hosted",
+      "task": 14,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-15.hosted",
+      "task": 15,
+      "environment": "hosted-staging",
+      "status": "BLOCKED",
+      "reason": "Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it"
+    },
+    {
+      "id": "LRX-16.artifacts",
+      "task": 16,
+      "environment": "artifact-review",
+      "status": "BLOCKED",
+      "reason": "Existing sanitized historical server/payment/query evidence was not present; no production investigation authorized"
+    },
+    {
+      "id": "services.json:doctorPurchaseIntakeCompletion.test.ts:1",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " doctor post-payment direct-purchase intake completion and approval lets the doctor enter details and approve in one step when the patient paid before intake, unblocking pharmacy dispense"
+    },
+    {
+      "id": "services.json:doctorPurchaseIntakeCompletion.test.ts:2",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " doctor post-payment direct-purchase intake completion and approval supports saving details only on an already-linked NOT_SUBMITTED patient, moving it to purchase_review for separate approval"
+    },
+    {
+      "id": "services.json:doctorPurchaseIntakeCompletion.test.ts:3",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " doctor post-payment direct-purchase intake completion and approval enforces auth, version, adult DOB, meaningful name, member lock, and lookalike safety guards"
+    },
+    {
+      "id": "services.json:doctorPurchaseIntakeCompletion.test.ts:4",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " doctor post-payment direct-purchase intake completion and approval lets the doctor pick an already-complete existing member and approve, and rejects changing a bound patient"
+    },
+    {
+      "id": "services.json:routePaidDirectPurchaseToDoctorReview.test.ts:1",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " routes a paid direct purchase with a known patient into doctor review once"
+    },
+    {
+      "id": "services.json:routePaidDirectPurchaseToDoctorReview.test.ts:2",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " leaves true post-payment intake (no patient yet) as NOT_SUBMITTED"
+    },
+    {
+      "id": "services.json:routePaidDirectPurchaseToDoctorReview.test.ts:3",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " ignores non-direct shipment purchases"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:1",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence accepts the exact existing clinician approval without inventing an uploaded document"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:2",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched patient"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:3",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched customer"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:4",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched future issuance"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:5",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched expired approval"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:6",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched cart quantity"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:7",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review member"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:8",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review cart"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:9",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence reports an unverified document as uploaded, preserving the database guard"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:10",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct-purchase prescription evidence includes purchase-review prescriptions in the correct doctor chart without crossing patient or doctor boundaries"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:11",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair uses the same signature as PostgreSQL for mixed-case SKUs, duplicate rows and reversed input"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:12",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair repairs only the legacy binding, backs up before/after, and creates no prescription, order, booking or approval"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:13",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses repair for wrong patient without writes"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:14",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses repair for wrong dose without writes"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:15",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses repair for revoked without writes"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:16",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses repair for expired without writes"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:17",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses repair for missing clinician approval without writes"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:18",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses to promote an unverified review even when a clinician record exists"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:19",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses a stale version without changing the review or audit"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:20",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " legacy mixed-case basket repair refuses dispatched orders without touching shipment state"
+    },
+    {
+      "id": "services.json:directPurchaseReviewEvidence.test.ts:21",
+      "task": 1,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " paid review replay leaves paid-review signatures unchanged during payment replay"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:1",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " evaluateShipmentPrescriptionVisibility flags a paid Rx shipment with no document and no linked clinician Rx (DL-MX5CQ shape)"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:2",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " evaluateShipmentPrescriptionVisibility treats an attached document as prescription_attached even before pharmacist VERIFY"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:3",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " evaluateShipmentPrescriptionVisibility treats a linked clinician weight-loss Rx as attached without a purchase-review document"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:4",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " evaluateShipmentPrescriptionVisibility does not invent Rx blockers for non-prescription paid shipments"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:5",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct purchase release projection does not treat a stored VERIFIED marker as releasable (document=false)"
+    },
+    {
+      "id": "services.json:shipmentPrescriptionVisibility.test.ts:6",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " direct purchase release projection does not treat a stored VERIFIED marker as releasable (document=true)"
+    },
+    {
+      "id": "services.json:patientNoteTimeline.test.ts:1",
+      "task": 13,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " patient notes in isolated in-memory PostgreSQL completes the actual Rx service without losing earlier notes or unrelated metadata, including an empty completion payload"
+    },
+    {
+      "id": "services.json:patientNoteTimeline.test.ts:2",
+      "task": 13,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " patient notes in isolated in-memory PostgreSQL keeps earlier consultation text visible when a completion reuses the note field"
+    },
+    {
+      "id": "services.json:patientNoteTimeline.test.ts:3",
+      "task": 13,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " patient notes in isolated in-memory PostgreSQL preserves original and edited snapshots, author and time for all four sources, and rolls history back with a failed save"
+    },
+    {
+      "id": "services.json:patientNoteTimeline.test.ts:4",
+      "task": 13,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " patient notes in isolated in-memory PostgreSQL orders every source together, returns more than 100 notes, and excludes other patients and ambiguous Ops identity"
+    },
+    {
+      "id": "services.json:patientNoteTimeline.test.ts:5",
+      "task": 13,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " patient notes in isolated in-memory PostgreSQL captures a pre-migration note on its first edit without fabricating historical versions"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:1",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"INITIAL\"} once as weight_loss_program"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:2",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"FOLLOW_UP\"} once as follow_up"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:3",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"LAB_REVIEW\"} once as lab_result_consultation"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:4",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"INITIAL\",\"outcome\":\"NOT_ELIGIBLE\"} once as unqualified"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:5",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"FOLLOW_UP\",\"doctor_outcome\":\"INELIGIBLE\"} once as unqualified"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:6",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"LAB_REVIEW\",\"outcome\":\"NOT_ELIGIBLE\"} once as unqualified"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:7",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":null} once as weight_loss_program"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:8",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types classifies {\"consultation_kind\":\"follow_up\",\"outcome\":\" not_eligible \"} once as unqualified"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:9",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types counts a mirrored appointment once and preserves negative evidence in either order"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:10",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types keeps distinct IDs even with identical doctor, patient and time"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:11",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types retains lab review evidence from a mirror"
+    },
+    {
+      "id": "services.json:appointmentCallTypes.test.ts:12",
+      "task": 12,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " appointment call types filters after deduplication, and totals equal the manual sample-day count"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:1",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles skips exactly 1 cycle(s), including February, without drifting from the 31st"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:2",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles skips exactly 2 cycle(s), including February, without drifting from the 31st"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:3",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length 0"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:4",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length 3"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:5",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length 12"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:6",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length -1"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:7",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length 1.5"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:8",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles refuses invalid length NaN"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:9",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " whole anchored billing cycles retains leap-year month ends and the time of day"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:10",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume pauses 1 cycle(s), shows Paused, denies medication links and audits the actor"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:11",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume pauses 2 cycle(s), shows Paused, denies medication links and audits the actor"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:12",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume rejects three months before provider reads or writes"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:13",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume resumes early without changing the anchor or losing history"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:14",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume auto-resumes by provider readback, once, even with no webhook"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:15",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume never retries an uncertain write; a fresh GET confirms the accepted exact request"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:16",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume keeps an unaccepted request pending and refuses changed identity or a second write"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:17",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume refuses pause of PAST_DUE"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:18",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume refuses pause of EXPIRED"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:19",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume refuses pause of CANCELS_AT_PERIOD_END"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:20",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume refuses pause of TRIALING"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:21",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " durable Ops pause / resume cannot act on another customer or a non-monthly Stripe schedule"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:22",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " fresh provider state defeats delayed pause and resume webhooks without losing the staff audit"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:23",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " maps the native Stripe paused status to PAUSED, never PAST_DUE"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:24",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " medication membership policy for ACTIVE"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:25",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " medication membership policy for TRIALING"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:26",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " medication membership policy for CANCELS_AT_PERIOD_END"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:27",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " medication membership policy for PAST_DUE"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:28",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " medication membership policy for EXPIRED"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:29",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " terminal Stripe status wins over residual collection-pause metadata"
+    },
+    {
+      "id": "persistence.json:rxSubscriptionPause.test.ts:30",
+      "task": 6,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " pause overrides a valid paid medication-purchase access overlay"
+    },
+    {
+      "id": "persistence.json:directPurchaseCreateIdempotency.test.ts:1",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated adyen requests"
+    },
+    {
+      "id": "persistence.json:directPurchaseCreateIdempotency.test.ts:2",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated tabby requests"
+    },
+    {
+      "id": "persistence.json:directPurchaseCreateIdempotency.test.ts:3",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " Direct Purchase HTTP keyed create creates one order and calls the synthetic provider once for concurrent/repeated tamara requests"
+    },
+    {
+      "id": "persistence.json:directPurchaseCreateIdempotency.test.ts:4",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " Direct Purchase HTTP keyed create keeps an uncertain order blocked across request retries instead of executing the provider again"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:1",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps payment controls closed when an existing payment needs collection recovery"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:2",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reuses the shipments attempt key after a rejected request and remount"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:3",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation blocks a refreshed shipments checkout whose create response was lost"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:4",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (SDK_ERROR)"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:5",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (NETWORK_ERROR)"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:6",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps pre-submission SDK errors retryable and sanitizes telemetry (4111111111111111)"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:7",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reconciles SDK errors after submission using the in-memory order when storage is unavailable"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:8",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation checks a restored submitted order before displaying payment controls"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:9",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reconciles SDK errors during an in-flight submission even before an order reference returns"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:10",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation blocks a double submission, then requests review of a changed visit price"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:11",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation returns to slot selection only when the server proves payment never started"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:12",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reconciles uncertain create (409) without resubmitting"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:13",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reconciles uncertain create (500) without resubmitting"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:14",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reconciles uncertain create (0) without resubmitting"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:15",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation allows another submission only after canonical retryable status"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:16",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation resolves a successful Adyen action even when browser storage throws"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:17",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation offers card recovery for tabby_checkout_rejected"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:18",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation offers card recovery for tabby_customer_required"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:19",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation offers card recovery for contact_needed"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:20",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation offers Tamara only after eligibility and sends its exact quote including the 5% fee"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:21",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps wallet credit off when a checkout opens with Tamara already selected"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:22",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation preserves the Rx follow-up flow when reopening a paid Tamara checkout"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:23",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation quotes and pays only new IV bundle add-ons with Tamara, without promo or wallet fields"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:24",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation falls back to card when a Tamara URL hint is opened before the backend enables it"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:25",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation does not show Tamara after an ineligible pre-check"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:26",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation resumes an existing Tamara checkout before allowing another payment"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:27",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reopens the same verified unpaid tabby session after returning"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:28",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation reopens the same verified unpaid tamara session after returning"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:29",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps Tamara resume closed for received"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:30",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps Tamara resume closed for other-order"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:31",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation shows only the shipping charge returned by the backend: {\"rxCart\":true,\"shipping\":2900}"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:32",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation shows only the shipping charge returned by the backend: {\"rxCart\":true,\"shipping\":0}"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:33",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation shows only the shipping charge returned by the backend: {\"rxCart\":false,\"shipping\":2900}"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:34",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation shows only the shipping charge returned by the backend: {\"rxCart\":false,\"shipping\":0}"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:35",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation loads Adyen payment methods without creating an order"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:36",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation keeps the non-Safari Apple Pay code in a modal rather than a disconnected popup"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:37",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation validates embedded Apple Pay against the website domain without creating an order"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:38",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation refreshes pricing when cart quantities change without creating an order"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:39",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation quotes every product and quantity in a mixed Rx basket and uses the server payable total"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:40",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation loads hosted-summary payment methods with the checkout intent and no Firebase session"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:41",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation creates one order only after explicit confirmation when wallet covers the full total"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:42",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation does not create an order or reserve the promo when Apple Pay is cancelled and Tabby is selected"
+    },
+    {
+      "id": "checkout.json:Summary.paymentRecovery.test.tsx:43",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Summary commit-free payment preparation creates exactly one order only when Adyen submits valid payment data"
+    },
+    {
+      "id": "checkout.json:api.test.ts:1",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API sends the same Idempotency-Key for shipments adyen retries"
+    },
+    {
+      "id": "checkout.json:api.test.ts:2",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API sends the same Idempotency-Key for shipments tabby retries"
+    },
+    {
+      "id": "checkout.json:api.test.ts:3",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API sends the same Idempotency-Key for shipments tamara retries"
+    },
+    {
+      "id": "checkout.json:api.test.ts:4",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API authenticates read-only payment-method preparation with Firebase"
+    },
+    {
+      "id": "checkout.json:api.test.ts:5",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API uses a checkout intent as the hosted-summary credential without an empty bearer token"
+    },
+    {
+      "id": "checkout.json:api.test.ts:6",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "summary Adyen API authenticates 3DS details with the same Firebase identity"
+    },
+    {
+      "id": "checkout.json:api.test.ts:7",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical member proof transport adds the member proof only to known own-backend quote/create paths"
+    },
+    {
+      "id": "checkout.json:api.test.ts:8",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical member proof transport does not send member proof when the body has no matching intent"
+    },
+    {
+      "id": "checkout.json:api.test.ts:9",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline recognizes a recorded payment whose collection still needs attention"
+    },
+    {
+      "id": "checkout.json:api.test.ts:10",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline maps PAID conservatively"
+    },
+    {
+      "id": "checkout.json:api.test.ts:11",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline maps PENDING_PAYMENT conservatively"
+    },
+    {
+      "id": "checkout.json:api.test.ts:12",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline maps FAILED conservatively"
+    },
+    {
+      "id": "checkout.json:api.test.ts:13",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline does not turn unknown status or a missing reference into pending or confirmed"
+    },
+    {
+      "id": "checkout.json:api.test.ts:14",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline never offers another checkout while payment evidence exists"
+    },
+    {
+      "id": "checkout.json:api.test.ts:15",
+      "task": 5,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "canonical payment status and deadline aborts a stalled mutation at 30 seconds without resubmitting"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:1",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart opens immediately, sends the updated quantity and creates only one cart during rapid clicks"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:2",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart reuses its key after a timeout and changes it only for a changed basket"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:3",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart reopens the existing cart without creating another checkout"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:4",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart keeps a failed addition retryable and rejects untrusted checkout URLs"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:5",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart does not create or open an empty cart"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:6",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart never uses the local preview adapter in production"
+    },
+    {
+      "id": "storefront.json:open-rx-purchase-cart.test.ts:7",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "immediate product cart uses the actual API even for old development preview links"
+    },
+    {
+      "id": "storefront.json:route.test.ts:1",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract forwards the supplied idempotency key and rejects malformed keys before calling upstream"
+    },
+    {
+      "id": "storefront.json:route.test.ts:2",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract normalizes the production .co alias while preserving the intent and query"
+    },
+    {
+      "id": "storefront.json:route.test.ts:3",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract keeps canonical checkout links unchanged"
+    },
+    {
+      "id": "storefront.json:route.test.ts:4",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract rejects untrusted origin https://checkout.dardoc.co.evil.example/c/test"
+    },
+    {
+      "id": "storefront.json:route.test.ts:5",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract rejects untrusted origin http://checkout.dardoc.co/c/test"
+    },
+    {
+      "id": "storefront.json:route.test.ts:6",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx checkout URL contract rejects untrusted origin https://checkout.dardoc.co:8443/c/test"
+    },
+    {
+      "id": "storefront.json:route.test.ts:7",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing posts only to the configured purchase backend and returns staging checkout"
+    },
+    {
+      "id": "storefront.json:route.test.ts:8",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing does not fall back to catalogue or assessment when the purchase target is absent"
+    },
+    {
+      "id": "storefront.json:route.test.ts:9",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing does not contact a backend with enable flag false"
+    },
+    {
+      "id": "storefront.json:route.test.ts:10",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing does not contact a backend with enable flag "
+    },
+    {
+      "id": "storefront.json:route.test.ts:11",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing does not contact a backend with enable flag TRUE"
+    },
+    {
+      "id": "storefront.json:route.test.ts:12",
+      "task": 11,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": "Rx staging purchase routing rejects a production checkout link when staging checkout is configured"
+    },
+    {
+      "id": "prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:1",
+      "task": 10,
+      "environment": "local-regression",
+      "status": "FAIL",
+      "description": " LRX-10: a clinical prescription has a retrievable PDF in the patient-file read model",
+      "reason": "Executed acceptance assertion failed; see sanitized assertion log"
+    },
+    {
+      "id": "prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:2",
+      "task": 15,
+      "environment": "local-regression",
+      "status": "FAIL",
+      "description": " LRX-15: paid prescription remains amendable before dispatch",
+      "reason": "Executed acceptance assertion failed; see sanitized assertion log"
+    },
+    {
+      "id": "prescription-acceptance.json:lrxPrescriptionAcceptance.test.ts:3",
+      "task": 15,
+      "environment": "local-regression",
+      "status": "PASS",
+      "description": " LRX-15: dispatched prescription is not amendable"
+    },
+    {
+      "id": "LRX-13.five-surfaces-real-sql",
+      "task": 13,
+      "environment": "local-component-real-sql",
+      "status": "PASS",
+      "description": " records the real paired Portal and backend note journey against isolated PostgreSQL"
+    },
+    {
+      "id": "LRX-06.membership-browser-1",
+      "task": 6,
+      "environment": "local-component-billing-double",
+      "status": "PASS",
+      "description": "pause 1 month(s), anchored resume date, early resume and retained history"
+    },
+    {
+      "id": "LRX-06.membership-browser-2",
+      "task": 6,
+      "environment": "local-component-billing-double",
+      "status": "PASS",
+      "description": "pause 2 month(s), anchored resume date, early resume and retained history"
+    },
+    {
+      "id": "LRX-06.membership-browser-3",
+      "task": 6,
+      "environment": "local-component-billing-double",
+      "status": "PASS",
+      "description": "tampered 3-month request refused; UI has no 3-month option"
+    },
+    {
+      "id": "LRX-06.membership-browser-4",
+      "task": 6,
+      "environment": "local-component-billing-double",
+      "status": "PASS",
+      "description": "inactive member: medication link withheld; renewal link offered without messaging"
+    },
+    {
+      "id": "LRX-06.membership-browser-5",
+      "task": 6,
+      "environment": "local-component-billing-double",
+      "status": "PASS",
+      "description": "existing cancellation dialog, reason, completion and history"
+    },
+    {
+      "id": "simulator-1",
+      "task": 2,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "fails closed for production, missing flag, unsafe database and provider credentials"
+    },
+    {
+      "id": "simulator-2",
+      "task": 6,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "idempotent seed; 1/2 skipped invoices retain Jan-31 anchor, auto resume and audit"
+    },
+    {
+      "id": "simulator-3",
+      "task": 6,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "early resume preserves history and next payment date"
+    },
+    {
+      "id": "simulator-4",
+      "task": 5,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "accepted charge then lost response/retry/refresh creates one order and one charge"
+    },
+    {
+      "id": "simulator-5",
+      "task": 5,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "processing and failed attempts never charge on retry"
+    },
+    {
+      "id": "simulator-6",
+      "task": 5,
+      "environment": "local-simulator",
+      "status": "PASS",
+      "description": "signed synthetic webhooks reject tampering and stale timestamps"
+    }
+  ],
+  "baselineNotAdded": "Supplemental safety baseline overlaps 21 service checks; five SQL tests imported by the panels suite overlap notes regressions. Neither overlap is counted twice",
+  "notes": "Regression and component checks are partial evidence, not complete hosted journeys. Superseded harness attempts are recorded separately."
+}

@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "environment": "local synthetic API harness, no shared staging or production",
+  "initialNotes": 108,
+  "saves": [
+    {
+      "note_text": "Saved from PATIENT_HUB",
+      "note_category": "CLINICAL_NOTE",
+      "context_type": "PATIENT_HUB"
+    },
+    {
+      "note_text": "Saved from CLINICAL_INBOX",
+      "note_category": "CLINICAL_NOTE",
+      "context_type": "CLINICAL_INBOX"
+    },
+    {
+      "note_text": "Saved from PATIENT_HUB",
+      "note_category": "CLINICAL_NOTE",
+      "context_type": "PATIENT_HUB"
+    },
+    {
+      "note_text": "Saved from SCHEDULE",
+      "note_category": "CLINICAL_NOTE",
+      "context_type": "SCHEDULE"
+    },
+    {
+      "note_text": "Saved from CHAT",
+      "note_category": "CLINICAL_NOTE",
+      "context_type": "CHAT"
+    }
+  ],
+  "chartReads": 18,
+  "modes": [
+    "full",
+    "task",
+    "hub",
+    "appointment",
+    "chat"
+  ],
+  "screenshots": 12,
+  "video": false,
+  "actualBackendCompletion": true,
+  "blockedExternalRequests": [
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com"
+  ],
+  "deliveredExternalRequests": 0,
+  "limitations": [
+    "Actual completion service and PostgreSQL note/history writes are exercised through a loopback-only test bridge; external integrations are mocked.",
+    "No shared Doctor Portal staging exists.",
+    "Samah example IDs are not supplied."
+  ]
+}
