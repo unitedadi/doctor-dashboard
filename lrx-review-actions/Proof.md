@@ -16,8 +16,8 @@ Unit/API checks: backend focused 70/70; Doctor Portal 123/123; Ops 375/375. Nati
 
 All 11 Rx configurations now pass. Companion/background: 85/85; phone/notification: 19/19. Active-behavior journeys now explicitly set and restore ACTIVE instead of inheriting a default; the phone fixture includes the current subscription-access view, invite identity and booking-note schema. Product OFF/SHADOW, membership gates, rollback and replay assertions remain unchanged. Sanitized test names and exact current counts are in test-results.sanitized.json. No tests or checks have been disabled.
 
-All databases are task-owned, isolated local copies with made-up data. Backend/browser external networking is blocked in the usage journey. No patient, staff, WhatsApp, email or Slack messages were sent. No release or main merge has occurred.
+All databases are task-owned, isolated local copies with made-up data. Backend/browser external networking is blocked in the usage journey. No patient, staff, WhatsApp, email or Slack messages were sent. All three implementation PRs remain open together. The RealBackend dev merge automatically triggers Fast Dev and its hosted application-credential migrations; no merge or release was triggered under the latest no-hosted-Dev-database/no-release instruction.
 
-CI at this publication: RealBackend normal admission build 24154 passed; final full qualification remains pending. Doctor Portal CI 52513810545 and 52513810538 passed. Ops CI 52514081310 passed. Refreshed RealBackend CI is pending after the broader-test commit. These are updated when final checks complete.
+CI at this publication: RealBackend required normal admission build 24161 passed for source 436b5cc48423895b1e602308f480cc5560f08f19; full deployment qualification was not triggered. Doctor Portal CI 52513810545 and 52513810538 passed. Ops CI 52514081310 passed. All current required PR checks are green. These are updated when final checks complete.
 
 Proof branch contains only synthetic screenshots and sanitized test/proof logs, with no source, secrets, real data or inherited videos.
