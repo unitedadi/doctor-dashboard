@@ -137,3 +137,5 @@ test('formatPurchaseIntakeError returns actionable messages for backend errors',
   assert.match(formatPurchaseIntakeError('rx_active_member_required'), /subscription/i);
   assert.match(formatPurchaseIntakeError('purchase_review_changed'), /Refresh/i);
 });
+
+test('never automatically chooses an unbound patient merely because the account has one file',()=>{const selection=initialIntakeSelection({members:[{patient_id:'only-file',name:'Different Person',date_of_birth:'1990-01-01',gender:'female'}]},{});assert.equal(selection.selectedPatientId,'');assert.equal(selection.lockedToMember,false);});

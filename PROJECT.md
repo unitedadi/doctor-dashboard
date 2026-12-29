@@ -36,7 +36,7 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Auth: Clerk in normal app usage.
 - Local UI review: use `VITE_SKIP_CLERK=1` so Codex/Playwright can render the app without OAuth.
 - API base:
-  - Local development uses `VITE_API_BASE=/api`.
+  - Local development uses `VITE_API_BASE=/api` and loopback port 3991; production endpoints are refused.
   - Vite proxies `/api` to `VITE_API_PROXY_TARGET`.
   - Production should use `https://realbackend-api-prod.ambitiousmeadow-4e77b741.uaenorth.azurecontainerapps.io`.
 - Current doctor account defaults to `mp_sami` / `doctor_sami_dev`.
@@ -262,3 +262,7 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Removed the `For Doctors` capsule from the sidebar brand area.
 - Added `VITE_SKIP_CLERK` support so automated screenshots can bypass Clerk and render the actual dashboard shell.
 - Verification: `npm run build` passed locally and on the Mac mini; skip-Clerk dashboard screenshot was attached to Linear.
+
+### 2026-12-29 - Direct Purchase review actions
+
+- Source: Aditya Lifestyle RX task. New doctor decisions, inline missing DOB and endpoint isolation. Synthetic screenshot-only proof; no video. Hosted staging proof remains required before Done.
