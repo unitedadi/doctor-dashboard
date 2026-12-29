@@ -10275,3 +10275,9 @@ body {
   background: #1E4C4E;
   color: var(--dd-bg);
 }
+
+/* Call classification controls share the schedule's compact filter layout. */
+.apt-call-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 14px; }
+.apt-call-filters label { display: flex; align-items: center; gap: 6px; color: var(--muted, #567371); font-size: 12px; }
+.apt-call-filters select, .apt-call-filters input { min-height: 34px; max-width: 220px; border: 1px solid #d8dfd9; border-radius: 8px; padding: 5px 9px; background: transparent; color: #173b3d; font: inherit; }
+.apt-call-filters select:focus-visible, .apt-call-filters input:focus-visible { outline: 2px solid #3a7773; outline-offset: 2px; }

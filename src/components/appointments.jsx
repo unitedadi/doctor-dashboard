@@ -2,6 +2,7 @@ import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
 import { authFetch, fetchJson } from "../lib/authFetch.js";
 
+const CALL_TYPES = { unqualified: "Unqualified", weight_loss_program: "Weight Loss Program", follow_up: "Follow-up", lab_result_consultation: "Lab Result Consultation" };
 /* global React */
 const { useEffect: useEffectA, useMemo: useMemoA, useState: useStateA } = React;
 
@@ -541,6 +542,9 @@ function mapAppointment(item) {
     meetingLink: item.meeting_link,
     trackKey: item.track_key,
     consultationKind: item.consultation_kind,
+    callType: item.call_type,
+    callTypeLabel: item.call_type_label || CALL_TYPES[item.call_type] || "",
+    doctorName: item.doctor_name,
     sourceTag: item.source_tag,
     b2bPartnerId: item.b2b_partner_id || "",
     b2bPartnerName: item.b2b_partner_name || "",
@@ -580,6 +584,8 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
   const [profilesLoading, setProfilesLoading] = useStateA(false);
   const [profilesLoaded, setProfilesLoaded] = useStateA(false);
   const [callToast, setCallToast] = useStateA("");
+  const [callTypeFilter, setCallTypeFilter] = useStateA("all");
+  const [doctorFilter, setDoctorFilter] = useStateA(DOCTOR_ID);
   const [statusFilter, setStatusFilter] = useStateA("all");
   const [scheduleScope, setScheduleScope] = useStateA("day");
   const [nowMs, setNowMs] = useStateA(() => Date.now());
@@ -679,7 +685,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
       ? { ...appointment, status: "awaiting_outcome" }
       : appointment;
   }), [nowMs, today, week]);
-  const selected = allAppointments.find((appointment) => appointment.id === selectedId) || null;
+  const selected = allAppointments.find((appointment) => appointment.id === selectedId && (callTypeFilter === "all" || appointment.callType === callTypeFilter) && (!doctorFilter || appointment.doctorId === doctorFilter)) || null;
   const selectedPatient = selected?.patient || null;
   const selectedIsQuickWlp = selected?.source === "quickwlp";
   const selectedWorkbench = selected?.workbench || null;
@@ -767,8 +773,8 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
     selectedAssessment.latest_submitted_at
   );
   const scheduleAppointments = useMemoA(() => (
-    scheduleScope === "week" ? allAppointments : allAppointments.slice(0, today.length)
-  ), [allAppointments, scheduleScope, today.length]);
+    (scheduleScope === "week" ? allAppointments : allAppointments.slice(0, today.length)).filter(appointment => (callTypeFilter === "all" || appointment.callType === callTypeFilter) && (!doctorFilter || appointment.doctorId === doctorFilter))
+  ), [allAppointments, scheduleScope, today.length, callTypeFilter, doctorFilter]);
   const statusCounts = useMemoA(() => {
     return scheduleAppointments.reduce((counts, appointment) => {
       const bucket = appointmentStatusBucket(appointment.status);
@@ -984,6 +990,15 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
       />
       <div className="apt-layout">
         <div className="apt-main dd-scroll">
+          <div className="apt-call-filters" aria-label="Appointment call filters">
+            <label>Call type <select aria-label="Call type" value={callTypeFilter} onChange={event => setCallTypeFilter(event.target.value)}>
+              <option value="all">All call types</option>{Object.entries(CALL_TYPES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </select></label>
+            <label>Doctor <select aria-label="Doctor" value={doctorFilter} onChange={event => setDoctorFilter(event.target.value)}>
+              <option value="">All available doctors</option><option value={DOCTOR_ID}>{allAppointments.find(item => item.doctorId === DOCTOR_ID)?.doctorName || "My schedule"}</option>
+            </select></label>
+            <label>Date <input aria-label="Appointment date" type="date" value={selectedDate} onChange={event => { if (event.target.value) { setScheduleScope("day"); setSelectedDate(event.target.value); } }} /></label>
+          </div>
           <div className="apt-status-filters" aria-label="Appointment status filters">
             {APPOINTMENT_STATUS_FILTERS.map((filter) => (
               <button
@@ -1051,7 +1066,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
                         <div className="apt-row-primary">
                           <div className="apt-name">{a.patient.name}</div>
                           <div className="apt-meta">
-                            <span>{appointmentRowContext(a)}</span>
+                            <span>{[a.callTypeLabel, appointmentRowContext(a)].filter(Boolean).join(" · ")}</span>
                           </div>
                         </div>
                         <div className="apt-row-decision">
@@ -1085,6 +1100,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
 
               <div className={`workbench-overview${hasMedicationOrderDetails ? "" : " compact"}`}>
                 <WorkbenchMetric label="Slot" value={`${selected.time} · ${selected.duration} min`} />
+                <WorkbenchMetric label="Call type" value={selected.callTypeLabel || "Unavailable"} />
                 <WorkbenchMetric label="Service" value={selected.service || (selectedIsQuickWlp ? "Quick Consult" : "Lifestyle Rx")} />
                 <WorkbenchMetric label="Track" value={selected.trackKey === "weight-loss" ? "Weight loss" : toTitle(selected.trackKey || "Rx")} />
                 {hasMedicationOrderDetails && (
