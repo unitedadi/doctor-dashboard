@@ -1,3 +1,5 @@
+import { mergePatientNotes, noteSourceLabel } from "../lib/patientNotes.js";
+import NoteVersions from "./NoteVersions.jsx";
 import PrescriptionItems from "./PrescriptionItems.jsx";
 import { BHealthPhoto } from "./BHealthPhoto.js";
 import PatientDemographics from "./patientDemographics.jsx";
@@ -1144,12 +1146,15 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
 
   useEffectPC(() => {
     setNotes(asArray(chart?.notes));
+  }, [chart?.notes]);
+
+  useEffectPC(() => {
     setDraft("");
     setCategory("CLINICAL_NOTE");
     setComposing(false);
     setSaved(false);
     setError("");
-  }, [chart?.patient?.id, chart?.notes]);
+  }, [chart?.patient?.id]);
 
   const save = async () => {
     const noteText = draft.trim();
@@ -1165,8 +1170,7 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
         note_category: category,
         context_type: contextType || "SCHEDULE",
       });
-      const nextNotes = [data.note, ...notes];
-      setNotes(nextNotes);
+      setNotes(current => mergePatientNotes([data.note], current));
       setDraft("");
       setSaved(true);
       setComposing(false);
@@ -1178,28 +1182,28 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
     }
   };
 
-  const latestNote = notes[0];
 
   return (
     <div className="appointment-clinical-block">
       <div className="appointment-clinical-head">
         <div>
-          <span>Doctor notes</span>
-          <strong>{latestNote ? "Latest note" : "No notes yet"}</strong>
+          <span>Patient notes timeline</span>
+          <strong>{notes.length ? `${notes.length} notes` : "No notes yet"}</strong>
         </div>
         <button type="button" className="btn-ghost" onClick={() => setComposing((value) => !value)}>
           {composing ? "Cancel" : "Add note"}
         </button>
       </div>
-      {latestNote ? (
-        <article className="appointment-note-preview">
+      {notes.map(latestNote => (
+        <article className="appointment-note-preview" key={latestNote.note_id}>
           <div>
             <strong>{latestNote.actor?.display_name || "Clinical team"}</strong>
-            <span>{noteCategoryLabel(latestNote.note_category)} · {formatDateTime(latestNote.created_at)}</span>
+            <span>{noteSourceLabel(latestNote.source)} · {noteCategoryLabel(latestNote.note_category)} · {formatDateTime(latestNote.created_at)}</span>
           </div>
           <p>{latestNote.note_text}</p>
+          <NoteVersions note={latestNote} />
         </article>
-      ) : null}
+      ))}
       {composing ? (
         <div className="appointment-note-composer">
           <NoteCategoryPicker value={category} onChange={setCategory} compact />
@@ -1596,10 +1600,13 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
 
   useEffectPC(() => {
     setNotes(asArray(chart?.notes));
+  }, [chart?.notes]);
+
+  useEffectPC(() => {
     setDraft("");
     setCategory("CLINICAL_NOTE");
     setSaved(false);
-  }, [chart?.patient?.id, chart?.notes]);
+  }, [chart?.patient?.id]);
 
   const save = async () => {
     const noteText = draft.trim();
@@ -1615,8 +1622,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
         note_category: category,
         context_type: contextType || "PATIENT_CHART",
       });
-      const nextNotes = [data.note, ...notes];
-      setNotes(nextNotes);
+      setNotes(current => mergePatientNotes([data.note], current));
       setDraft("");
       setSaved(true);
       onNoteSaved?.(data.note);
@@ -1628,7 +1634,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
   };
 
   return (
-    <ChartSection title="Doctor notes" subtitle="Internal clinical handover and follow-up context." className="doctor-notes-section">
+    <ChartSection title="Patient notes timeline" subtitle="Clinical, consultation and Ops notes, newest first." className="doctor-notes-section">
       <div className="doctor-note-composer">
         <NoteCategoryPicker value={category} onChange={setCategory} categories={categories} />
         <textarea value={draft} onChange={(event) => { setDraft(event.target.value); setSaved(false); }} placeholder="Add a concise internal note..." maxLength={4000} rows={3} />
@@ -1640,13 +1646,13 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
       {error ? <div className="doctor-note-error">{error}</div> : null}
       {notes.length ? (
         <div className="doctor-note-list">
-          {notes.slice(0, 8).map((note) => (
+          {notes.map((note) => (
             <article className="doctor-note-card" key={note.note_id}>
               <div className="doctor-note-meta">
                 <strong>{note.actor?.display_name || "Clinical team"}</strong>
-                <span>{noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatDateTime(note.created_at)}</span>
+                <span>{noteSourceLabel(note.source)} · {noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatDateTime(note.created_at)}</span>
               </div>
-              <p>{note.note_text}</p>
+              <p>{note.note_text}</p><NoteVersions note={note} />
             </article>
           ))}
         </div>
@@ -1658,7 +1664,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
 }
 
 function Timeline({ events }) {
-  const list = asArray(events).slice(0, 12);
+  const list = asArray(events);
   if (!list.length) return <EmptyInline>No clinical timeline yet.</EmptyInline>;
   return (
     <div className="patient-care-timeline">
@@ -1707,6 +1713,7 @@ function ClinicalActionTrail({ events }) {
 }
 
 function HubPatientChart({
+  onNoteSaved,
   chart,
   lifecycle,
   medication,
@@ -1843,13 +1850,7 @@ function HubPatientChart({
         </section>
 
         <section className="hub-chart-column hub-chart-notes">
-          <div className="hub-chart-section-label">Doctor notes</div>
-          {asArray(chart.notes).length ? asArray(chart.notes).slice(0, 2).map((note, index) => (
-            <div className="hub-chart-note" key={note.note_id || note.id || `${note.created_at}-${index}`}>
-              <span>{note.actor?.display_name || "Clinical team"} · {formatDateTime(note.created_at)}</span>
-              <p>{note.note_text}</p>
-            </div>
-          )) : <EmptyInline>No doctor notes yet.</EmptyInline>}
+          <DoctorNotes chart={chart} contextType="PATIENT_HUB" onNoteSaved={onNoteSaved} />
         </section>
       </div>
 
@@ -1940,12 +1941,12 @@ function PatientChart({
   const quickConsultChart = isQuickConsultChart(chart, context);
   const recordOutcomeAction = isRecordOutcomeAction(nextAction) ? nextAction : null;
   const recordOutcomeAppointmentId = contextAppointmentId(context, chart);
-  const saveNoteLocally = (note) => setChart((current) => ({ ...current, notes: [note, ...asArray(current?.notes)] }));
+  const saveNoteLocally = (note) => setChart((current) => current?.patient?.id === note.patient_id ? ({ ...current, notes: mergePatientNotes([note], asArray(current?.notes)) }) : current);
   const refreshChart = () => {
     if (!chart?.patient?.id) return Promise.resolve();
     return fetchPatientChart(chart.patient.id, true)
       .then((data) => {
-        setChart(data);
+        setChart(current => current?.patient?.id === data.patient?.id ? { ...data, notes: mergePatientNotes(data.notes, current.notes) } : current);
         onChartLoaded?.(data);
       })
       .catch(() => undefined);
@@ -1998,6 +1999,7 @@ function PatientChart({
           latestPrescription={latestPrescription}
           appointmentId={context?.appointment?.id}
         />
+        <DoctorNotes chart={chart} contextType="SCHEDULE" onNoteSaved={saveNoteAndRefreshChart} />
       </div>
     );
   }
@@ -2006,6 +2008,7 @@ function PatientChart({
     return (
       <div className={`patient-chart-unified patient-chart-${mode} focus-${focus}`}>
         <TaskClinicalCard
+          onNoteSaved={saveNoteAndRefreshChart}
           chart={chart}
           lifecycle={lifecycle}
           latestPrescription={latestPrescription}
