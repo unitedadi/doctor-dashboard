@@ -1,0 +1,65 @@
+{
+  "hostedDoctor": {
+    "status": "BLOCKED",
+    "url": null
+  },
+  "hostedOpsPharmacy": {
+    "status": "BLOCKED",
+    "url": null
+  },
+  "isolatedHostedBackend": {
+    "status": "BLOCKED",
+    "url": null
+  },
+  "hostedSyntheticDatabase": {
+    "status": "NOT_PROVISIONED"
+  },
+  "hostedBrowserSignInAndScreens": {
+    "status": "BLOCKED",
+    "screenshots": 0,
+    "reason": "No isolated hosted backend/database target is available; no portal was deployed against shared Dev or production."
+  },
+  "hostedNetworkCapture": {
+    "status": "BLOCKED",
+    "requestsCaptured": 0,
+    "reason": "No hosted usage flow was run. Do not substitute the previous local capture."
+  },
+  "guardTests": {
+    "backend": {
+      "passed": 17,
+      "failed": 0
+    },
+    "doctor": {
+      "passed": 4,
+      "failed": 0
+    },
+    "ops": {
+      "passed": 7,
+      "failed": 0
+    },
+    "paymentsAndEgress": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "fullLocalRegression": {
+    "Doctor": {
+      "passed": 118,
+      "failed": 0
+    },
+    "Ops": {
+      "passed": 426,
+      "failed": 0
+    }
+  },
+  "priorProofPreserved": "be12483daf630cf67322cb0fa429f06bc93b4a96",
+  "productionCalls": 0,
+  "sharedDevDataAccess": false,
+  "newPaidResources": 0,
+  "release105Queued": false,
+  "videos": 0,
+  "runtimeStartupRefusal": {
+    "passed": 3,
+    "failed": 0
+  }
+}

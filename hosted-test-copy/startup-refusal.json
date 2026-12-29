@@ -1,0 +1,23 @@
+[
+  {
+    "component": "backend",
+    "exit": 1,
+    "expectedError": "devtest_database_refused",
+    "refusedAtStartup": true,
+    "externalCallsAllowed": false
+  },
+  {
+    "component": "doctor",
+    "exit": 1,
+    "expectedError": "isolated_endpoint_override_refused",
+    "refusedAtStartup": true,
+    "externalCallsAllowed": false
+  },
+  {
+    "component": "ops",
+    "exit": 1,
+    "expectedError": "isolated_endpoint_override_refused",
+    "refusedAtStartup": true,
+    "externalCallsAllowed": false
+  }
+]

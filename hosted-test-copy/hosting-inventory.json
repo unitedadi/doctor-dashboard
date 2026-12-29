@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-29",
+  "vercel": {
+    "access": "available",
+    "nonProductionAccountDatabaseIntegrations": 0,
+    "doctorDevProject": "doctor-dashboard-dev",
+    "doctorDevProjectFramework": "vite",
+    "doctorDevNamedSandboxes": 0,
+    "doctorDevSessions": 0,
+    "checkoutDevNamedSandboxes": 0,
+    "deploymentSubmitted": false,
+    "projectSettingsChanged": false
+  },
+  "cloud": {
+    "previewAvailable": true,
+    "audience": "environment owner only",
+    "meetsPublicHostedURLRequirement": false
+  },
+  "sites": {
+    "provider": "Cloudflare Workers",
+    "memoryMB": 128,
+    "rawTCPAvailable": false,
+    "database": "D1 (SQLite)",
+    "existingRealBackendRequires": [
+      "Node runtime",
+      "PostgreSQL",
+      "Mongo directory"
+    ],
+    "directlyCompatibleWithExistingBackend": false
+  },
+  "missing": {
+    "owner": "non-production platform/hosting maintainer",
+    "needed": "Access to an existing non-production Node/container runtime with public TLS and owned storage for isolated PostgreSQL/Mongo, or compatible isolated database bindings plus a backend deployment target. Test-only server secret binding is also required. No new paid resource is authorized."
+  },
+  "oldMayProject": {
+    "name": "dardoc-web-portal",
+    "alias": "dardoc-web-staging.vercel.app",
+    "projectDetailsRead": false,
+    "settingsOrAliasChanged": false
+  }
+}

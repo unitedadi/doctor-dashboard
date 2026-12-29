@@ -1,0 +1,14 @@
+{
+  "RealBackend": {
+    "branch": "codex/lrx-isolated-test-copy",
+    "sha": "d0c6c967b0faa4245382d46d93ba69cb567ec319"
+  },
+  "doctor-dashboard": {
+    "branch": "codex/lrx-isolated-test-copy",
+    "sha": "a2fed57dcfe0fed1c2078a62d47548c3c01998fd"
+  },
+  "dardoc-ops-portal": {
+    "branch": "codex/lrx-isolated-test-copy",
+    "sha": "cd78839150816616783807c84345d3a442a36ddc"
+  }
+}

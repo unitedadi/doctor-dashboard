@@ -1,0 +1,8 @@
+{
+  "status": "approved",
+  "buildId": 24267,
+  "expired": false,
+  "sourceSHA": "d0c6c967b0faa4245382d46d93ba69cb567ec319",
+  "mergeSHA": "ce197efb317615c177d2869f39fbf54cbe5a2f70",
+  "normalRequeueRequested": true
+}
