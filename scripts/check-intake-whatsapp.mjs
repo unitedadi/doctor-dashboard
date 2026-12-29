@@ -1,3 +1,5 @@
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -7,7 +9,11 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const origin = 'http://127.0.0.1:5307';
 const output = new URL('../output/intake-whatsapp/', import.meta.url).pathname;
 await mkdir(output, { recursive: true });
-const browser = await chromium.launch();
+const safe=Object.fromEntries(Object.entries(process.env).filter(([k])=>['PATH','HOME','LANG','TZ'].includes(k)));
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5307','--strictPort'],{env:{...safe,VITE_SKIP_CLERK:'1',VITE_DEFAULT_DOCTOR_ACCOUNT_ID:'mp_sami',VITE_LOCAL_PREVIEW_DATA:'false',VITE_API_BASE:'/qa-api',VITE_API_PROXY_TARGET:'http://127.0.0.1:1'},stdio:'ignore'});
+for(let i=0;i<200;i++){try{if((await fetch(origin)).ok)break;}catch{}await delay(50);}
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{});
+process.once('exit',()=>server.kill());
 const results = [];
 try {
   for (const scenario of ['send', 'delivered', 'read', 'unknown', 'disabled', 'missing-phone', 'network-error', 'already-submitted']) {
@@ -47,7 +53,7 @@ try {
       }
       return route.fulfill({ json: url.pathname.endsWith('/appointments') ? [] : { tasks: [], patients: [], enabled: false, subscribed: false } });
     });
-    await page.goto(`${origin}/?view=clinical-inbox&category=${scenario === 'already-submitted' ? 'purchase_review' : 'purchase_intake'}`);
+    await page.goto(`${origin}/?account_id=mp_sami&view=clinical-inbox&category=${scenario === 'already-submitted' ? 'purchase_review' : 'purchase_intake'}`);
     await page.getByRole('heading', { name: scenario === 'already-submitted' ? 'Purchased medication' : 'Complete patient intake', exact: true }).waitFor();
     const button = page.getByRole('button', { name: 'Request details on WhatsApp', exact: true });
     if (scenario === 'send') {
@@ -78,4 +84,4 @@ try {
   }
   await writeFile(`${output}browser-results.json`, JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results, null, 2));
-} finally { await browser.close(); }
+} finally { await browser.close();server.kill(); }

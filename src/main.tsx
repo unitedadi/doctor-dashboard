@@ -20,7 +20,7 @@ setActiveDoctorAccount(resolveDoctorAccountFromLocation() || undefined)
 
 const DEVTEST_SIGN_IN = devTestSignInEnabled(import.meta.env,window.location.hostname)
 
-const SKIP_CLERK = import.meta.env.DEV && (
+const SKIP_CLERK = import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && (
   import.meta.env.VITE_SKIP_CLERK === '1' ||
   import.meta.env.VITE_SKIP_CLERK === 'true')
 

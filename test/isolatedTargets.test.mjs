@@ -1,0 +1,4 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{assertDoctorTestTargets}from'../scripts/test-targets.mjs';
+test('doctor development/staging tools refuse missing, production and shared Dev targets',()=>{for(const mode of['development','staging','isolated']){assert.throws(()=>assertDoctorTestTargets(mode,{}));for(const url of['https://api.dardoc.com','https://api-prod.dardoc.com','https://api-staging.dardoc.com'])assert.throws(()=>assertDoctorTestTargets(mode,{VITE_API_BASE:url}));assert.doesNotThrow(()=>assertDoctorTestTargets(mode,{VITE_API_BASE:'http://127.0.0.1:3991'}));}});
+
+test("staging branch cannot use production endpoints in a production-mode build",()=>assert.throws(()=>assertDoctorTestTargets("production",{VERCEL_GIT_COMMIT_REF:"staging/lifestyle-rx",VITE_API_BASE:"https://api.dardoc.com"})));
