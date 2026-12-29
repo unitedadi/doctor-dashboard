@@ -1,0 +1,77 @@
+LRX-07 | synthetic isolated loopback tests only | current sources from final-check.log
+No shared data or hosted qualification. Video disabled. Database removed after each run.
+Doctor portal Vite with dev sign-in, Ops booking detail in a local shell with fixture booking summary.
+Real HTTP handlers, PostgreSQL, synthetic PDF. Memory blob storage, local calendar and lead/booking provider doubles.
+Notifications disabled and non-loopback browser and service traffic denied.
+Unrelated chat and directory demographics services were unavailable in this focused harness.
+
+Separate local selector diagnostic | FAIL
+Task 7 function in journeys.mjs invoked against the local synthetic Ops booking with the real upload selector from run.mjs.
+The exact Lab report label timed out. No document was submitted by this probe.
+The current Ops input is labeled Upload PDF and sends on selection. There is no separate Upload button.
+The other literal selectors were measured independently at the corresponding steps below.
+The real portal uses authenticated PDF buttons, a Lab results consultation summary and Close lab task.
+Closed tasks leave the active list. Absence alone was not accepted as evidence of closure.
+This is not a pass of the literal hosted script. No change to the runner or its assertions.
+
+Local UI scenarios | independent of hosted qualification
+
+PASS upload-withdraw | upload 201, document list 200, immediate patient chart before consultation booking, preview and download, consultation booking 200 and chart details, inbox preview and download, closure, report retention.
+Both downloads matched the uploaded bytes. Withdrawal preview and confirmation returned 200. Both previous PDF requests returned 404 and the chart showed the empty state.
+upload-withdraw/00-empty-before-upload.png
+upload-withdraw/01-ops-booking.png
+upload-withdraw/02-ops-upload.png
+upload-withdraw/03-ops-documents.png
+upload-withdraw/04-chart-immediate.png
+upload-withdraw/05-chart-open.png
+upload-withdraw/06-chart-download.png
+upload-withdraw/07-ops-consultation-slot.png
+upload-withdraw/08-ops-booked.png
+upload-withdraw/09-chart-consultation.png
+upload-withdraw/10-inbox-task.png
+upload-withdraw/11-inbox-open.png
+upload-withdraw/12-inbox-download.png
+upload-withdraw/13-task-closed.png
+upload-withdraw/14-report-retained.png
+upload-withdraw/15-ops-review.png
+upload-withdraw/16-ops-withdrawn.png
+upload-withdraw/17-empty-chart.png
+
+PASS reload | synthetic order with the dev sign-in prefix for full reauthentication.
+Immediate chart and inbox before booking. Chart and inbox responses had PDF MIME type. Both actual viewer blobs matched uploaded bytes, as did both downloads.
+After reload and fresh Doctor sign-in, the fresh inbox had no lab task, the UI showed No outstanding clinical work and exactly one closure matched the doctor, task ID and report revision.
+Alex retained the report. Blair in the same household had No lab reports yet. and no report button or consultation details.
+Literal selector counts on real local controls (diagnostics, not replacement assertions)
+selector count Lab report field 0
+selector count Upload button 0
+selector count 05-chart-open Lab report link 0
+selector count Lab Result Consultation 0
+selector count 11-inbox-open Lab report link 0
+selector count Close task button 0
+selector count Closed 0
+reload/00-empty-before-upload.png
+reload/01-ops-booking.png
+reload/02-ops-upload.png
+reload/03-ops-documents.png
+reload/04-chart-immediate.png
+reload/05-chart-open.png
+reload/06-chart-download.png
+reload/06b-immediate-inbox.png
+reload/07-ops-consultation-slot.png
+reload/08-ops-booked.png
+reload/09-chart-consultation.png
+reload/10-inbox-task.png
+reload/11-inbox-open.png
+reload/12-inbox-download.png
+reload/13-task-closed.png
+reload/14-report-retained.png
+reload/15-closed-after-reload.png
+reload/16-alex-retained.png
+reload/17-blair-empty.png
+
+Local helper diagnostics before successful reload run
+1. Raw browser network capture did not match the uploaded PDF. A repeat captured zero bytes even while the viewer loaded all 977 original bytes.
+2. Open PDF text had two matches (a status label and a button). The local helper now targets the actual button and compares the preview blob bytes with the upload. No final-check edits.
+Final byte counts in chart then inbox order (upload, Playwright response capture, preview blob)
+PDF bytes 977 0 977 network captured match false viewer match true
+PDF bytes 977 0 977 network captured match false viewer match true

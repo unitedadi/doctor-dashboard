@@ -1,0 +1,51 @@
+Current sources as recorded in final-check.log | local synthetic regressions
+RealBackend | disposable PostgreSQL
+PASS opsBookings.test.ts 72
+PASS labDocumentWithdrawal.test.ts 40
+PASS labResultCallOverride.test.ts 9
+PASS doctorResultHandoff.test.ts 9
+PASS opsLabResultConsult.test.ts 10
+PASS doctorHandoffPdf.test.ts 5
+PASS doctorLabRequests.test.ts 10
+PASS labResultsConsultationEntitlements.test.ts 36
+
+Doctor Dashboard
+✔ loads past 100 tasks and includes refill tasks from subsequent pages (19.743451ms)
+✔ reports a later-page failure instead of returning a successful incomplete result (1.909566ms)
+✔ uses complete server totals instead of the displayed page size (0.478882ms)
+✔ publishes the first page and full counts before a slow later page completes (27.109612ms)
+✔ a confirmed resolution clears only its task and queue count, exactly once (0.717417ms)
+✔ normalizes legacy refill tasks (5.919843ms)
+✔ counts actionable reply and refill work without using unread-message totals (7.843985ms)
+✔ shows pending prescriptions separately when refill review is empty (2.1463ms)
+✔ prescription count shares legacy normalization and excludes unsupported actions (2.386375ms)
+✔ rejects unsupported actions even when the category name looks clinical (0.363382ms)
+✔ provides visible recovery guidance when browser notifications are blocked (0.419413ms)
+✔ keeps chat and total counts unknown when chat tasks are unavailable (0.403548ms)
+✔ patient chart displays and opens the explicitly shared report (7882.000773ms)
+✔ patient chart shows empty labs when arrays are absent or empty (6328.136409ms)
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+ℹ skipped 0
+
+Ops
+✔ two patients receive only their own tests; package addons stay with the selected patient (2.802858ms)
+✔ default same-tests-for-all cart keeps its original shape (0.604689ms)
+✔ one selected patient can receive a subset (0.482711ms)
+✔ legacy member IDs are preserved without canonical ID substitution (0.257013ms)
+✔ customer change cannot reuse another customer's patient selections (0.874409ms)
+✔ no selected patients is blocked (0.18158ms)
+✔ every patient must have at least one test (0.770573ms)
+✔ selection not yet loaded is blocked instead of reverting to shared tests (0.182337ms)
+✔ removed tests cannot silently change the order (0.836372ms)
+✔ unknown or unbookable patient IDs are blocked (0.441124ms)
+✔ duplicate patients and duplicate tests are blocked (0.378284ms)
+✔ canonical inactive/incomplete members stay unbookable; legacy compatibility remains (0.272148ms)
+✔ input selections are not mutated and prices never enter the submitted cart (0.311022ms)
+✔ staff can withdraw a current available PDF (0.824234ms)
+✔ incomplete or denied access never falls back to the old visibility flag (0.339152ms)
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+ℹ skipped 0

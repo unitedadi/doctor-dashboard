@@ -1,0 +1,22 @@
+LRX-07 only | isolated local | synthetic data | no shared database | no video
+RealBackend 76ae018bf3fb0623090ddeaf23608897d1f6247d
+doctor-dashboard 048bb1e5a60fda302b193b7dd31fa4be16899e12
+dardoc-ops-portal a11bd211c84e5f5ff956fb609e6d0e304d60eb4e
+RealBackend scripts/lrx-final-check/stack.py > run.mjs --current-local > usage.mjs (unchanged)
+
+Initial current branches
+LRX-07.lab-empty-state | local-integrated | PASS
+LRX-07.hosted | hosted-staging | BLOCKED | Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+Owned PostgreSQL container removed.
+
+Historical control changing only doctor-dashboard to 4fe3922ed3c5b8cc6d416c5aa722c415f1b8e258
+LRX-07.lab-empty-state | local-integrated | FAIL | locator.waitFor: Timeout 3500ms exceeded.
+LRX-07.hosted | hosted-staging | BLOCKED | Hosted dataset/outbound/provider/role isolation not qualified; local checks do not replace it
+Owned PostgreSQL container removed.
+
+Patient hub > Synthetic Alex Engineer, same chart and 3500 ms locator in both runs.
+The old LabResultHandoffs returned null for no reports. PR 39 (1300e5f) now renders No lab reports yet.
+Earlier lab proof used dfd4f68 with this change. The dry run used 4fe3922 without it.
+Current screenshot LRX-07-lab-empty-state.png
+Historical control screenshot control-4fe3922.png
+Hosted is a fixed BLOCKED entry in usage.mjs, not a browser journey. No hosted environment was accessed.
