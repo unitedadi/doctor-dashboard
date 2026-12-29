@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import test from 'node:test';
 
-test('patient chart displays and opens the explicitly shared report', async () => {
+test('patient chart displays and opens the explicitly shared report', () => checkChart(false));
+test('patient chart shows empty labs when arrays are absent or empty', () => checkChart(true));
+
+async function checkChart(empty) {
   const cwd = fileURLToPath(new URL('../', import.meta.url));
   const dir = await mkdtemp(`${cwd}chart-handoff-test-`);
   await writeFile(`${dir}/index.html`, `<!doctype html><div id="root"></div><script type="module">
@@ -31,17 +34,29 @@ test('patient chart displays and opens the explicitly shared report', async () =
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
         if (!u.pathname.startsWith('/api/')) return route.continue();
+        if (empty && u.pathname.endsWith('/chart')) return route.fulfill({json:{
+          patient:{id:'synthetic-patient',name:'Synthetic Member'}, clinical:{}, notes:[],
+          ...(viewport.width === 390 ? {} : {lab_requests:[],lab_result_handoffs:[]})
+        }});
         if (u.pathname.endsWith('/chart')) return route.fulfill({json:{patient:{id:'synthetic-patient',name:'Synthetic Member'}, clinical:{}, notes:[], lab_requests:[], lab_result_handoffs:[{note_id:123,order_id:'DL-TEST',created_at:'2026-11-01T00:00:00Z',report_url:'/doctor/lab-result-handoffs/123/pdf'}]}});
         if (u.pathname.endsWith('/doctor/lab-result-handoffs/123/pdf')) { opened=true; return route.fulfill({status:200,contentType:'application/pdf',body:'%PDF-1.4 synthetic'}); }
         return route.fulfill({json:{requests:[]}});
       });
       const page = await context.newPage(); await page.goto(`${origin}/${dir.slice(cwd.length)}/index.html`);
       const section = page.locator('.patient-chart-section').filter({hasText:'Shared lab results'});
-      await section.waitFor(); assert.match(await section.innerText(), /DL-TEST/);
+      await section.waitFor();
+      if (empty) {
+        assert.match(await section.innerText(), /No lab reports yet/);
+        await page.getByText('No lab requests yet.').waitFor();
+        assert.equal(await section.getByRole('button').count(), 0);
+        await context.close();
+        continue;
+      }
+      assert.match(await section.innerText(), /DL-TEST/);
       await section.getByRole('button',{name:'Download results'}).click();
       await page.waitForTimeout(100); assert.equal(opened,true);
       await section.screenshot();
       await context.close();
     }
   } finally { await browser?.close(); server.kill('SIGTERM'); await rm(dir,{recursive:true,force:true}); }
-});
+}
