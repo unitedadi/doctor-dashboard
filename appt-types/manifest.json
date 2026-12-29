@@ -1,0 +1,117 @@
+[
+  {
+    "path": "appt-types/01-sign-in.png",
+    "bytes": 285604,
+    "sha256": "61ddacba849106ab446f793453a1487c7b3f6792fa8ad6b9ba2c8b5e271f4e87"
+  },
+  {
+    "path": "appt-types/02-signed-in.png",
+    "bytes": 161754,
+    "sha256": "293f37603dc55f389722df7b6818751135127586a54d63c1fa166b418eb71f74"
+  },
+  {
+    "path": "appt-types/README.md",
+    "bytes": 1789,
+    "sha256": "22800c7f9efffd75da286271ec14f14e63427006eb2962251c1aca6bfc8d5068"
+  },
+  {
+    "path": "appt-types/doctor-all-four.png",
+    "bytes": 162576,
+    "sha256": "5297eba6050358a44ba195d256fb3962696e1b41777f101389415e63b3076782"
+  },
+  {
+    "path": "appt-types/doctor-empty-date.png",
+    "bytes": 75396,
+    "sha256": "23cc7b5d5a7277e07f738f36b4b85fae3c9d5d1986574de891fecee226db1bd0"
+  },
+  {
+    "path": "appt-types/doctor-follow_up.png",
+    "bytes": 130477,
+    "sha256": "88b38f84ab873b2a2b0064a7c5ee182b4102214950060a0cd1ef8e3395cf8e0d"
+  },
+  {
+    "path": "appt-types/doctor-lab_result_consultation.png",
+    "bytes": 130317,
+    "sha256": "4fef8aeaf9ce4255a862889b8dbfdad928dfc796600ea09e07474d12ba0e948e"
+  },
+  {
+    "path": "appt-types/doctor-other-date-one.png",
+    "bytes": 131928,
+    "sha256": "2eadc9072a4f41429fffcab7bbacbc524c555d954833c0c0ea2b9584c9ede7fe"
+  },
+  {
+    "path": "appt-types/doctor-results.json",
+    "bytes": 2021,
+    "sha256": "ee75a1477bd9545ac03c4b143de6fa21f846e4108a8a5127fc341510a6e5e28a"
+  },
+  {
+    "path": "appt-types/doctor-unqualified.png",
+    "bytes": 128179,
+    "sha256": "6f9c6a101975f4bd9ae703ae7ca4f966d1ef1fea4415896319b3849d25eb82dc"
+  },
+  {
+    "path": "appt-types/doctor-weight_loss_program.png",
+    "bytes": 132425,
+    "sha256": "adb8a1da65f6de2ef0b80b86e8ffee7bcace81e53aa07dbe780f1b27d4180d9a"
+  },
+  {
+    "path": "appt-types/manual-count.csv",
+    "bytes": 474,
+    "sha256": "e66e5e2c058014b66d55d5dd8a3d64a6af0df4feadef07f4fc5aae8877851873"
+  },
+  {
+    "path": "appt-types/ops-all-six-manual-count.png",
+    "bytes": 164430,
+    "sha256": "7fdc3da593d0a80eb3922b33cef25b720aec766a5cd2fe67e19ddc175d47120b"
+  },
+  {
+    "path": "appt-types/ops-doctor-a-four.png",
+    "bytes": 125592,
+    "sha256": "85620592a6fc2823bcbe1bfd8b5f817062181dde573beda118464c5eefd6a5d1"
+  },
+  {
+    "path": "appt-types/ops-doctor-b-two.png",
+    "bytes": 126850,
+    "sha256": "f45b941b0e4165c535f4e343d8ba758c0a10219e9f0b6e30a6891fcf521057fa"
+  },
+  {
+    "path": "appt-types/ops-doctor-b-unqualified-zero.png",
+    "bytes": 126508,
+    "sha256": "99760687dc7ac43eeaaa961292aabd20f7f7ccb7c50d8fea9e4299706c4f781b"
+  },
+  {
+    "path": "appt-types/ops-empty-date.png",
+    "bytes": 138154,
+    "sha256": "061aff4579bac6977f3fcaf939c973f3f32cfa922107eaa4faef8b1cbd157ba3"
+  },
+  {
+    "path": "appt-types/ops-follow_up.png",
+    "bytes": 124637,
+    "sha256": "baa1ac8d2e4eee68f746b4fbe273b1da49ced419af15b17f603b48b2bfb662a3"
+  },
+  {
+    "path": "appt-types/ops-lab_result_consultation.png",
+    "bytes": 125231,
+    "sha256": "0a01780dba3f6c13b0a36a3b209d9ecc137c3bf606299fa2726edea46626ac12"
+  },
+  {
+    "path": "appt-types/ops-results.json",
+    "bytes": 3714,
+    "sha256": "d350897cf80958a485d35c9d518d76eda16ff0d3c985a990cb51665356768127"
+  },
+  {
+    "path": "appt-types/ops-unqualified.png",
+    "bytes": 124550,
+    "sha256": "52ef47dea9acb073f0072213751fadde690286efb9c3913f9003df806caa4f64"
+  },
+  {
+    "path": "appt-types/ops-weight_loss_program.png",
+    "bytes": 126107,
+    "sha256": "d75e25633a817c8036ec5b7f71b313714962d7d3d7f5e8375181aa174a83db0f"
+  },
+  {
+    "path": "appt-types/usage.log",
+    "bytes": 408,
+    "sha256": "aaac504d30c42d73ebfc4e075f2d48ce6ea72e4c71dd11a1f4946f4657b685b3"
+  }
+]

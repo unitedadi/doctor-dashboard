@@ -1,0 +1,96 @@
+{
+  "check": "doctor four call types, doctor/date filters",
+  "status": "PASS",
+  "counts": {
+    "unqualified": 1,
+    "weight_loss_program": 1,
+    "follow_up": 1,
+    "lab_result_consultation": 1
+  },
+  "doctor": "engineer_dev_doctor",
+  "date": "2026-12-29",
+  "total": 4,
+  "otherDateCount": 1,
+  "emptyDateCount": 0,
+  "blockedExternal": [
+    "fonts.googleapis.com",
+    "fonts.googleapis.com"
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/dev-test/sign-in",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/patients",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_b/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    }
+  ]
+}

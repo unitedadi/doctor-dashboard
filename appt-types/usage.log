@@ -1,0 +1,4 @@
+PASS doctor: actual local API, four types (1 each), own doctor filter, 29 Dec total 4; 30 Dec 1; 31 Dec 0.
+PASS Ops: actual local API, manual rows 6; counts 1/2/2/1; doctor A 4, doctor B 2, doctor B + unqualified 0; 31 Dec 0.
+No intercepted API responses. Only nonloopback browser requests were intercepted and aborted.
+Appointment capture preceded the extra follow-up created for the final notes recording.

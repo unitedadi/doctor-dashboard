@@ -1,0 +1,168 @@
+{
+  "check": "Ops call filters and manual totals",
+  "status": "PASS",
+  "manualTotal": 6,
+  "counts": {
+    "unqualified": 1,
+    "weight_loss_program": 2,
+    "follow_up": 2,
+    "lab_result_consultation": 1
+  },
+  "doctorA": 4,
+  "doctorB": 2,
+  "doctorBUnqualified": 0,
+  "emptyDateCount": 0,
+  "blockedExternal": [
+    "fonts.gstatic.com",
+    "fonts.gstatic.com",
+    "fonts.gstatic.com",
+    "fonts.gstatic.com"
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/timeseries",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/bookings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proxy/admin/lifestyle-rx/dashboard/call-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy/telemetry/events",
+      "status": 202
+    }
+  ]
+}

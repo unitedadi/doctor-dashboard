@@ -1,0 +1,7 @@
+consultation_id,doctor_id,date_dubai,call_type
+engineer_dev_consultation,engineer_dev_doctor,2026-12-29,follow_up
+engineer_dev_initial,engineer_dev_doctor,2026-12-29,weight_loss_program
+engineer_dev_negative,engineer_dev_doctor,2026-12-29,unqualified
+engineer_dev_lab,engineer_dev_doctor,2026-12-29,lab_result_consultation
+engineer_dev_second_initial,engineer_dev_doctor_b,2026-12-29,weight_loss_program
+engineer_dev_second_follow,engineer_dev_doctor_b,2026-12-29,follow_up

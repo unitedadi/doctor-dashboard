@@ -1,0 +1,288 @@
+{
+  "check": "notes follow-up and profiles",
+  "status": "PASS",
+  "patientA": "engineer_dev_patient_a",
+  "patientB": "engineer_dev_patient_b",
+  "customer": "engineer_dev_customer",
+  "consultation": "engineer_dev_consultation_proof_2",
+  "note": "Synthetic follow-up note: progress reviewed; earlier notes must remain. Recording run 2, 29 Dec 2026.",
+  "retainedNotes": 114,
+  "profileBNotes": 2,
+  "sources": [
+    "RX_CONSULTATION",
+    "CLINICAL_NOTE",
+    "QUICKWLP_CONSULTATION",
+    "OPS_FOLLOW_UP"
+  ],
+  "timeOrdered": true,
+  "completionHTTP": 200,
+  "profilesIsolated": true,
+  "blockedExternal": [
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com",
+    "fonts.googleapis.com"
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/dev-test/sign-in",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/patients",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patient-directory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/doctor/patients/engineer_dev_patient_a/notes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_b/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_b/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_b/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/patients",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/doctor/appointments/engineer_dev_consultation_proof_2/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patient-directory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/dev-test/sign-in",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patient-directory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200
+    }
+  ]
+}
