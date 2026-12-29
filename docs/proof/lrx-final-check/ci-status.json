@@ -1,0 +1,52 @@
+{
+  "recentDevBuilds": [
+    {
+      "id": 24115,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "38b6751be7d323fb97b7c25eaf8c8a466007d758"
+    },
+    {
+      "id": 24113,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "542b9656a61552b5aab630501e4c789af37eed1a"
+    },
+    {
+      "id": 24110,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "131e0e3fb8859498fb76db366b59f6c81dcee919"
+    }
+  ],
+  "mergeCommit": "69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8",
+  "devBuilds": [],
+  "pr": 9089,
+  "status": "completed",
+  "mergeStatus": "succeeded",
+  "sourceSha": "74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6",
+  "targetSha": "38b6751be7d323fb97b7c25eaf8c8a466007d758",
+  "currentDev": [
+    {
+      "name": "refs/heads/dev",
+      "sha": "69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8"
+    }
+  ],
+  "policies": [
+    {
+      "id": "98f50b37-dd60-43b0-b38d-e6930f20b75e",
+      "status": "approved",
+      "required": true,
+      "type": "Build"
+    }
+  ],
+  "builds": [
+    {
+      "id": 24117,
+      "definition": 103,
+      "status": "completed",
+      "result": "succeeded",
+      "sha": "b98d5e07a0460755f65c3db44702ab6f708a28e5"
+    }
+  ]
+}

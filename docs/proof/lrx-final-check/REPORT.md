@@ -29,8 +29,29 @@ Backend staging `/health`: HTTP 200, SHA `2af6089b2798de7d20b1e069e84c523cd566b9
 
 Proof is copied to `/workspace/lrx-final-check/` and published separately in `unitedadi/doctor-dashboard`, `proof/lrx-final-check`, `docs/proof/lrx-final-check/`. Files: `results.json`, `test-summary.json`, `environment-results.json`, `attempts.json`, `local-browser-results.json`, sanitized payment log, and twelve PNGs: `full-saved`, `full-oldest-after-refresh`, `task-saved`, `task-oldest-after-refresh`, `hub-saved`, `hub-oldest-after-refresh`, `appointment-saved`, `appointment-oldest-after-refresh`, `chat-saved`, `chat-oldest-after-refresh`, `after-followup-completion`, `chat-fresh-history`. No video, private records, headers, tokens or auth state are included.
 
-Full checklist and repeatable final-run gates: [README.md](README.md). Production/release controls, held PR 9052 and Notion were untouched. No messages, real patient mutations, approvals, prescribing, dispensing or payments occurred.
+Full checklist and repeatable final-run gates: [the full checklist](https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend?path=/docs/acceptance/lifestyle-rx/README.md&version=GBdev). Production/release controls, held PR 9052 and Notion were untouched. No messages, real patient mutations, approvals, prescribing, dispensing or payments occurred.
 
 PR: https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9089
 
 Tested PR source SHA: `74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6`. Local reruns: baseline 43/43, notes 6/6, backend typecheck PASS. Automatic CI 24117 (definition 103) was in progress at initial publication; see `ci-status.json` for final observed policy status.
+
+## Final observed PR and CI state
+
+PR 9089 is completed into dev; merge SHA `69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8`. Required policy approved. Admission CI 24117, definition 103, succeeded for PR merge snapshot `b98d5e07a0460755f65c3db44702ab6f708a28e5`; it is not full test CI. No automatic Fast Dev run for merge SHA 69bfc4e was observed at the final check. Prior run 24115 succeeded for prior dev SHA `38b6751be7d323fb97b7c25eaf8c8a466007d758`; it does not qualify this merge. Pipeline 93 is enabled; no manual run was queued. Public staging health returned that same prior SHA, healthy, and does not match the new merge. No new deployment is claimed. Final acceptance remains NOT RUN.
+
+Local test source is `74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6`; the doctor source is `4fe3922ed3c5b8cc6d416c5aa722c415f1b8e258`. The initial staging health observation was `2af6089b2798de7d20b1e069e84c523cd566b993`; the final observation is recorded separately in staging-health.json.
+
+Screenshot files (all synthetic, all PNG):
+
+- `after-followup-completion.png`
+- `appointment-oldest-after-refresh.png`
+- `appointment-saved.png`
+- `chat-fresh-history.png`
+- `chat-oldest-after-refresh.png`
+- `chat-saved.png`
+- `full-oldest-after-refresh.png`
+- `full-saved.png`
+- `hub-oldest-after-refresh.png`
+- `hub-saved.png`
+- `task-oldest-after-refresh.png`
+- `task-saved.png`
