@@ -18,9 +18,19 @@
   },
   "full_validation": {
     "id": 24272,
-    "result": "pending"
+    "result": "succeeded",
+    "verified_files": 1000,
+    "shards": 7,
+    "root_passed": 11744,
+    "existing_skipped": 85,
+    "additional_qualification_passed": 38
   },
   "production_release": false,
   "video": false,
-  "all_prs": "open; portals held until verified backend-first rollout"
+  "all_prs": "backend completed; portal PRs open until verified Dev rollout",
+  "backend_merge": "27d941033c4965bdbf42775fb089ae964098b489",
+  "automatic_dev": {
+    "id": 24278,
+    "result": "inProgress"
+  }
 }
