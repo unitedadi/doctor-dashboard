@@ -1,0 +1,39 @@
+{
+  "backend": {
+    "url": "https://api-staging.dardoc.com",
+    "http": 200,
+    "sha": "2af6089b2798de7d20b1e069e84c523cd566b993",
+    "safeForWrites": "unknown",
+    "reason": "runtime dataset, egress and provider isolation not qualified"
+  },
+  "checkout": {
+    "url": "https://checkout-dev.dardoc.com",
+    "http": 200,
+    "safeForWrites": "unknown",
+    "reason": "no qualified test identities/payment modes"
+  },
+  "storefront": {
+    "url": "https://dardoc-web-staging.vercel.app",
+    "http": 200,
+    "safeForWrites": false,
+    "setting": "window.ENV.BASE_API_URL",
+    "observedValue": "https://api.dardoc.com/",
+    "owner": "Engineer; shared configuration change requires Adi approval"
+  },
+  "doctorOpsPharmacy": {
+    "status": "not ready",
+    "reason": "no verified dedicated staging portals and identities; known production-bound addresses excluded",
+    "owner": "Adi"
+  },
+  "paymentAccounts": {
+    "status": "not provided/qualified",
+    "providers": [
+      "Adyen",
+      "Tabby",
+      "Tamara"
+    ],
+    "owner": "Adi"
+  },
+  "mutations": 0,
+  "outboundMessages": 0
+}

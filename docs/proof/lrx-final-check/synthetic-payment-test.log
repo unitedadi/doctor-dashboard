@@ -1,0 +1,14 @@
+✔ fails closed for production, missing flag, unsafe database and provider credentials (2.521759ms)
+✔ idempotent seed; 1/2 skipped invoices retain Jan-31 anchor, auto resume and audit (6.273304ms)
+✔ early resume preserves history and next payment date (0.692259ms)
+✔ accepted charge then lost response/retry/refresh creates one order and one charge (1.444888ms)
+✔ processing and failed attempts never charge on retry (0.972015ms)
+✔ signed synthetic webhooks reject tampering and stale timestamps (1.176178ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.463141

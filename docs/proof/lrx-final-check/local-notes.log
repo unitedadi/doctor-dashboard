@@ -1,0 +1,8 @@
+Environment: isolated local; synthetic only; shared credentials stripped; server egress blocked; video off.
+Source: 74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6
+PASS  patient notes in isolated in-memory PostgreSQL completes the actual Rx service without losing earlier notes or unrelated metadata, including an empty completion payload
+PASS  patient notes in isolated in-memory PostgreSQL keeps earlier consultation text visible when a completion reuses the note field
+PASS  patient notes in isolated in-memory PostgreSQL preserves original and edited snapshots, author and time for all four sources, and rolls history back with a failed save
+PASS  patient notes in isolated in-memory PostgreSQL orders every source together, returns more than 100 notes, and excludes other patients and ambiguous Ops identity
+PASS  patient notes in isolated in-memory PostgreSQL captures a pre-migration note on its first edit without fabricating historical versions
+PASS  records the real paired Portal and backend note journey against isolated PostgreSQL

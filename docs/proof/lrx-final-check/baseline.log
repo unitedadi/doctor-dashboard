@@ -1,0 +1,45 @@
+Environment: isolated local; synthetic only; shared credentials stripped; server egress blocked; video off.
+Source: 74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://rx.dardoc.co
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://ops.dardoc.co
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://api.dardoc.com
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://doctor-dashboard-dev.vercel.app
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://unknown.example
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://api-staging.dardoc.com.evil.test
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://u:p@api-staging.dardoc.com
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) requires explicit local mode and rejects nonloopback local hosts
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) fails closed without runtime isolation, synthetic fixture policy and qualification
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) blocks external traffic and message/reset/replay actions
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) cannot escape a configured portal with fixture paths
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) explicitly disables video
+PASS  direct-purchase prescription evidence accepts the exact existing clinician approval without inventing an uploaded document
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched patient
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched customer
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched future issuance
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched expired approval
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched cart quantity
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review member
+PASS  direct-purchase prescription evidence does not report a linked Rx as dispensable with a mismatched review cart
+PASS  direct-purchase prescription evidence reports an unverified document as uploaded, preserving the database guard
+PASS  direct-purchase prescription evidence includes purchase-review prescriptions in the correct doctor chart without crossing patient or doctor boundaries
+PASS  legacy mixed-case basket repair uses the same signature as PostgreSQL for mixed-case SKUs, duplicate rows and reversed input
+PASS  legacy mixed-case basket repair repairs only the legacy binding, backs up before/after, and creates no prescription, order, booking or approval
+PASS  legacy mixed-case basket repair refuses repair for wrong patient without writes
+PASS  legacy mixed-case basket repair refuses repair for wrong dose without writes
+PASS  legacy mixed-case basket repair refuses repair for revoked without writes
+PASS  legacy mixed-case basket repair refuses repair for expired without writes
+PASS  legacy mixed-case basket repair refuses repair for missing clinician approval without writes
+PASS  legacy mixed-case basket repair refuses to promote an unverified review even when a clinician record exists
+PASS  legacy mixed-case basket repair refuses a stale version without changing the review or audit
+PASS  legacy mixed-case basket repair refuses dispatched orders without touching shipment state
+PASS  paid review replay leaves paid-review signatures unchanged during payment replay
+PASS  requires the explicit flag; rejects production environments, hosts and databases
+PASS  issues short-lived opaque identities only after a server-side secret and shape/count checks
+PASS  refuses wrong secrets, unknown identities and nonlocal request hosts
+PASS  refuses datasets containing any nonfixture identity without fetching row contents
+PASS  disabled sign-in returns 404 and cannot authenticate a test token
+PASS  restricts sign-in CORS to the exact local frontend
+PASS  rejects live, public and unknown keys in dev before SDK construction
+PASS  rejects live, public and unknown keys in local before SDK construction
+PASS  rejects live, public and unknown keys in staging before SDK construction
+PASS  preserves normal production key selection

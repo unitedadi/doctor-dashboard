@@ -1,0 +1,127 @@
+{
+  "suite": "Lifestyle RX Final check",
+  "mode": "preparation",
+  "video": "off",
+  "finalAcceptance": false,
+  "sourceSha": "74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6",
+  "results": [
+    {
+      "id": "LRX-01",
+      "task": 1,
+      "title": "Paid order patient linking",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-02",
+      "task": 2,
+      "title": "Safe staging environment inventory",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-03",
+      "task": 3,
+      "title": "Legacy Ops bookmarks and filters",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-04",
+      "task": 4,
+      "title": "Doctor, Ops and pharmacist verification tools",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-05",
+      "task": 5,
+      "title": "Payment retries and Ops statuses",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-06",
+      "task": 6,
+      "title": "Pause, resume, reactivation and membership",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-07",
+      "task": 7,
+      "title": "Immediate lab PDF visibility and task closure",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-08",
+      "task": 8,
+      "title": "Review decisions, DOB and unambiguous matching",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-09",
+      "task": 9,
+      "title": "Approval and rejected-order pharmacy lock",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-10",
+      "task": 10,
+      "title": "Exact ERX PDF and pharmacy handoff",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-11",
+      "task": 11,
+      "title": "Storefront → checkout → staging records",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-12",
+      "task": 12,
+      "title": "Four appointment types, filters and deduplication",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-13",
+      "task": 13,
+      "title": "All notes, history, refresh and unified timeline",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-14",
+      "task": 14,
+      "title": "Treating-doctor routing and queue isolation",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-15",
+      "task": 15,
+      "title": "Amend paid prescriptions before dispatch",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    },
+    {
+      "id": "LRX-16",
+      "task": 16,
+      "title": "Sanitized 14 December evidence",
+      "status": "BLOCKED",
+      "reason": "No complete, fresh, reviewed synthetic runtime qualification; no browser or mutation started"
+    }
+  ],
+  "screenshots": [],
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 16
+  }
+}

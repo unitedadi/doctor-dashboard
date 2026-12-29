@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "details": {
+      "runnerSafety": 12,
+      "directPurchaseSqlService": 21,
+      "syntheticSignIn": 6,
+      "stripeKeyEnvironment": 4
+    }
+  },
+  "localNotes": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "realSqlRegressions": 5,
+    "playwrightJourney": 1,
+    "savedNotes": 5,
+    "retainedEntries": 114,
+    "screenshots": 12,
+    "video": false
+  },
+  "paymentSimulator": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "currency": "AED",
+    "fixtureAmount": 99,
+    "limitation": "Not AED149 or provider-backed billing proof"
+  },
+  "hostedInventory": {
+    "total": 16,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 16
+  },
+  "finalFullRun": "NOT_RUN; must run last",
+  "testedBackendSourceSha": "74bf40b7af9bd2ef5c2faff4e9cc37ed7152dad6",
+  "testedDoctorSourceSha": "4fe3922ed3c5b8cc6d416c5aa722c415f1b8e258",
+  "backendTypecheck": "PASS",
+  "testEnvironment": "isolated local WASM PostgreSQL, real React UI, mocked external integrations, loopback only"
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "attempt": "default Vitest safety invocation",
+    "status": "FAILED_SETUP",
+    "reason": "default setup requires PostgreSQL at localhost:5432; no assertions executed; superseded by isolated baseline configuration"
+  },
+  {
+    "attempt": "isolated baseline",
+    "status": "PASS",
+    "tests": 43
+  },
+  {
+    "attempt": "isolated notes service + Playwright",
+    "status": "PASS",
+    "tests": 6,
+    "video": false
+  },
+  {
+    "attempt": "preparatory hosted inventory",
+    "status": "BLOCKED",
+    "tests": 16,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 16,
+    "exit": 1,
+    "finalRun": false
+  }
+]
