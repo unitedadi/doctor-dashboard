@@ -268,3 +268,5 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Source: prescription edits task 4452ef154ee781fe9f41c8884540e8be. Feature PR target is deployment-disabled staging/lifestyle-rx; main is held.
 - Added clinician correction/direct-issue controls and reasons (doctor), and read-only paid price-change alerts in pharmacy order details (Ops). No automatic financial action is offered.
 - Verification is synthetic/local only; see docs/proof/lrx-rx-edits.md. ERX PDF dependency and hosted portal staging proof remain mandatory before Done. No real record or production release was changed.
+
+- Prescription edits final local qualification: real signed-in Doctor/Ops portals, guarded backend and disposable synthetic PostgreSQL; 4/4 usage checks, 12 screenshots, immutable ERX versions. Transferable proof: https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-rx-edits . Hosted staging remains required before Done.
