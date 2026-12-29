@@ -10,7 +10,7 @@ function assertIsolatedEndpointOverrides(env){
  for(const[name,value]of Object.entries(env)){
   if(typeof value!=='string'||!/^\w[\w+.-]*:\/\//.test(value))continue;
   const u=new URL(value);
-  const service=/(BACKEND|API|CHECKOUT|PROVIDER|DATABASE|MONGO|STRIPE|ADYEN|TABBY|TAMARA|WEBHOOK)/i.test(name);
+  const service=name!=='GITHUB_API_URL'&&/(BACKEND|API|CHECKOUT|PROVIDER|DATABASE|MONGO|STRIPE|ADYEN|TABBY|TAMARA|WEBHOOK)/i.test(name);
   const live=/(^|\.)dardoc\.(com|co)$/.test(u.hostname)||/(^|\.)(stripe\.com|adyenpayments\.com|tabby\.ai|tamara\.co)$/.test(u.hostname);
   if((service||live)&&(!['127.0.0.1','localhost','[::1]'].includes(u.hostname)||u.username||u.password))throw Error('isolated_endpoint_override_refused');
  }
