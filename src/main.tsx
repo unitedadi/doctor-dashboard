@@ -15,7 +15,7 @@ import {
   resolveDoctorAccountFromLocation,
   setActiveDoctorAccount,
 } from './config.js'
-import { setApiTokenProvider } from './lib/authFetch.js'
+import { authFetch, setApiTokenProvider } from './lib/authFetch.js'
 import { patientDeepLinkRedirect } from './lib/patientDeepLink.js'
 
 setActiveDoctorAccount(resolveDoctorAccountFromLocation() || undefined)
@@ -181,10 +181,8 @@ function DoctorAuthShell() {
     setWorkspaceError('');
     void (async () => {
       try {
-        const token = await getToken();
-        if (!token) throw new Error('Your session could not be verified. Please sign in again.');
-        const response = await fetch(`${API_BASE}/doctor/workspace`, {
-          headers: {Authorization: `Bearer ${token}`}, redirect: 'error', cache: 'no-store',
+        const response = await authFetch(`${API_BASE}/doctor/workspace`, {
+          redirect: 'error', cache: 'no-store',
         });
         if (!response.ok) throw new Error('Your account has no active doctor workspace.');
         const workspace = await response.json();

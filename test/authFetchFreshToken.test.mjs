@@ -45,3 +45,12 @@ test("leaves calls that are not for the doctor API untouched", async () => {
   await authFetch("https://elsewhere.example/public");
   assert.equal(calls, 1);
 });
+
+
+test("workspace identity refreshes an expired session once and keeps the returned third-doctor identity", async () => {
+  const asked=[];let calls=0;
+  setApiTokenProvider(async options=>{asked.push(Boolean(options?.skipCache));return options?.skipCache?'fresh-synthetic-token':'expired-synthetic-token';});
+  globalThis.fetch=async()=>++calls===1?answer(401,{reason:'token_expired'}):answer(200,{doctor_id:'doctor_third',name:'Synthetic Third Doctor'});
+  const response=await authFetch('https://api.example/doctor/workspace',{redirect:'error',cache:'no-store'});
+  assert.equal(response.status,200);assert.equal((await response.json()).doctor_id,'doctor_third');assert.deepEqual(asked,[false,true]);
+});

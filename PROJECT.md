@@ -80,6 +80,13 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-29 — Keep workspace sign-in token refresh bounded
+
+- Workspace lookup uses the existing authenticated fetch helper, preserving its single refresh for an expired/not-yet-valid cached token. It still binds only the server-returned physician and never falls back to another doctor.
+- Verification: 121/121 portal tests and development build pass. Backend workspace/shared-CI tests pass 37/37. No shared Dev or production database was accessed.
+- Adi's current hold applies to production releases only; everything ships together there. Dev merge is authorized after mandatory checks, with automatic Vercel deployment disabled. Final synthetic screenshots and sanitized logs are in private unitedadi/dardoc-ops-portal branch proof/lrx-doctor-routing, folder lrx-usage-videos/lrx-doctor-routing/.
+
+
 ### 2026-12-29 — Returning Direct Purchases and authenticated doctor workspaces
 
 - Source: Lifestyle RX task 4452ef154ee781f49523e1f879b66158. Built on staging/lifestyle-rx, with dev created from that lane and automatic Vercel deployments disabled.
