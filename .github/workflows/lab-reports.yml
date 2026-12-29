@@ -1,0 +1,21 @@
+name: Patient lab reports
+on:
+  pull_request:
+    branches: [staging/lifestyle-rx, dev, main]
+permissions:
+  contents: read
+jobs:
+  patient-lab-reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+          node --test test/patientLabHandoff.test.mjs

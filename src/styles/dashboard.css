@@ -10275,3 +10275,17 @@ body {
   background: #1E4C4E;
   color: var(--dd-bg);
 }
+
+.lab-preview {
+  margin: auto;
+  width: min(960px, 94vw);
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+}
+.lab-preview::backdrop { background: rgb(8 32 38 / 60%); }
+.lab-preview iframe { display: block; width: 100%; height: 75vh; border: 0; }
+.patient-lab-request { display: flex; flex-wrap: wrap; align-items: center; }
+details.patient-lab-request { display: block; margin-bottom: 12px; }
+.patient-lab-request > div:first-child { flex: 1 1 200px; }
+.patient-lab-request summary { cursor: pointer; font-weight: 600; }
