@@ -109,3 +109,5 @@ Screenshots and sanitized logs are published in [doctor-dashboard proof/lrx-usag
 ### Doctor checks
 
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test` runs the unit/browser tests. Run every `scripts/check-*.mjs` with the same browser variable. Those regression tools intercept their synthetic API boundary and block nonlocal requests; the main isolated usage runner instead exercises the actual local backend. Development defaults point at loopback, and development/staging target checks refuse production and shared Dev URLs. `VITE_DEVTEST_SIGN_IN=true` is set only by the local runner.
+
+Staging branch guards apply regardless of the build mode: a production endpoint is refused. This source branch is held for review; its hosted deployment is disabled, and no shared hosted configuration or alias was changed.
