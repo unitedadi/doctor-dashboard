@@ -19,3 +19,6 @@ export function setActiveDoctorAccount(accountId?: string | null): typeof DOCTOR
 export function getActiveDoctorAccount(): typeof DOCTOR_ACCOUNTS[string]
 export function resolveDoctorAccountFromLocation(location?: Location): string
 export function resolveDoctorAccountFromEmail(email?: string | null): string
+
+export function setAuthenticatedDoctorWorkspace(workspace: unknown): typeof DOCTOR_ACCOUNTS[string]
+export function clearDoctorWorkspace(): typeof DOCTOR_ACCOUNTS[string]

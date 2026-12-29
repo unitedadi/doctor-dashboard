@@ -80,6 +80,14 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-29 — Returning Direct Purchases and authenticated doctor workspaces
+
+- Source: Lifestyle RX task 4452ef154ee781f49523e1f879b66158. Built on staging/lifestyle-rx, with dev created from that lane and automatic Vercel deployments disabled.
+- Normal Clerk sign-in obtains the doctor ID/name from authenticated GET /doctor/workspace. Email aliases, URL account overrides and VITE_DOCTOR_ID cannot select an authenticated identity. Static accounts remain available only in explicit local test mode.
+- Local paired SQL/backend/real portal journey covers Marwa, unknown-doctor Sami fallback, third doctor, clinical history, owner notifications and cross-doctor refusal. Screenshots only; payment provider is simulated and notifications captured. Hosted staging and production are not proven.
+- Verification: 120 portal tests and development build passed. Private evidence is in RealBackend proof/lrx-doctor-routing, lrx-usage-videos/lrx-doctor-routing/. No Notion edits or messages sent.
+
+
 ### 2026-12-29 - Lifestyle RX notes and timeline
 
 - Source: Aditya-approved disappearing follow-up notes task, Codex Cloud only. Complete timeline/source labels, version history, fresh chat reads, draft preservation and task/hub/schedule save propagation.

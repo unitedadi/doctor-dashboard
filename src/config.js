@@ -1,3 +1,4 @@
+import {doctorWorkspaceAccount} from './lib/doctorWorkspace.js';
 export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? "/api" : "");
 export const LOCAL_PREVIEW = import.meta.env.DEV && import.meta.env.VITE_LOCAL_PREVIEW_DATA !== "false" && (
   import.meta.env.VITE_SKIP_CLERK === "1" || import.meta.env.VITE_SKIP_CLERK === "true"
@@ -41,18 +42,9 @@ export const DOCTOR_ACCOUNTS = {
   },
 };
 
-const DOCTOR_ACCOUNT_EMAILS = {
-  "dr.sami@dardoc.com": "mp_sami",
-  "sami@dardoc.com": "mp_sami",
-  "aditya.yadav@dardoc.com": "mp_sami",
-  "samarth.narula@dardoc.com": "mp_sami",
-  "keswin@dardoc.com": "mp_sami",
-  "dr.marwa@dardoc.com": "mp_marwa",
-};
-
 function normalizeDoctorAccountId(accountId) {
   const normalized = String(accountId || "").trim().toLowerCase();
-  return DOCTOR_ACCOUNTS[normalized] ? normalized : DEFAULT_DOCTOR_ACCOUNT_ID;
+  return DOCTOR_ACCOUNTS[normalized] ? normalized : "";
 }
 
 function normalizeDoctorAccountOverride(accountId) {
@@ -60,8 +52,11 @@ function normalizeDoctorAccountOverride(accountId) {
   return DOCTOR_ACCOUNTS[normalized] ? normalized : "";
 }
 
-export let ACTIVE_DOCTOR_ACCOUNT_ID = normalizeDoctorAccountId(DEFAULT_DOCTOR_ACCOUNT_ID);
-export let DOCTOR_ID = DOCTOR_ACCOUNTS[ACTIVE_DOCTOR_ACCOUNT_ID].doctorId;
+const localTest = import.meta.env.DEV && (import.meta.env.VITE_SKIP_CLERK === '1' || import.meta.env.VITE_SKIP_CLERK === 'true');
+const unlinked = {accountId:'',doctorId:'',profile:{name:'Doctor',title:'Physician',initials:'',license:''}};
+let activeAccount = localTest ? DOCTOR_ACCOUNTS[normalizeDoctorAccountId(DEFAULT_DOCTOR_ACCOUNT_ID)] || unlinked : unlinked;
+export let ACTIVE_DOCTOR_ACCOUNT_ID = activeAccount.accountId;
+export let DOCTOR_ID = activeAccount.doctorId;
 
 function applyDoctorProfile(account) {
   if (typeof window === "undefined" || !window.DD_DATA) return;
@@ -73,27 +68,30 @@ function applyDoctorProfile(account) {
   };
 }
 
+// Static account selection is restricted to explicit local test mode.
 export function setActiveDoctorAccount(accountId) {
-  ACTIVE_DOCTOR_ACCOUNT_ID = normalizeDoctorAccountId(accountId);
-  const account = DOCTOR_ACCOUNTS[ACTIVE_DOCTOR_ACCOUNT_ID];
+  if (!localTest) return activeAccount;
+  const account = DOCTOR_ACCOUNTS[normalizeDoctorAccountId(accountId || DEFAULT_DOCTOR_ACCOUNT_ID)] || unlinked;
+  return applyAccount(account);
+}
+function applyAccount(account) {
+  activeAccount = account;
+  ACTIVE_DOCTOR_ACCOUNT_ID = account.accountId;
   DOCTOR_ID = account.doctorId;
   applyDoctorProfile(account);
   return account;
 }
-
-export function getActiveDoctorAccount() {
-  return DOCTOR_ACCOUNTS[ACTIVE_DOCTOR_ACCOUNT_ID];
+export function setAuthenticatedDoctorWorkspace(workspace) {
+  return applyAccount(doctorWorkspaceAccount(workspace));
 }
-
+export function clearDoctorWorkspace() { return applyAccount(unlinked); }
+export function getActiveDoctorAccount() { return activeAccount; }
 export function resolveDoctorAccountFromLocation(location = window.location) {
+  if (!localTest) return '';
   const params = new URLSearchParams(location.search);
-  return normalizeDoctorAccountOverride(params.get("account_id") || params.get("doctor_account_id"));
+  return normalizeDoctorAccountOverride(params.get('account_id') || params.get('doctor_account_id'));
 }
-
-export function resolveDoctorAccountFromEmail(email) {
-  const normalized = String(email || "").trim().toLowerCase();
-  return DOCTOR_ACCOUNT_EMAILS[normalized] || "";
-}
+export function resolveDoctorAccountFromEmail() { return ''; }
 
 if (!API_BASE) {
   console.error("Missing VITE_API_BASE. Set it in Vercel Environment Variables for production.");
