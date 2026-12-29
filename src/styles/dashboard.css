@@ -10275,3 +10275,9 @@ body {
   background: #1E4C4E;
   color: var(--dd-bg);
 }
+
+.rx-amend-instructions {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 90px; resize: vertical;
+  padding: 8px; border: 1px solid var(--dd-border, #d8dfdc); border-radius: 8px;
+  color: inherit; background: #fff; font: inherit; font-size: 12px; line-height: 1.5;
+}
