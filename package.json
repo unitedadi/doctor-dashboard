@@ -14,7 +14,8 @@
     "test:cancel-after-start": "node scripts/check-cancel-after-start.mjs",
     "test:prescription-catalogs": "node scripts/check-prescription-cross-track.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:call-types": "node scripts/check-call-types.mjs"
   },
   "dependencies": {
     "@clerk/react": "^6.7.3",
