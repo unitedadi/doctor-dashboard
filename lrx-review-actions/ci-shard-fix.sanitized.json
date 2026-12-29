@@ -27,10 +27,10 @@
   },
   "production_release": false,
   "video": false,
-  "all_prs": "backend completed; portal PRs open until verified Dev rollout",
+  "all_prs": "all approved PRs completed normally, portals after verified backend rollout",
   "backend_merge": "27d941033c4965bdbf42775fb089ae964098b489",
   "automatic_dev": {
     "id": 24278,
-    "result": "inProgress"
+    "result": "succeeded"
   }
 }

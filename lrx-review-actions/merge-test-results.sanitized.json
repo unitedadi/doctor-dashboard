@@ -1,0 +1,106 @@
+{
+  "backend_source": "a9977bb00aa36b9901d114d53cc309df1ae82c9d",
+  "doctor_source": "17c0c08a78e50399f1fa3f5c92a272b7ddcb9d19",
+  "ops_source": "cd76c5c7bebbf483615fbd6c8af9a7cda594d9dc",
+  "environment": "isolated local PGlite/loopback PostgreSQL and real review/Ops components; synthetic directory/payment harness; not hosted portal staging",
+  "tests": {
+    "backend_focused": {
+      "passed": 74,
+      "failed": 0
+    },
+    "doctor": {
+      "passed": 123,
+      "failed": 0
+    },
+    "ops": {
+      "passed": 383,
+      "failed": 0
+    },
+    "native_inbox_routing": {
+      "passed": 30,
+      "failed": 0,
+      "existing_optional_ui_skipped": 1,
+      "tested_source": "2228fce69b5885d7a1797b1f1cfe790ef1e2b51d"
+    },
+    "usage": {
+      "steps_passed": 28,
+      "failed": 0
+    },
+    "release_preflight": {
+      "passed": 221,
+      "failed": 0,
+      "includes_shard_verifier_tests": 39
+    }
+  },
+  "videos_recorded": false,
+  "screenshots": 28,
+  "published_screenshot_match": 28,
+  "qualification": {
+    "mandatory_run": 24271,
+    "mandatory_result": "succeeded",
+    "full_current_validation_run": 24272,
+    "full_current_validation": "succeeded",
+    "backend_merge": "27d941033c4965bdbf42775fb089ae964098b489",
+    "fast_dev_run": 24278,
+    "fast_dev_result": "succeeded",
+    "portal_merges": "completed after verified backend rollout"
+  },
+  "migration_sha256": "5ccdd9575aeac18121091153c6406e1970a4dbf052f5ec5b0ea4720b479833f3",
+  "hosted_full_validation_observed_executions": {
+    "root_passed": 11744,
+    "root_existing_skipped": 85,
+    "additional_qualification_passed": 38,
+    "coverage_qualification": "1000 files across seven shards verified"
+  },
+  "dev_rollout": {
+    "commit": "27d941033c4965bdbf42775fb089ae964098b489",
+    "image_digest": "sha256:cff8c9acc1b2cd30bd872ded685d9545a253f915b7249f2f448d01443d216fd9",
+    "api_traffic_percent": 100,
+    "worker_revision_mode": "Single",
+    "healthy": true,
+    "guard_seconds": 60,
+    "guard_samples": 56,
+    "migration_applied": [
+      "2026-12-29_direct_purchase_review_actions.sql"
+    ],
+    "migration_duration_ms": 1996,
+    "lock_timeout": "3s"
+  },
+  "pull_requests": {
+    "RealBackend9103": {
+      "state": "completed",
+      "target": "dev",
+      "merge": "27d941033c4965bdbf42775fb089ae964098b489",
+      "ci": [
+        24271,
+        24272
+      ]
+    },
+    "Doctor41": {
+      "state": "merged",
+      "target": "staging/lifestyle-rx",
+      "merge": "b3ef83c17d96f88b997882305ef72258843ce543",
+      "ci": [
+        52524934838,
+        52524934962,
+        52524934892
+      ]
+    },
+    "Ops147": {
+      "state": "merged",
+      "target": "dev",
+      "merge": "35121c9c335025674d7b3a33114f68241215176a",
+      "ci": [
+        52544462346
+      ]
+    }
+  },
+  "remaining": "Hosted Doctor/Ops staging journey proof remains required before task Done; local synthetic screenshots only.",
+  "ops_preview": {
+    "id": "dpl_65G7acjW74L1qyBM1yW5oBKZrYcm",
+    "state": "READY",
+    "target": "preview",
+    "source": "35121c9c335025674d7b3a33114f68241215176a",
+    "backend": "Dev"
+  }
+}
