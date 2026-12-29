@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createServer} from 'vite';
+import {chromium} from 'playwright';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const fixture=JSON.parse(process.env.RX_EDITS_FIXTURE || '{}');
+const backend=new URL(fixture.backend);
+assert.equal(backend.hostname,'127.0.0.1');
+const ops=path.resolve(process.env.RX_EDITS_OPS_REPO);
+const proof=path.resolve(process.env.RX_EDITS_PROOF_DIR || '/workspace/lrx-usage-videos/lrx-rx-edits');
+await fs.mkdir(proof,{recursive:true});
+const harness=path.join(root,'output/rx-edits-harness');await fs.mkdir(harness,{recursive:true});
+const mountConfig={patientId:fixture.patientId,customerId:fixture.customerId,orderId:fixture.priceOrderId};
+await fs.writeFile(path.join(harness,'index.html'),`<!doctype html><html><head><meta charset="utf-8"></head><body><div style="padding:12px;background:#e8f4ef">Local synthetic verification · Dr. Engineer Test · no live services</div><div id="root"></div><script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';
+import {setActiveDoctorAccount} from '/src/config.js';import '/src/data.js';import '/src/components/shell.jsx';import '/src/components/clinicalUi.jsx';
+import '/src/components/patientChart.jsx';import '/src/components/prescribe.jsx';import '/src/styles/dashboard.css';
+import PrescriptionAmendments from '/@fs/${ops}/src/components/pharmacy/PrescriptionAmendments.tsx';
+const cfg=${JSON.stringify(mountConfig)};setActiveDoctorAccount('mp_sami');const root=createRoot(document.getElementById('root'));
+window.mountChart=()=>root.render(React.createElement(window.DD_PatientChart,{key:'chart-'+Date.now(),patientId:cfg.patientId,
+ onAmendPrescription:(patient,prescription)=>root.render(React.createElement(window.DD_PrescribeView,{key:'amend-'+Date.now(),initialPatientId:cfg.patientId,initialCustomerId:cfg.customerId,initialTrackKey:'weight-loss',initialAmendId:prescription.id,initialAmendSource:prescription.source,initialAmendItems:JSON.stringify(prescription.items),initialPrescriptionMode:'reissue',initialPatientName:'Synthetic Patient',originLabel:'patient file',onBack:window.mountChart})),
+ onPrescribe:()=>root.render(React.createElement(window.DD_PrescribeView,{key:'direct-'+Date.now(),initialPatientId:cfg.patientId,initialCustomerId:cfg.customerId,initialTrackKey:'weight-loss',initialPrescriptionMode:'direct',initialPatientName:'Synthetic Patient',originLabel:'patient file',onBack:window.mountChart}))}));
+window.mountOps=()=>root.render(React.createElement('main',{style:{padding:32,maxWidth:1000}},React.createElement('h1',null,'Pharmacy Ops · local component harness'),React.createElement(PrescriptionAmendments,{orderId:cfg.orderId})));
+window.mountChart();</script></body></html>`);
+process.env.VITE_API_BASE='/api';process.env.VITE_API_PROXY_TARGET='http://127.0.0.1:1';process.env.VITE_DEFAULT_DOCTOR_ACCOUNT_ID='mp_sami';process.env.VITE_DOCTOR_ID=fixture.doctorId;
+const server=await createServer({root,cacheDir:path.join(harness,'.vite'),server:{host:'127.0.0.1',port:0,fs:{allow:[path.dirname(root),ops]}},resolve:{alias:{'@':path.join(ops,'src')},dedupe:['react','react-dom']},define:{'process.env':JSON.stringify({NEXT_PUBLIC_API_URL:'/api'})}});
+await server.listen();const address=server.httpServer.address();const origin=`http://127.0.0.1:${address.port}`;
+let browser;const errors=[],requests=[],blocked=[];const checks=[],screenshots=[];
+try {
+ browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--no-sandbox']});
+ const context=await browser.newContext({viewport:{width:1440,height:1100}});
+ await context.route('**/*',async route=>{
+  const req=route.request(),u=new URL(req.url());
+  if(u.origin!==origin){blocked.push(u.hostname);return route.abort();}
+  if(!u.pathname.startsWith('/api/'))return route.continue();
+  const target=new URL(u.pathname.slice(4)+u.search,backend);
+  const response=await route.fetch({url:target.href,maxRedirects:0,headers:{...req.headers(),'x-test-doctor-id':fixture.doctorId,authorization:'Bearer test_admin_key','x-ops-role':'support_team','x-ops-actor-user-id':'synthetic-ops','x-ops-actor-name':'Synthetic Ops'}});
+  requests.push({method:req.method(),path:u.pathname,status:response.status()});
+  return route.fulfill({response});
+ });
+ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+ const shot=async(name)=>{await page.screenshot({path:path.join(proof,name+'.png'),fullPage:true});screenshots.push(name+'.png');};
+ await page.goto(`${origin}/output/rx-edits-harness/index.html`);
+ const row=()=>page.locator('.patient-medication-row').filter({hasText:fixture.firstRxNumber});
+ await row().getByRole('button',{name:'Edit prescription',exact:true}).waitFor();await shot('01-paid-before-dispatch');
+ await row().getByRole('button',{name:'Edit prescription',exact:true}).click();
+ await page.getByPlaceholder('Search weight loss products').fill(fixture.searchTerm);
+ await page.getByRole('textbox',{name:'Reason',exact:true}).fill('Correct administration instructions after clinical review');
+ await page.getByRole('textbox',{name:'Instructions for Medication A',exact:true}).fill('Synthetic correction: use only as directed by the clinician.');
+ await shot('02-clinician-edit-with-reason');
+ await page.getByRole('button',{name:'Re-issue prescription',exact:true}).click();
+ await page.getByRole('heading',{name:'Prescription re-issued',exact:true}).waitFor();await shot('03-paid-edit-saved');
+ await page.getByRole('button',{name:'Back to patient file',exact:true}).click();
+ await page.locator('.patient-medication-row').filter({hasText:/Amended/i}).first().waitFor();
+ const versionCount=await page.locator('.patient-medication-row').count();assert.ok(versionCount>=3);await shot('04-patient-file-retains-versions');
+ checks.push('Paid prescription corrected through actual doctor UI, HTTP route and PostgreSQL; reason and all versions retained');
+ await page.getByRole('button',{name:'New prescription / add items',exact:true}).click();
+ await page.getByPlaceholder('Search weight loss products').fill(fixture.searchTerm);
+ await page.waitForFunction(()=>[...document.querySelectorAll('.rx-product-row')].filter(row=>row.textContent.includes('Medication B')).length===1);
+ const medB=page.locator('.rx-product-row').filter({hasText:'Medication B'});
+ await medB.getByRole('button',{name:'Add',exact:true}).click();
+ await page.getByRole('textbox',{name:'Reason for new prescription or added items'}).fill('Additional medication required without another follow-up appointment');
+ await shot('05-new-prescription-without-followup');
+ await page.getByRole('button',{name:'Issue prescription',exact:true}).click();
+ await page.getByRole('heading',{name:'Prescription issued',exact:true}).waitFor();await shot('06-independent-prescription-saved');
+ checks.push('New DIRECT prescription issued through the actual form without a follow-up booking');
+ await page.getByRole('button',{name:'Back to patient file',exact:true}).click();
+ const priceRow=page.locator('.patient-medication-row').filter({hasText:fixture.priceRxNumber});
+ await priceRow.getByRole('button',{name:'Edit prescription',exact:true}).click();
+ await page.getByPlaceholder('Search weight loss products').fill(fixture.searchTerm);
+ await page.getByRole('button',{name:'Increase Medication A quantity',exact:true}).click();
+ await page.getByRole('textbox',{name:'Reason',exact:true}).fill('Quantity corrected after clinical review; Ops to review paid price difference');
+ await page.getByRole('button',{name:'Re-issue prescription',exact:true}).click();
+ await page.getByRole('heading',{name:'Prescription re-issued',exact:true}).waitFor();
+ await page.evaluate(()=>window.mountOps());
+ await page.getByRole('region',{name:'Prescription changes'}).getByText(/Price review required/).waitFor();
+ await page.getByText(/No automatic charge or refund/).waitFor();await shot('07-ops-price-change-alert');
+ checks.push('Ops component reads the actual protected alert endpoint and displays the paid price difference and manual-review warning');
+ const dispatch=await page.evaluate(async()=>{const r=await fetch('/api/__fixture/dispatch',{method:'POST'});return {status:r.status,body:await r.json()};});assert.equal(dispatch.status,200);
+ await page.evaluate(()=>window.mountChart());
+ const dispatchRow=page.locator('.patient-medication-row').filter({hasText:dispatch.body.rx_number});await dispatchRow.waitFor();
+ assert.equal(await dispatchRow.getByRole('button',{name:'Edit prescription'}).count(),0);
+ const blockedEdit=await page.evaluate(async data=>{const r=await fetch('/api/doctor/prescriptions/'+data.id+'/amend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data.body)});return {status:r.status,body:await r.json()};},{id:dispatch.body.prescription_id,body:{doctor_id:fixture.doctorId,reason:'Synthetic attempt after dispatch',items:[{product_id:fixture.productId,quantity:1}]}});
+ assert.equal(blockedEdit.status,409);assert.equal(blockedEdit.body.error,'prescription_dispatched');await shot('08-dispatched-edit-blocked');
+ checks.push('Synthetic order moved to DISPENSED; current doctor UI hides editing and actual HTTP amendment returns 409');
+ assert.deepEqual(errors,[]);
+ await fs.writeFile(path.join(proof,'usage-results.json'),JSON.stringify({status:'partial-pass',environment:'local actual doctor components + Ops alert component + real HTTP services + isolated PostgreSQL',checks,screenshots,video:false,requests,externalHostsBlocked:[...new Set(blocked)],limitations:['ERX PDF dependency is not yet available; opening regenerated and earlier PDFs remains unproven.','No hosted Doctor/Ops staging qualification; test clinician/Ops identity supplied by isolated test middleware.']},null,2));
+ await fs.rm(path.join(proof,'failure.png'),{force:true});
+ console.log('PASS 4 paired usage checks; PDF criterion blocked; screenshots '+screenshots.length);
+ await context.close();
+} catch(error) {console.error(error);if(browser){const pages=browser.contexts()[0]?.pages();if(pages?.[0])await pages[0].screenshot({path:path.join(proof,'failure.png'),fullPage:true});}process.exitCode=1;}
+finally{await browser?.close();await server.close();await fs.rm(harness,{recursive:true,force:true});}

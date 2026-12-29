@@ -111,3 +111,7 @@ Screenshots and sanitized logs are published in [doctor-dashboard proof/lrx-usag
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test` runs the unit/browser tests. Run every `scripts/check-*.mjs` with the same browser variable. Those regression tools intercept their synthetic API boundary and block nonlocal requests; the main isolated usage runner instead exercises the actual local backend. Development defaults point at loopback, and development/staging target checks refuse production and shared Dev URLs. `VITE_DEVTEST_SIGN_IN=true` is set only by the local runner.
 
 Staging branch guards apply regardless of the build mode: a production endpoint is refused. This source branch is held for review; its hosted deployment is disabled, and no shared hosted configuration or alias was changed.
+
+## Direct Purchase prescription PDF
+
+The patient file exposes authenticated **Open prescription PDF** controls for stored Direct Purchase prescriptions and retains the complete prescription list. Opening uses the existing signed-in API token and an object URL, with no token in a document URL. The paired RealBackend `scripts/devtest/prescription-usage.mjs` drives the real synthetic sign-in, purchase approval, chart, PDF and refresh journey. The local memory-only doctor session requires signing in again after refresh; the test then reopens the same persisted patient file. No production auth or routing is changed. Automatic Vercel deployment is disabled for this feature branch, which targets the existing `staging/lifestyle-rx` integration branch.

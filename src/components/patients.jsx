@@ -405,7 +405,7 @@ function prescriptionActionCopy(patient) {
   if (findAmendablePrescription(patient.prescriptionHistory)) {
     return {
       label: "Re-issue prescription",
-      title: "Update the unpaid prescription before payment",
+      title: "Correct this prescription before dispatch",
       disabled: false,
       mode: "amend",
     };
@@ -848,7 +848,7 @@ function PatientPrescriptionHistory({ prescriptions, onAmend }) {
               )}
               {prescription.canAmend && (
                 <button type="button" className="quickwlp-prescription-open" onClick={() => onAmend?.(prescription)}>
-                  Re-issue
+                  Edit prescription
                 </button>
               )}
             </div>

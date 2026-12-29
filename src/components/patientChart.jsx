@@ -6,7 +6,7 @@ import { BHealthPhoto } from "./BHealthPhoto.js";
 import PatientDemographics from "./patientDemographics.jsx";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
-import { fetchJson } from "../lib/authFetch.js";
+import { authFetch, fetchJson } from "../lib/authFetch.js";
 import { ConsultFollowUpPicker } from "./consultFollowUpPicker.jsx";
 import {
   availableConsultOutcomes,
@@ -70,6 +70,29 @@ function formatDateTime(value) {
     minute: "2-digit",
     timeZone: "Asia/Dubai",
   }).format(date);
+}
+
+function PrescriptionPdfButton({ prescription, doctorId }) {
+  const [error, setError] = useStatePC("");
+  const [opening, setOpening] = useStatePC(false);
+  async function open() {
+    if (opening) return;
+    setOpening(true); setError("");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const url = new URL(`${API_BASE}${prescription.pdf_url}`, window.location.origin);
+      url.searchParams.set("doctor_id", doctorId || DOCTOR_ID);
+      const response = await authFetch(url.toString());
+      if (!response.ok) throw new Error("Could not open prescription PDF. Please try again.");
+      const blobUrl = URL.createObjectURL(await response.blob());
+      if (tab) tab.location.href = blobUrl;
+      else { const link = document.createElement("a"); link.href = blobUrl; link.download = "prescription.pdf"; link.click(); }
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch (e) { tab?.close(); setError(e.message); }
+    finally { setOpening(false); }
+  }
+  return <div><button type="button" disabled={opening} onClick={open}>{opening ? "Opening…" : "Open prescription PDF"}</button>{error && <p role="alert">{error}</p>}</div>;
 }
 
 function LabRequestsSummary({ requests }) {
@@ -1294,7 +1317,7 @@ function TaskClinicalCard({
               <strong>{prescriptionStatusLabel(latestPrescription)}</strong>
             </div>
             {latestPrescription.can_amend ? (
-              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button>
+              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button>
             ) : null}
           </div>
           <div className="appointment-summary-row">
@@ -1836,7 +1859,7 @@ function HubPatientChart({
                 <PrescriptionTitle prescription={latestPrescription} />
                 <em>{[prescriptionStatusLabel(latestPrescription), formatMoneyFils(latestPrescription.amount_fils), formatShortDate(latestPrescription.issued_at)].filter(Boolean).join(" · ")}</em>
               </div>
-              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button> : null}
+              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button> : null}
             </div>
           ) : null}
         </section>
@@ -2203,15 +2226,19 @@ function PatientChart({
               {prescriptions.length ? (
                 <div className={focusedMode ? "patient-care-subsection" : ""}>
                   {focusedMode ? <h4>Latest prescription</h4> : null}
+                  {onPrescribe && <button type="button" className="btn-ghost" onClick={() => onPrescribe({patientId: patient.id, customerId: patient.customer_id, trackKey, mode: "direct", consultationId: null, chart})}>New prescription / add items</button>}
+                  <p>Prescriptions can be corrected until dispatch. Every earlier version stays in this file.</p>
                   <div className="patient-medication-list">
-                    {prescriptions.slice(0, focusedMode ? 1 : 6).map((prescription) => (
+                    {prescriptions.map((prescription) => (
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
                           <PrescriptionTitle prescription={prescription} />
                           <p>{[prescriptionStatusLabel(prescription), prescription.rx_number, formatMoneyFils(prescription.amount_fils), prescription.issued_at ? `Issued ${formatDateTime(prescription.issued_at)}` : ""].filter(Boolean).join(" · ")}</p>
+                          {prescription.amendment_blocked_reason === "prescription_dispatched" ? <p>Dispatched · editing locked</p> : null}
                           {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>
-                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Re-issue</button> : null}
+                        {prescription.pdf_url ? <PrescriptionPdfButton prescription={prescription} doctorId={patientPayload.doctor_id} /> : null}
+                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Edit prescription</button> : null}
                         {prescription.can_withdraw ? <WithdrawPrescriptionButton prescription={prescription} onWithdrawn={refreshChart} /> : null}
                       </div>
                     ))}
