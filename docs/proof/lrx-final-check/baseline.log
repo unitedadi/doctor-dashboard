@@ -6,7 +6,7 @@ PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuse
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://doctor-dashboard-dev.vercel.app
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://unknown.example
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://api-staging.dardoc.com.evil.test
-PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target https://u:p@api-staging.dardoc.com
+PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) refuses production/unknown target [redacted unsafe-URL fixture]
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) requires explicit local mode and rejects nonloopback local hosts
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) fails closed without runtime isolation, synthetic fixture policy and qualification
 PASS  Lifestyle RX acceptance safety baseline (does not certify journeys) blocks external traffic and message/reset/replay actions
