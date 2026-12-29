@@ -48,7 +48,8 @@
       "staging/lifestyle-rx": false,
       "codex/lifestyle-rx-devtest": false,
       "feat/lrx-rx-edits": false,
-      "proof/lrx-rx-edits": false
+      "proof/lrx-rx-edits": false,
+      "codex/lrx-rx-pdf": false
     }
   }
 }

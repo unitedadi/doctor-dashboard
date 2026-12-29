@@ -79,3 +79,7 @@ Hosted secret-store binding remains unavailable; required Dev-only secret name i
 Payment simulations: from RealBackend, `node --test scripts/devtest/payments.test.mjs`. These model invoices and retries without contacting Stripe; they are not Stripe test-mode provider proof.
 
 Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Fresh screenshots/video and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
+
+## Direct Purchase prescription PDF
+
+The patient file exposes authenticated **Open prescription PDF** controls for stored Direct Purchase prescriptions and retains the complete prescription list. Opening uses the existing signed-in API token and an object URL, with no token in a document URL. The paired RealBackend `scripts/devtest/prescription-usage.mjs` drives the real synthetic sign-in, purchase approval, chart, PDF and refresh journey. The local memory-only doctor session requires signing in again after refresh; the test then reopens the same persisted patient file. No production auth or routing is changed. Automatic Vercel deployment is disabled for this feature branch, which targets the existing `staging/lifestyle-rx` integration branch.

@@ -86,6 +86,29 @@ async function downloadLabReport(reportUrl) {
   window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
 }
 
+function PrescriptionPdfButton({ prescription, doctorId }) {
+  const [error, setError] = useStatePC("");
+  const [opening, setOpening] = useStatePC(false);
+  async function open() {
+    if (opening) return;
+    setOpening(true); setError("");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const url = new URL(`${API_BASE}${prescription.pdf_url}`, window.location.origin);
+      url.searchParams.set("doctor_id", doctorId || DOCTOR_ID);
+      const response = await authFetch(url.toString());
+      if (!response.ok) throw new Error("Could not open prescription PDF. Please try again.");
+      const blobUrl = URL.createObjectURL(await response.blob());
+      if (tab) tab.location.href = blobUrl;
+      else { const link = document.createElement("a"); link.href = blobUrl; link.download = "prescription.pdf"; link.click(); }
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch (e) { tab?.close(); setError(e.message); }
+    finally { setOpening(false); }
+  }
+  return <div><button type="button" disabled={opening} onClick={open}>{opening ? "Opening…" : "Open prescription PDF"}</button>{error && <p role="alert">{error}</p>}</div>;
+}
+
 function LabRequestsSummary({ requests }) {
   const items = asArray(requests);
   if (!items.length) return null;
@@ -2214,7 +2237,7 @@ function PatientChart({
                   {onPrescribe && <button type="button" className="btn-ghost" onClick={() => onPrescribe({patientId: patient.id, customerId: patient.customer_id, trackKey, mode: "direct", consultationId: null, chart})}>New prescription / add items</button>}
                   <p>Prescriptions can be corrected until dispatch. Every earlier version stays in this file.</p>
                   <div className="patient-medication-list">
-                    {(focusedMode ? prescriptions.slice(0, 1) : prescriptions).map((prescription) => (
+                    {prescriptions.map((prescription) => (
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
                           <PrescriptionTitle prescription={prescription} />
@@ -2222,6 +2245,7 @@ function PatientChart({
                           {prescription.amendment_blocked_reason === "prescription_dispatched" ? <p>Dispatched · editing locked</p> : null}
                           {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>
+                        {prescription.pdf_url ? <PrescriptionPdfButton prescription={prescription} doctorId={patientPayload.doctor_id} /> : null}
                         {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Edit prescription</button> : null}
                         {prescription.can_withdraw ? <WithdrawPrescriptionButton prescription={prescription} onWithdrawn={refreshChart} /> : null}
                       </div>
