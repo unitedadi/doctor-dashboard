@@ -1,0 +1,16 @@
+Local disposable PostgreSQL | synthetic only | RealBackend PR 9090 | 29bc0d17d2a3879876abeb0e9d173efabc517a2c
+PASS test/opsBookings.test.ts   72/72
+PASS test/labDocumentWithdrawal.test.ts   40/40
+PASS test/labResultCallOverride.test.ts   9/9
+PASS test/doctorResultHandoff.test.ts   9/9
+PASS test/opsLabResultConsult.test.ts   10/10
+PASS test/doctorHandoffPdf.test.ts   5/5
+PASS test/doctorLabRequests.test.ts   10/10
+PASS test/labResultsConsultationEntitlements.test.ts   36/36
+191 passed, 0 failed. Includes 3 new projection/closure unit tests and 3 new PostgreSQL tests in labResultsConsultationEntitlements. The remaining 185 are regression tests.
+Handoff fixture used an isolated empty database. CI-configured suites used a separate schema with migrations. External delivery blocked.
+
+Follow-up PR 9096, commit 53a176adb92951f777f7ed3e4680124c498a7e7e
+Fast Dev 24123 reported an inventory mismatch. Two new guarded lab endpoints added to the reviewed inventory.
+PASS node scripts/dardoc_bot_route_inventory.cjs --check
+PASS targeted route inventory assertion, test/dardocBotClient.test.ts (1 selected, 1 passed)

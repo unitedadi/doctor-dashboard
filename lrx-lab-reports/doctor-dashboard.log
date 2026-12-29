@@ -1,0 +1,8 @@
+Local synthetic | npm test | Doctor Dashboard PR 39 | dfd4f68bde006289fd1c238a2cd0d3bb936c303c
+tests 112
+pass 112
+fail 0
+cancelled 0
+skipped 0
+todo 0
+Includes patientLabHandoff.test.mjs with one empty-state test and one shared report regression. Both run at mobile and desktop widths.

@@ -1,0 +1,22 @@
+Local synthetic usage regression | 1 passed, 0 failed | 18 screenshots
+Doctor test sign-in and portal, Ops booking detail with local navigation and booking summary, real HTTP route handlers and disposable PostgreSQL. In-memory blob and calendar adapters. No outbound deliveries. No hosted staging or production exercise.
+PASS 00-empty-before-upload.png
+PASS 01-ops-booking.png
+PASS 02-ops-upload.png
+PASS 03-ops-documents.png
+PASS 04-chart-immediate.png
+PASS 05-chart-open.png
+PASS 06-chart-download.png
+PASS 07-ops-consultation-slot.png
+PASS 08-ops-booked.png
+PASS 09-chart-consultation.png
+PASS 10-inbox-task.png
+PASS 11-inbox-open.png
+PASS 12-inbox-download.png
+PASS 13-task-closed.png
+PASS 14-report-retained.png
+PASS 15-ops-review.png
+PASS 16-ops-withdrawn.png
+PASS 17-empty-chart.png
+Upload 201. Report appeared with one of two member reports uploaded. Booking 200. Both downloads matched original PDF bytes. Closure persisted and removed task from refreshed inbox while retaining the PDF. Withdrawal preview and confirmation 200. Both previously accessible doctor PDF routes returned 404 after removal.
+Unrelated demographics store and chat push were unavailable on the harness.

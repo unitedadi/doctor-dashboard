@@ -1,0 +1,8 @@
+Local synthetic | npm test | Ops PR 144 | 8654cd539babf24ac10dcc67696d489885dade82
+tests 392
+pass 392
+fail 0
+cancelled 0
+skipped 0
+todo 0
+Includes two report availability tests and lab patient item regressions.
