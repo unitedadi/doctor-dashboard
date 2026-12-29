@@ -1,3 +1,5 @@
+import DevTestSignIn from './DevTestSignIn';
+import {devTestSignInEnabled} from './lib/devTestSignIn.js';
 /* eslint-disable react-refresh/only-export-components */
 import { Component, StrictMode, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -15,6 +17,8 @@ import { setApiTokenProvider } from './lib/authFetch.js'
 import { patientDeepLinkRedirect } from './lib/patientDeepLink.js'
 
 setActiveDoctorAccount(resolveDoctorAccountFromLocation() || undefined)
+
+const DEVTEST_SIGN_IN = devTestSignInEnabled(import.meta.env,window.location.hostname)
 
 const SKIP_CLERK = import.meta.env.DEV && (
   import.meta.env.VITE_SKIP_CLERK === '1' ||
@@ -267,7 +271,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <DesktopOnlyGate>
       <PortalErrorBoundary>
-        {SKIP_CLERK ? (
+        {DEVTEST_SIGN_IN ? <DevTestSignIn/> : SKIP_CLERK ? (
           <App />
         ) : CLERK_PUBLISHABLE_KEY ? (
           <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} afterSignOutUrl={window.location.href}>

@@ -1,0 +1,34 @@
+{
+  "mode": "local-synthetic",
+  "doctor_tests": 111,
+  "ops_tests": 390,
+  "checkout_retry_tests": 58,
+  "web_focused_tests": 19,
+  "web_full": {
+    "feature": {
+      "files_failed": 37,
+      "tests_failed": 18,
+      "tests_passed": 1131
+    },
+    "base": {
+      "sha": "865f6ee580ec7872eed6f93bcda5871d9f04c4c8",
+      "files_failed": 37,
+      "tests_failed": 18,
+      "tests_passed": 1123
+    }
+  },
+  "backend": {
+    "notes": 5,
+    "notes_usage": 6,
+    "retained_timeline_entries": 114,
+    "pause": 30,
+    "provider_webhooks": 16,
+    "retry_and_auth": 40,
+    "purchase_linking": 33,
+    "devtest_guards": 10,
+    "simulation": 6
+  },
+  "live_dev_sha": "14868180228a4bd5c7cc739d0f8a8ba2743e1e1b",
+  "hosted_purchase_submitted": false,
+  "production_writes": false
+}
