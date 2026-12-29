@@ -3914,38 +3914,38 @@
     ]
   },
   "vitest.rx-phone-correction.config": {
-    "success": false,
+    "success": true,
     "total": 19,
-    "passed": 13,
-    "failed": 6,
+    "passed": 19,
+    "failed": 0,
     "suites": [
       {
         "name": "nativeRxPhoneBooking.test.ts",
-        "status": "failed",
+        "status": "passed",
         "tests": [
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery arms one exact calendar creation only after the persisted native provider claim",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery commits a Graph-accepted phone appointment without a join URL and its durable customer confirmation",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery replays committed native booking without another Graph event or queued confirmation",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery retains reconciliation state when the admitted transport rejects a provider redirect",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery rolls back booking and confirmation together if the outbox fails, pinning the accepted event for review",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery keeps the legacy self-owned transaction confirmation behavior",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " actual Rx phone service and native operation: isolated SQL, fake Graph/delivery rejects a foreign member before any calendar or notification effect",
@@ -4498,10 +4498,10 @@
     ]
   },
   "vitest.rx-related.config": {
-    "success": false,
+    "success": true,
     "total": 85,
-    "passed": 82,
-    "failed": 3,
+    "passed": 85,
+    "failed": 0,
     "suites": [
       {
         "name": "truesightPatientStateSpine.test.ts",
@@ -4617,7 +4617,7 @@
       },
       {
         "name": "truesightSubscriberContext.test.ts",
-        "status": "failed",
+        "status": "passed",
         "tests": [
           {
             "name": " TrueSight existing-subscriber context bootstraps authoritative program facts idempotently with provenance",
@@ -4649,7 +4649,7 @@
           },
           {
             "name": " TrueSight existing-subscriber context runs arrival through Soul, reacts to hydration, then wakes and retries its promised push without an app open",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " TrueSight existing-subscriber context keeps shared profile evidence separate when the member re-subscribes",
@@ -4657,7 +4657,7 @@
           },
           {
             "name": " TrueSight existing-subscriber context backs off a poison scheduled follow-up without starving the next patient responsibility",
-            "status": "failed"
+            "status": "passed"
           }
         ]
       },
@@ -4711,11 +4711,11 @@
       },
       {
         "name": "truesightCompanionEngineDb.test.ts",
-        "status": "failed",
+        "status": "passed",
         "tests": [
           {
             "name": " companion engine: OpenClaw holds the conversation, the backend owns the turn a message typed to OpenClaw becomes a turn the plugin picks up, tools write once, complete publishes the plan the worker was waiting for",
-            "status": "failed"
+            "status": "passed"
           },
           {
             "name": " companion engine: OpenClaw holds the conversation, the backend owns the turn accepts a number from a read served in this turn, but still rejects unsupported output",

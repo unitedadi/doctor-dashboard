@@ -14,10 +14,10 @@ The journey covers four doctor decisions, inline DOB, question and answer, callb
 
 Unit/API checks: backend focused 70/70; Doctor Portal 123/123; Ops 375/375. Native purchase/pharmacy 74/74; WhatsApp intake 20/20; physician routing 36/36; routing regression 66/66. Configuration suites overlap; do not sum these as unique tests.
 
-Broader companion/background and phone regressions currently fail on both the feature and the starting dev base. Adi has requested fixes; they remain active work and are not waived. Sanitized test names and exact current counts are in test-results.sanitized.json. No tests or checks have been disabled.
+All 11 Rx configurations now pass. Companion/background: 85/85; phone/notification: 19/19. Active-behavior journeys now explicitly set and restore ACTIVE instead of inheriting a default; the phone fixture includes the current subscription-access view, invite identity and booking-note schema. Product OFF/SHADOW, membership gates, rollback and replay assertions remain unchanged. Sanitized test names and exact current counts are in test-results.sanitized.json. No tests or checks have been disabled.
 
 All databases are task-owned, isolated local copies with made-up data. Backend/browser external networking is blocked in the usage journey. No patient, staff, WhatsApp, email or Slack messages were sent. No release or main merge has occurred.
 
-CI at this publication: RealBackend normal admission build 24154 passed; final full qualification remains pending. Doctor Portal CI 52513810545 and 52513810538 passed. Ops current CI 52514081310 was running. These are updated when final checks complete.
+CI at this publication: RealBackend normal admission build 24154 passed; final full qualification remains pending. Doctor Portal CI 52513810545 and 52513810538 passed. Ops CI 52514081310 passed. Refreshed RealBackend CI is pending after the broader-test commit. These are updated when final checks complete.
 
 Proof branch contains only synthetic screenshots and sanitized test/proof logs, with no source, secrets, real data or inherited videos.
