@@ -15,7 +15,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: |
-          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(node -p "require('playwright').chromium.executablePath()")"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE"
           node --test test/patientLabHandoff.test.mjs
