@@ -1,0 +1,9 @@
+SANITIZED LOCAL SYNTHETIC VERIFICATION
+ RUN  v1.6.1 /workspace/lrx-rx-edits/RealBackend
+ ✓ test/shipmentDispense.test.ts  (32 tests) 27ms
+ ✓ test/shipmentPrescriptionVisibility.test.ts  (6 tests) 4ms
+ ✓ test/shipmentFulfillment.test.ts  (9 tests) 53ms
+ Test Files  3 passed (3)
+      Tests  47 passed (47)
+   Start at  12:12:48
+   Duration  2.14s (transform 721ms, setup 42ms, collect 1.55s, tests 84ms, environment 0ms, prepare 161ms)

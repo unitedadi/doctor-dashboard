@@ -1,0 +1,9 @@
+SANITIZED LOCAL SYNTHETIC VERIFICATION
+ RUN  v1.6.1 /workspace/lrx-rx-edits/RealBackend
+ ✓ test/directPurchaseReviewEvidence.test.ts  (24 tests) 2136ms
+ ✓ test/doctorPurchaseReviewRouting.test.ts  (8 tests) 259ms
+ ✓ test/routePaidDirectPurchaseToDoctorReview.test.ts  (3 tests) 1416ms
+ Test Files  3 passed (3)
+      Tests  35 passed (35)
+   Start at  12:17:27
+   Duration  9.86s (transform 2.72s, setup 75ms, collect 5.20s, tests 3.81s, environment 1ms, prepare 185ms)

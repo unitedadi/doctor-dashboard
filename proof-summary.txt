@@ -1,0 +1,36 @@
+Lifestyle RX prescription edits — local proof
+Status: In progress; no production release. Hosted Doctor/Ops staging qualification remains required.
+
+PRs:
+https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9110
+https://github.com/unitedadi/doctor-dashboard/pull/44
+https://github.com/unitedadi/dardoc-ops-portal/pull/146
+
+Environment: real signed-in Doctor and Ops portals, real local backend, disposable synthetic PostgreSQL only. No shared Dev database, real patient, payment provider or production endpoint. Production authentication preserved. Browser/backend nonloopback egress blocked. No videos.
+
+Counts:
+Amendment policy unit: 18 passed.
+Prescribing/amend/withdraw/checkout regression: 293 passed, 1 existing optional provider/browser QA skipped (isolated provider URL unavailable).
+Shipment/approval regression: 82 passed (47 shipment + 35 approval/routing).
+ERX: 20 passed.
+Exact guard inventory: 26 passed.
+Backend local sign-in/Stripe environment policy: 11 passed.
+Doctor portal: 112 passed, development build passed.
+Ops portal: 393 passed, build passed; strict local auth policy: 1 test covering 8 unsafe configurations passed.
+Signed-in usage: 4/4 acceptance journeys passed, 12 screenshots, 5 immutable PDFs, zero new appointments or financial writes, paid totals unchanged. Disposable database removed.
+
+Screenshot captions:
+signed-01-doctor-signed-in.png: Doctor signed in through the guarded local test login.
+signed-02-patient-file.png: Patient file shows paid prescriptions and edit controls.
+signed-03-paid-edit-with-reason.png: Paid correction form with instructions and required reason.
+signed-04-paid-edit-saved.png: Paid replacement saved.
+signed-05-version-history.png: Current and earlier versions retained in one patient file.
+signed-06-direct-issue-without-followup.png: DIRECT prescription with reason, without another follow-up.
+signed-07-direct-issue-saved.png: Independent prescription successfully issued.
+signed-08-ops-price-alert.png: Signed-in Ops sees AED 100 price difference, clinician, reason and time.
+signed-09-ops-dispatched.png: Normal Ops Dispense action persisted DISPENSED.
+signed-10-doctor-dispatched-lock.png: Doctor patient file shows dispatched editing lock and retained PDFs.
+signed-pdf-earlier-version-open.png: Earlier immutable ERX PDF opened through authenticated portal; labelled offline rendering.
+signed-pdf-updated-version-open.png: Updated immutable ERX PDF opened through authenticated portal; labelled offline rendering.
+
+PDF screenshots explicitly show offline renders of authenticated bytes; SHA256 matched the stored immutable documents. Hosted staging is unproven. The task must not be marked Done or In production.

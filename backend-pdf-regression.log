@@ -1,0 +1,10 @@
+SANITIZED LOCAL SYNTHETIC VERIFICATION
+ RUN  v1.6.1 /workspace/lrx-rx-edits/RealBackend
+ ✓ test/weightLossPrescriptionCheckout.test.ts  (144 tests | 1 skipped) 14851ms
+ ✓ test/doctorDashboardQuickWlp.test.ts  (84 tests) 34027ms
+ ✓ test/doctorDashboardPrescriptions.test.ts  (66 tests) 24970ms
+ ✓ test/prescriptionAmendments.unit.test.ts  (18 tests) 9ms
+ Test Files  4 passed (4)
+      Tests  311 passed | 1 skipped (312)
+   Start at  12:06:18
+   Duration  89.45s (transform 6.56s, setup 45ms, collect 14.84s, tests 73.86s, environment 1ms, prepare 202ms)

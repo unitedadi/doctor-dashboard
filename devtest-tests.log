@@ -1,0 +1,8 @@
+SANITIZED LOCAL SYNTHETIC VERIFICATION
+ RUN  v1.6.1 /workspace/lrx-rx-edits/RealBackend
+ ✓ test/devTestSignIn.test.ts  (7 tests) 58ms
+ ✓ test/stripeEnvironment.test.ts  (4 tests) 2ms
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  12:13:14
+   Duration  463ms (transform 76ms, setup 0ms, collect 164ms, tests 60ms, environment 0ms, prepare 68ms)

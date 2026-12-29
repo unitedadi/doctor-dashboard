@@ -1,0 +1,26 @@
+SANITIZED LOCAL SYNTHETIC VERIFICATION
+ RUN  v1.6.1 /workspace/lrx-rx-edits/RealBackend
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > doctor post-payment direct-purchase intake completion and approval > lets the doctor enter details and approve in one step when the patient paid before intake, unblocking pharmacy dispense 833ms
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > doctor post-payment direct-purchase intake completion and approval > supports saving details only on an already-linked NOT_SUBMITTED patient, moving it to purchase_review for separate approval 457ms
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > doctor post-payment direct-purchase intake completion and approval > enforces auth, version, adult DOB, meaningful name, member lock, and lookalike safety guards
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > doctor post-payment direct-purchase intake completion and approval > lets the doctor pick an already-complete existing member and approve, and rejects changing a bound patient 465ms
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > Direct Purchase stored PDF and idempotency > sequential approvals create one prescription and immutable PDF, visible after fresh chart history reads 567ms
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > Direct Purchase stored PDF and idempotency > concurrent approvals commit exactly one prescription, PDF and approval audit event 498ms
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > Direct Purchase stored PDF and idempotency > rolls clinical approval back if own signature configuration is absent
+ ✓ test/doctorPurchaseIntakeCompletion.test.ts > Direct Purchase stored PDF and idempotency > serves the original bytes only to the authenticated prescribing doctor 534ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > renders company header, email, supplied address and footer licence on A4 660ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > renders ERX, patient name, Dubai issue date, age and gender 412ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > renders DOB when provided rather than a stale age 361ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > renders every medicine and quantity 366ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > embeds signature image and renders approving doctor name, title and licence 354ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > renders the dispensed stamp and watermark 442ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > paginates large medicine lists without dropping content or footer 722ms
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > refuses missing doctor name
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > refuses missing doctor title
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > refuses missing doctor licence
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > refuses missing doctor signaturePng
+ ✓ test/prescriptionPdf.test.ts > ERX PDF issue-time content > refuses missing issuer address and invalid quantity
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  11:57:21
+   Duration  18.61s (transform 6.13s, setup 0ms, collect 10.25s, tests 8.08s, environment 0ms, prepare 86ms)

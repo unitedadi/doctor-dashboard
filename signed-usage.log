@@ -1,0 +1,37 @@
+{
+  "status": "passed-local",
+  "environment": "real signed-in Doctor and Ops portals, real guarded local backend, disposable synthetic PostgreSQL",
+  "checks": [
+    "Signed-in real Doctor portal corrected a paid prescription, retained all versions, and opened both immutable ERX PDFs with matching stored hashes",
+    "Signed-in real Doctor portal issued an independent prescription without creating a consultation",
+    "Signed-in real Ops portal displayed the clinician, reason, time and paid price-change alert from the actual backend",
+    "Real Ops dispatch persisted DISPENSED through the normal service and the signed-in Doctor portal blocked editing after refresh"
+  ],
+  "screenshots": [
+    "signed-01-doctor-signed-in.png",
+    "signed-02-patient-file.png",
+    "signed-03-paid-edit-with-reason.png",
+    "signed-04-paid-edit-saved.png",
+    "signed-05-version-history.png",
+    "signed-pdf-earlier-version-open.png",
+    "signed-pdf-updated-version-open.png",
+    "signed-06-direct-issue-without-followup.png",
+    "signed-07-direct-issue-saved.png",
+    "signed-08-ops-price-alert.png",
+    "signed-09-ops-dispatched.png",
+    "signed-10-doctor-dispatched-lock.png"
+  ],
+  "video": false,
+  "externalHostsBlocked": [
+    "fonts.googleapis.com",
+    "resources",
+    "mhjfbmdgcfjbbpaeojofohoefgiehjai",
+    "fonts.gstatic.com"
+  ],
+  "browserErrors": [],
+  "limitations": [
+    "Hosted Doctor and Ops staging qualification remains required.",
+    "Native headless PDF viewing is opened through the real portal; screenshots show an explicitly labelled offline render of the authenticated bytes."
+  ],
+  "databaseRemovedOnExit": true
+}
