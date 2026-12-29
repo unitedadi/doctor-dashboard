@@ -1,0 +1,21 @@
+name: Patient lab reports
+on:
+  pull_request:
+    branches: [staging/lifestyle-rx, dev, main]
+permissions:
+  contents: read
+jobs:
+  patient-lab-reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(node -p "require('playwright').chromium.executablePath()")"
+          node --test test/patientLabHandoff.test.mjs
