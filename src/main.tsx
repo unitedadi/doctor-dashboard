@@ -8,8 +8,10 @@ import './index.css'
 import App from './App.tsx'
 import {
   CLERK_PUBLISHABLE_KEY,
+  API_BASE,
+  setAuthenticatedDoctorWorkspace,
+  clearDoctorWorkspace,
   getActiveDoctorAccount,
-  resolveDoctorAccountFromEmail,
   resolveDoctorAccountFromLocation,
   setActiveDoctorAccount,
 } from './config.js'
@@ -173,24 +175,28 @@ function DoctorAuthShell() {
   useEffect(() => {
     if (!isLoaded || !isSignedIn) return
 
-    const locationAccountId = resolveDoctorAccountFromLocation()
-    const primaryEmail =
-      user?.primaryEmailAddress?.emailAddress ||
-      user?.emailAddresses?.[0]?.emailAddress ||
-      ''
-    const emailAccountId = resolveDoctorAccountFromEmail(primaryEmail)
-    const resolvedAccountId = locationAccountId || emailAccountId
-
-    if (!resolvedAccountId) {
-      setWorkspaceError(`You are signed in as ${primaryEmail || 'this account'}, but no doctor workspace is linked to this account.`)
-      setWorkspaceReady(true)
-      return
-    }
-
-    setWorkspaceError('')
-    setAccount(setActiveDoctorAccount(resolvedAccountId))
-    setWorkspaceReady(true)
-  }, [isLoaded, isSignedIn, user])
+    let cancelled = false;
+    setWorkspaceReady(false);
+    clearDoctorWorkspace();
+    setWorkspaceError('');
+    void (async () => {
+      try {
+        const token = await getToken();
+        if (!token) throw new Error('Your session could not be verified. Please sign in again.');
+        const response = await fetch(`${API_BASE}/doctor/workspace`, {
+          headers: {Authorization: `Bearer ${token}`}, redirect: 'error', cache: 'no-store',
+        });
+        if (!response.ok) throw new Error('Your account has no active doctor workspace.');
+        const workspace = await response.json();
+        if (!cancelled) setAccount(setAuthenticatedDoctorWorkspace(workspace));
+      } catch (error) {
+        if (!cancelled) setWorkspaceError(error instanceof Error ? error.message : 'Workspace unavailable.');
+      } finally {
+        if (!cancelled) setWorkspaceReady(true);
+      }
+    })();
+    return () => { cancelled = true; clearDoctorWorkspace(); };
+  }, [isLoaded, isSignedIn, user?.id, getToken])
   /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!isLoaded) {

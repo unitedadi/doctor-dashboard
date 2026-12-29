@@ -1,0 +1,26 @@
+name: Doctor Portal tests
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [feat/lrx-doctor-routing]
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Unit and browser regressions with synthetic API fixtures
+        env:
+          VITE_SKIP_CLERK: '1'
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")"
+          npm test
+      - run: npm run build:dev

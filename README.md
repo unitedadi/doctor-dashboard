@@ -79,3 +79,16 @@ Hosted secret-store binding remains unavailable; required Dev-only secret name i
 Payment simulations: from RealBackend, `node --test scripts/devtest/payments.test.mjs`. These model invoices and retries without contacting Stripe; they are not Stripe test-mode provider proof.
 
 Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Fresh screenshots/video and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
+
+## Authenticated doctor identity
+
+Normal sign-in reads the physician's active profile from authenticated `GET /doctor/workspace`.
+An unlinked, suspended, ambiguous or non-physician identity stops at Workspace not linked.
+There is no email alias or query-string fallback to Sami. `VITE_DOCTOR_ID` and the static
+account map are used only by explicit local tests, never to select a signed-in doctor's identity.
+The paired backend endpoint must reach Dev before using the updated portal against Dev.
+This dev lane has automatic Vercel deployment disabled; do not merge it into main.
+
+Routing usage screenshots and logs are kept in the private RealBackend repository on
+`proof/lrx-doctor-routing`, under `lrx-usage-videos/lrx-doctor-routing/`. These prove the
+local harness with a simulated payment provider, not hosted staging or a provider sandbox.
