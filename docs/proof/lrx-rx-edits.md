@@ -40,7 +40,7 @@ Usage readback proves unchanged paid order totals, zero payment records/automati
 
 ## Transferable proof
 
-Artifact-only branch: https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-rx-edits . It contains synthetic screenshots and sanitized logs only, with no PR. Screenshots are also at `/workspace/lrx-usage-videos/lrx-rx-edits/`. No video was recorded, per Aditya's override. Exact CI run IDs/status and source SHAs are recorded in that branch's final CI log.
+Artifact-only branch: https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-rx-edits . It contains synthetic screenshots and sanitized logs only, with no PR. Screenshots are also at `/workspace/lrx-usage-videos/lrx-rx-edits/`. No video was recorded, per Aditya's override. CI run IDs and final completion status are reported with the PR results; the latest proof refresh changes screenshots only, per request.
 
 - signed-01-doctor-signed-in.png: Doctor signed in through the guarded local test login.
 - signed-02-patient-file.png: Patient file shows paid prescriptions and edit controls.
@@ -64,3 +64,9 @@ RX_EDITS_UI_REPO=/path/to/doctor-dashboard RX_EDITS_OPS_REPO=/path/to/dardoc-ops
 ```
 
 Hosted portal staging is unavailable and unproven. Keep the task In progress and In production false until the same signed-in journeys also pass there. The optional external payment-provider browser QA is not part of the local four-criterion usage proof and remains unrun.
+
+## Visible-proof corrections
+
+The original-prescription sidebar now stacks original and replacement cards with wrapping headers, removing narrow-column collisions. Patient-details errors were isolated-fixture gaps: the PostgreSQL-only copy did not implement the directory member-list read and lacked a birth date. The strict local adapter now reads only owned engineer_dev_ PostgreSQL identities, and the synthetic fixture is complete. Production directory/authentication paths are unchanged. The full signed-in journey was rerun 4/4, with explicit assertions for no demographic error and no summary overlap.
+
+Ops PR 146 keeps staging/lifestyle-rx as instructed. It integrates PR 148’s exact read-only PrescriptionDocuments component and API reader from its dev-specific commit a71d3e9, while preserving staging’s existing prescription verification actions. The same journey retrieves the generated PDF through the Ops proxy and matches its immutable stored hash. No wholesale merge from stale Ops dev is used. The latest proof-branch commit updates PNG screenshots only.

@@ -7904,7 +7904,7 @@ body {
 
 .rx-amend-compare {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   align-items: stretch;
 }
@@ -7919,9 +7919,15 @@ body {
   padding: 12px;
 }
 
-.rx-amend-compare .rx-amend-original-item strong {
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
+.rx-amend-compare .rx-amend-original-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.rx-amend-compare .rx-amend-original-head strong,
+.rx-amend-compare .rx-amend-original-head span {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .rx-amend-consequence {
