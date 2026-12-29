@@ -1,0 +1,23 @@
+# Lifestyle RX review actions — screenshot-only local proof
+
+Status: In progress. No production or hosted Dev database was used. Hosted staging is still required before Done.
+
+Implementation PRs:
+- https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9103
+- https://github.com/unitedadi/doctor-dashboard/pull/41
+- https://github.com/unitedadi/dardoc-ops-portal/pull/147
+
+Current local proof: 28/28 browser checkpoints; 28 PNG screenshots; no video. See usage-results.json.
+The real Doctor Portal action and Ops follow-up components run against real backend review routes with disposable in-memory PostgreSQL and a synthetic directory. Paid orders are simulated; no gateway or messaging provider is contacted. The patient purchase and chart identity reads are harness seams, not a hosted full-portal sign-in or production chart qualification.
+
+The journey covers four doctor decisions, inline DOB, question and answer, callback creation/completion, returning-patient matching, no/ambiguous-match holds, explicit Ops patient-link verification and pharmacy rejection blocking.
+
+Unit/API checks: backend focused 70/70; Doctor Portal 123/123; Ops 375/375. Native purchase/pharmacy 74/74; WhatsApp intake 20/20; physician routing 36/36; routing regression 66/66. Configuration suites overlap; do not sum these as unique tests.
+
+Broader companion/background and phone regressions currently fail on both the feature and the starting dev base. Adi has requested fixes; they remain active work and are not waived. Sanitized test names and exact current counts are in test-results.sanitized.json. No tests or checks have been disabled.
+
+All databases are task-owned, isolated local copies with made-up data. Backend/browser external networking is blocked in the usage journey. No patient, staff, WhatsApp, email or Slack messages were sent. No release or main merge has occurred.
+
+CI at this publication: RealBackend normal admission build 24154 passed; final full qualification remains pending. Doctor Portal CI 52513810545 and 52513810538 passed. Ops current CI 52514081310 was running. These are updated when final checks complete.
+
+Proof branch contains only synthetic screenshots and sanitized test/proof logs, with no source, secrets, real data or inherited videos.

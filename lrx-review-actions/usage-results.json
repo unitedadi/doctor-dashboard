@@ -1,0 +1,118 @@
+{
+  "environment": "local real backend services + PGlite + real portal components; synthetic directory; no providers",
+  "video": false,
+  "steps": [
+    {
+      "step": "doctor-missing-dob",
+      "passed": true
+    },
+    {
+      "step": "doctor-inline-dob-entered",
+      "passed": true
+    },
+    {
+      "step": "doctor-approved",
+      "passed": true
+    },
+    {
+      "step": "linked-patient-chart",
+      "passed": true
+    },
+    {
+      "step": "approved-pharmacy-release",
+      "passed": true
+    },
+    {
+      "step": "doctor-rejection-note",
+      "passed": true
+    },
+    {
+      "step": "doctor-rejected",
+      "passed": true
+    },
+    {
+      "step": "rejected-pharmacy-blocked",
+      "passed": true
+    },
+    {
+      "step": "doctor-information-request",
+      "passed": true
+    },
+    {
+      "step": "information-request-stays-open",
+      "passed": true
+    },
+    {
+      "step": "doctor-records-answer",
+      "passed": true
+    },
+    {
+      "step": "information-answered-review-open",
+      "passed": true
+    },
+    {
+      "step": "doctor-no-answer-note",
+      "passed": true
+    },
+    {
+      "step": "doctor-no-answer-saved",
+      "passed": true
+    },
+    {
+      "step": "ops-callback-visible",
+      "passed": true
+    },
+    {
+      "step": "returning-patient-intake",
+      "passed": true
+    },
+    {
+      "step": "returning-patient-matched",
+      "passed": true
+    },
+    {
+      "step": "returning-patient-unified-chart",
+      "passed": true
+    },
+    {
+      "step": "unmatched-patient-intake",
+      "passed": true
+    },
+    {
+      "step": "unmatched-patient-held",
+      "passed": true
+    },
+    {
+      "step": "ambiguous-patient-intake",
+      "passed": true
+    },
+    {
+      "step": "ambiguous-patient-held",
+      "passed": true
+    },
+    {
+      "step": "ops-manual-handling-visible",
+      "passed": true
+    },
+    {
+      "step": "ops-callback-completed-note",
+      "passed": true
+    },
+    {
+      "step": "ops-callback-returned-to-doctor",
+      "passed": true
+    },
+    {
+      "step": "ops-explicit-patient-selection",
+      "passed": true
+    },
+    {
+      "step": "ops-verified-patient-handoff",
+      "passed": true
+    },
+    {
+      "step": "ops-linked-file-loads-for-doctor",
+      "passed": true
+    }
+  ]
+}
