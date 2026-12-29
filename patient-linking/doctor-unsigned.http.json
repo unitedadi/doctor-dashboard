@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/doctor/dashboard/patients?doctor_id=engineer_dev_doctor",
+    "auth": "unsigned"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": "doctor_portal_auth_required",
+      "reason": "missing_bearer_token",
+      "request_id": "2682b4a9-2c79-43d1-82ba-10c8bbc8f6db"
+    }
+  }
+}

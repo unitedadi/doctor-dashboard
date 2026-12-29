@@ -1,0 +1,73 @@
+{
+  "orders": [
+    {
+      "order_id": "DL-RJPM6",
+      "customer_id": "engineer_dev_link_s1",
+      "checkout_intent_id": "engineer_dev_link_s1_intent",
+      "customer_name_snapshot": "SYNTHETIC   Rowan Fiction",
+      "customer_phone_snapshot": "+12025550101",
+      "status": "PENDING_PAYMENT",
+      "total_amount_fils": "12800",
+      "payment_provider": "adyen",
+      "payment_reference": null,
+      "paid_at": null,
+      "fulfillment_required": true
+    }
+  ],
+  "members": [
+    {
+      "order_member_id": "1",
+      "order_id": "DL-RJPM6",
+      "member_name": "Synthetic Rowan Fiction",
+      "attributes_json": {
+        "gender": "other",
+        "patient_id": "engineer_dev_link_s1_patient_1",
+        "date_of_birth": null,
+        "intake_pending": false
+      },
+      "created_at": "2026-12-29T11:55:27.188Z"
+    }
+  ],
+  "items": [
+    {
+      "order_id": "DL-RJPM6",
+      "order_member_id": "1",
+      "product_id": "engineer_dev_rx_product"
+    }
+  ],
+  "reviews": [
+    {
+      "checkout_intent_id": "engineer_dev_link_s1_intent",
+      "customer_id": "engineer_dev_link_s1",
+      "patient_id": "engineer_dev_link_s1_patient_1",
+      "status": "NOT_SUBMITTED",
+      "version": 1,
+      "cart_signature": "591a27c77f0bbb0c8fae6f80e7fcd21f5f4d751427c60c752e1c405cc2d635a5"
+    }
+  ],
+  "events": [],
+  "inbox": [],
+  "payments": [],
+  "dedupe": [],
+  "profiles": [
+    {
+      "patient_id": "engineer_dev_link_s1_patient_1",
+      "customer_id": "engineer_dev_link_s1",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "+12025550101",
+      "identity_status": "legacy"
+    }
+  ],
+  "directory": [
+    {
+      "_id": "engineer_dev_link_s1_patient_1",
+      "patient_id": "engineer_dev_link_s1_patient_1",
+      "userUUID": "engineer_dev_link_s1",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "+12025550101",
+      "age": 35,
+      "gender": "other",
+      "isActive": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "error": "duplicate key value violates unique constraint \"rx_subscriptions_customer_access_uniq\"",
+  "results": [
+    {
+      "scenario": "s1",
+      "status": "FAIL",
+      "linked_expected": true,
+      "order_id": "DL-RJPM6",
+      "patient_id": "engineer_dev_link_s1_patient_1",
+      "http": {
+        "create": 201,
+        "payment": 500,
+        "payment_replay": 500,
+        "create_replay": 201,
+        "doctor_chart": 200
+      },
+      "assertions": [
+        {
+          "name": "create HTTP 201",
+          "pass": true
+        },
+        {
+          "name": "payment webhook HTTP 200",
+          "pass": false
+        },
+        {
+          "name": "one PAID order",
+          "pass": false
+        },
+        {
+          "name": "correct member binding",
+          "pass": true
+        },
+        {
+          "name": "review member binding",
+          "pass": true
+        },
+        {
+          "name": "intake marker",
+          "pass": true
+        },
+        {
+          "name": "review status",
+          "pass": false
+        },
+        {
+          "name": "review routing audit count",
+          "pass": false
+        },
+        {
+          "name": "pending review inbox row",
+          "pass": false
+        },
+        {
+          "name": "no profile or directory mutation",
+          "pass": true
+        },
+        {
+          "name": "webhook replay HTTP 200",
+          "pass": false
+        },
+        {
+          "name": "create replay returns same order",
+          "pass": true
+        },
+        {
+          "name": "replay leaves link/review/payment snapshot unchanged",
+          "pass": true
+        },
+        {
+          "name": "real doctor chart HTTP 200",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "scenario": "s2",
+      "status": "FAIL",
+      "linked_expected": false,
+      "order_id": "DL-ZXYD7",
+      "patient_id": null,
+      "http": {
+        "create": 201,
+        "payment": 500,
+        "payment_replay": 500,
+        "create_replay": 201,
+        "doctor_chart": 200
+      },
+      "assertions": [
+        {
+          "name": "create HTTP 201",
+          "pass": true
+        },
+        {
+          "name": "payment webhook HTTP 200",
+          "pass": false
+        },
+        {
+          "name": "one PAID order",
+          "pass": false
+        },
+        {
+          "name": "correct member binding",
+          "pass": true
+        },
+        {
+          "name": "review member binding",
+          "pass": true
+        },
+        {
+          "name": "intake marker",
+          "pass": true
+        },
+        {
+          "name": "review status",
+          "pass": true
+        },
+        {
+          "name": "review routing audit count",
+          "pass": true
+        },
+        {
+          "name": "pending review inbox row",
+          "pass": false
+        },
+        {
+          "name": "no profile or directory mutation",
+          "pass": true
+        },
+        {
+          "name": "webhook replay HTTP 200",
+          "pass": false
+        },
+        {
+          "name": "create replay returns same order",
+          "pass": true
+        },
+        {
+          "name": "replay leaves link/review/payment snapshot unchanged",
+          "pass": true
+        },
+        {
+          "name": "real doctor chart HTTP 200",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

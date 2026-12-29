@@ -1,0 +1,36 @@
+{
+  "egress_guard_probe_passed": true,
+  "background_worker_allowlist": [
+    "FULFILL_PAID_VERTICAL_ORDER_V2"
+  ],
+  "jobs": [
+    {
+      "job_type": "FINALIZE_VERTICAL_PAYMENT_V2",
+      "job_status": "QUEUED",
+      "n": 7
+    },
+    {
+      "job_type": "FULFILL_PAID_VERTICAL_ORDER_V2",
+      "job_status": "DONE",
+      "n": 7
+    },
+    {
+      "job_type": "GENERATE_VERTICAL_INVOICE_PDF",
+      "job_status": "QUEUED",
+      "n": 7
+    },
+    {
+      "job_type": "POST_VERTICAL_XERO",
+      "job_status": "QUEUED",
+      "n": 7
+    },
+    {
+      "job_type": "RECORD_VERTICAL_PAYMENT_FINANCIAL_V2",
+      "job_status": "QUEUED",
+      "n": 7
+    }
+  ],
+  "whatsapp_message_count": 0,
+  "clerk_used": false,
+  "shared_database_used": false
+}

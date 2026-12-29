@@ -1,0 +1,130 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/doctor/patients/engineer_dev_link_s5_patient_1/chart?doctor_id=engineer_dev_doctor",
+    "auth": "dev-test doctor session"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "patient": {
+        "id": "engineer_dev_link_s5_patient_1",
+        "customer_id": "engineer_dev_link_s5",
+        "name": "Synthetic Other Fiction",
+        "initials": "SO",
+        "phone": "+12025550105",
+        "email": "patient@example.com",
+        "age": 35,
+        "sex": "other",
+        "address": "DXB"
+      },
+      "program": {
+        "subscription_status": "ACTIVE",
+        "source": "rx",
+        "membership_label": "Lifestyle Rx - active",
+        "chat": {
+          "available": false,
+          "subscription_status": "ACTIVE",
+          "unlocked_at": null,
+          "unavailable_message": "Chat unlocks after a qualifying consultation is completed.",
+          "unavailable_reason": "chat_locked"
+        },
+        "track_keys": []
+      },
+      "clinical": {
+        "demographics": {},
+        "allergies": [],
+        "conditions": [],
+        "current_medications": [],
+        "assessment": {
+          "clinical_data": {
+            "status": "COMPLETE",
+            "recovery_required": false,
+            "missing_fields": []
+          },
+          "basic": {
+            "gender": "other",
+            "age_years": 35,
+            "allergies": [],
+            "conditions": []
+          },
+          "submissions": []
+        }
+      },
+      "consultations": [
+        {
+          "id": "engineer_dev_link_s5_patient_1_consult",
+          "source": "rx",
+          "scheduled_at": "2026-12-30T12:00:39.585874+00:00",
+          "status": "BOOKED",
+          "completed_at": null,
+          "outcome": null,
+          "title": "Weight Loss Rx consultation",
+          "doctor_notes": null
+        }
+      ],
+      "prescriptions": [],
+      "medication_delivery": [],
+      "refills": [],
+      "lifecycle": {
+        "consultation": {
+          "key": "SCHEDULED",
+          "label": "Consultation scheduled",
+          "at": "2026-12-30T12:00:39.585874+00:00"
+        },
+        "prescription": {
+          "key": "NOT_ISSUED",
+          "label": "Prescription not issued",
+          "at": null,
+          "id": null
+        },
+        "payment": {
+          "key": "NOT_APPLICABLE",
+          "label": "No prescription",
+          "at": null,
+          "order_id": null
+        },
+        "fulfillment": {
+          "key": "NOT_STARTED",
+          "label": "Not started",
+          "at": null,
+          "order_id": null
+        },
+        "refill": {
+          "key": "NOT_DUE",
+          "label": "Not due",
+          "at": null,
+          "id": null
+        },
+        "next_clinical_action": {
+          "key": "NO_DOCTOR_ACTION",
+          "label": "No doctor action needed",
+          "owner": "doctor"
+        },
+        "contradictions": []
+      },
+      "timeline": [
+        {
+          "type": "consultation",
+          "occurred_at": "2026-12-30T12:00:39.585874+00:00",
+          "title": "Weight Loss Rx consultation",
+          "description": null
+        }
+      ],
+      "lab_requests": [],
+      "notes": [],
+      "action_events": [],
+      "treatment_guides": [],
+      "next_actions": [
+        {
+          "key": "UPCOMING_CONSULTATION",
+          "label": "Complete scheduled consultation",
+          "priority": 30,
+          "reason": "Weight Loss Rx consultation"
+        }
+      ],
+      "lab_result_consultations": [],
+      "lab_result_handoffs": []
+    }
+  }
+}

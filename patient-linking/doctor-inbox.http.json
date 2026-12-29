@@ -1,0 +1,37 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/doctor/clinical-inbox?doctor_id=engineer_dev_doctor",
+    "auth": "dev-test doctor session"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "doctor_id": "engineer_dev_doctor",
+      "timezone": "Asia/Dubai",
+      "lookback_days": 45,
+      "limit": 50,
+      "generated_at": "2026-12-29T12:00:40.705Z",
+      "tasks": [],
+      "counts": {
+        "message_needs_response": null
+      },
+      "current_counts": {
+        "message_needs_response": null
+      },
+      "earlier_counts": {
+        "message_needs_response": null
+      },
+      "total": null,
+      "filtered_total": null,
+      "has_more": false,
+      "offset": 0,
+      "chat_tasks": {
+        "status": "unavailable",
+        "count": null,
+        "retryable": true
+      },
+      "counts_complete": false
+    }
+  }
+}

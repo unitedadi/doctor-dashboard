@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/integrations/adyen/webhook",
+    "auth": "unsigned",
+    "body": {
+      "notificationItems": [
+        {
+          "NotificationRequestItem": {
+            "pspReference": "synthetic_psp_s4-invalid-uk",
+            "originalReference": "",
+            "merchantAccountCode": "SyntheticMerchant",
+            "merchantReference": "DL-K0D0W",
+            "amount": {
+              "value": 12800,
+              "currency": "AED"
+            },
+            "eventCode": "AUTHORISATION",
+            "success": "true",
+            "eventDate": "2026-12-29T12:00:38.180Z",
+            "additionalData": {
+              "hmacSignature": "[REDACTED]"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": "[accepted]"
+  }
+}

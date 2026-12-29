@@ -1,0 +1,116 @@
+{
+  "orders": [
+    {
+      "order_id": "DL-NF705",
+      "customer_id": "engineer_dev_link_s4-spaces",
+      "checkout_intent_id": "engineer_dev_link_s4-spaces_intent",
+      "customer_name_snapshot": "Synthetic Rowan Fiction",
+      "customer_phone_snapshot": "+1 (202) 555-0104",
+      "status": "PAID",
+      "total_amount_fils": "12800",
+      "payment_provider": "adyen",
+      "payment_reference": "synthetic_psp_s4-spaces",
+      "paid_at": "2026-12-29T12:00:37.003Z",
+      "fulfillment_required": true
+    }
+  ],
+  "members": [
+    {
+      "order_member_id": "4",
+      "order_id": "DL-NF705",
+      "member_name": "Synthetic Rowan Fiction",
+      "attributes_json": {
+        "gender": "other",
+        "patient_id": "engineer_dev_link_s4-spaces_patient_1",
+        "date_of_birth": null,
+        "intake_pending": false
+      },
+      "created_at": "2026-12-29T12:00:36.758Z"
+    }
+  ],
+  "items": [
+    {
+      "order_id": "DL-NF705",
+      "order_member_id": "4",
+      "product_id": "engineer_dev_rx_product"
+    }
+  ],
+  "reviews": [
+    {
+      "checkout_intent_id": "engineer_dev_link_s4-spaces_intent",
+      "customer_id": "engineer_dev_link_s4-spaces",
+      "patient_id": "engineer_dev_link_s4-spaces_patient_1",
+      "status": "DOCTOR_REVIEW_REQUIRED",
+      "version": 2,
+      "cart_signature": "591a27c77f0bbb0c8fae6f80e7fcd21f5f4d751427c60c752e1c405cc2d635a5"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "2",
+      "checkout_intent_id": "engineer_dev_link_s4-spaces_intent",
+      "actor_id": "system:paid_direct_purchase_route",
+      "action": "DOCTOR_REVIEW_REQUIRED",
+      "note": "Paid direct purchase DL-NF705 auto-routed for doctor review.",
+      "occurred_at": "2026-12-29T12:00:37.319Z",
+      "document_bytes": null,
+      "document_type": null
+    }
+  ],
+  "inbox": [
+    {
+      "order_id": "DL-NF705",
+      "customer_id": "engineer_dev_link_s4-spaces",
+      "customer_name_snapshot": "Synthetic Rowan Fiction",
+      "customer_phone_snapshot": "+1 (202) 555-0104",
+      "paid_at": "2026-12-29T12:00:37.003Z",
+      "checkout_intent_id": "engineer_dev_link_s4-spaces_intent",
+      "patient_id": "engineer_dev_link_s4-spaces_patient_1",
+      "status": "DOCTOR_REVIEW_REQUIRED",
+      "version": 2,
+      "has_document": false,
+      "prescription_reference": null,
+      "patient_name": "Synthetic Rowan Fiction",
+      "patient_age": 35,
+      "patient_gender": "other",
+      "owning_doctor_id": "doctor_sami_dev"
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "DL-NF705",
+      "provider": "adyen",
+      "provider_payment_id": "synthetic_psp_s4-spaces",
+      "captured_amount": "12800",
+      "captured_currency": "AED"
+    }
+  ],
+  "dedupe": [
+    {
+      "provider": "adyen",
+      "provider_event_id": "AUTHORISATION:synthetic_psp_s4-spaces",
+      "order_id": "DL-NF705"
+    }
+  ],
+  "profiles": [
+    {
+      "patient_id": "engineer_dev_link_s4-spaces_patient_1",
+      "customer_id": "engineer_dev_link_s4-spaces",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "+1 202-555-0104",
+      "identity_status": "legacy"
+    }
+  ],
+  "directory": [
+    {
+      "_id": "engineer_dev_link_s4-spaces_patient_1",
+      "patient_id": "engineer_dev_link_s4-spaces_patient_1",
+      "userUUID": "engineer_dev_link_s4-spaces",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "+1 202-555-0104",
+      "age": 35,
+      "gender": "other",
+      "isActive": true
+    }
+  ]
+}

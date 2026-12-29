@@ -1,0 +1,9 @@
+{
+  "owned_database_containers_removed": true,
+  "containers": [
+    "lifestyle-rx-devtest-pg",
+    "lifestyle-rx-devtest-mongo"
+  ],
+  "provider_workers_started": false,
+  "fresh_readback_no_owned_containers": true
+}

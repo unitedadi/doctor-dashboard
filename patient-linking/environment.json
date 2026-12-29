@@ -1,0 +1,12 @@
+{
+  "node_version": "v24.22.3",
+  "postgres_image": "[\"postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93\"]",
+  "mongo_image": "[\"mongo@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208\"]",
+  "api_port": 3991,
+  "doctor_ui_port": 3992,
+  "postgres_loopback_port": 55432,
+  "mongo_loopback_port": 57017,
+  "api_and_ui_stopped": true,
+  "payment_mode": "existing NODE_ENV=test session fixture + actual signed webhook HTTP and real paid-order worker",
+  "no_directory_or_chart_mocks": true
+}

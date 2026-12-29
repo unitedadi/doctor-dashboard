@@ -1,0 +1,40 @@
+{
+  "orders": [],
+  "members": [],
+  "items": [],
+  "reviews": [
+    {
+      "checkout_intent_id": "engineer_dev_link_s4-invalid-uae_intent",
+      "customer_id": "engineer_dev_link_s4-invalid-uae",
+      "patient_id": null,
+      "status": "NOT_SUBMITTED",
+      "version": 1,
+      "cart_signature": "591a27c77f0bbb0c8fae6f80e7fcd21f5f4d751427c60c752e1c405cc2d635a5"
+    }
+  ],
+  "events": [],
+  "inbox": [],
+  "payments": [],
+  "dedupe": [],
+  "profiles": [
+    {
+      "patient_id": "engineer_dev_link_s4-invalid-uae_patient_1",
+      "customer_id": "engineer_dev_link_s4-invalid-uae",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "05X 000 0000",
+      "identity_status": "legacy"
+    }
+  ],
+  "directory": [
+    {
+      "_id": "engineer_dev_link_s4-invalid-uae_patient_1",
+      "patient_id": "engineer_dev_link_s4-invalid-uae_patient_1",
+      "userUUID": "engineer_dev_link_s4-invalid-uae",
+      "name": "Synthetic Rowan Fiction",
+      "phone": "05X 000 0000",
+      "age": 35,
+      "gender": "other",
+      "isActive": true
+    }
+  ]
+}

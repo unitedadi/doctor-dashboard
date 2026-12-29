@@ -1,0 +1,25 @@
+{
+  "backend_error_codes": [
+    "internal_error",
+    "200",
+    "payment_capture_in_progress",
+    "500",
+    "500",
+    "internal_error",
+    "201",
+    "200",
+    "201",
+    "vertical_order_items_missing",
+    "500",
+    "500",
+    "internal_error",
+    "200",
+    "payment_capture_in_progress",
+    "500",
+    "500",
+    "internal_error",
+    "201",
+    "200"
+  ],
+  "browser_external_requests_blocked": 2
+}

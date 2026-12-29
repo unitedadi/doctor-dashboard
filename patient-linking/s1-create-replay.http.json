@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/verticals/shipments/checkout/create",
+    "auth": "ephemeral local staff key",
+    "body": {
+      "checkout_intent_id": "engineer_dev_link_s1_intent",
+      "customer_id": "engineer_dev_link_s1",
+      "address_id": "engineer_dev_link_s1_address",
+      "seller_id": "engineer_dev_seller",
+      "platform": "web",
+      "cart": {
+        "member": {
+          "member_name": "Patient details pending",
+          "attributes_json": {
+            "intake_pending": true
+          }
+        },
+        "items": [
+          {
+            "product_id": "engineer_dev_rx_product",
+            "qty": 1
+          }
+        ]
+      },
+      "payment_provider": {
+        "provider": "adyen"
+      }
+    },
+    "idempotency_key": "synthetic-s1"
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "wallet": {
+        "currency": "AED",
+        "was_capped": false,
+        "applied_aed_fils": 0,
+        "requested_aed_fils": 0,
+        "reserved_balance_aed_fils": 0,
+        "available_balance_aed_fils": 0,
+        "remaining_available_balance_aed_fils": 0
+      },
+      "pricing": {
+        "currency": "AED",
+        "vat_aed_fils": 609,
+        "vat_included": true,
+        "vat_rate_bps": 500,
+        "total_aed_fils": 12800,
+        "discount_aed_fils": 0,
+        "subtotal_aed_fils": 9900,
+        "order_total_aed_fils": 12800,
+        "shipping_fee_aed_fils": 2900,
+        "wallet_applied_aed_fils": 0,
+        "subtotal_ex_vat_aed_fils": 12191,
+        "subtotal_after_discount_aed_fils": 9900
+      },
+      "order_id": "DL-HNBPX",
+      "display_name": "Synthetic RX item",
+      "order_status": "PENDING_PAYMENT",
+      "payment_mode": "MOBILE_SESSION",
+      "adyen_session": {
+        "id": "adyen_sess_mock_DL-HNBPX",
+        "clientKey": "[REDACTED]",
+        "expiresAt": "2026-12-29T12:15:33.790Z",
+        "returnUrl": "https://example.com/adyen-return/DL-HNBPX",
+        "environment": "test",
+        "sessionData": "[REDACTED]",
+        "merchantAccount": "SyntheticMerchant"
+      },
+      "amount_aed_fils": 12800
+    }
+  }
+}

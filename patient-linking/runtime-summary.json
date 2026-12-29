@@ -1,0 +1,25 @@
+{
+  "backend_error_codes": [
+    "200",
+    "provider_recipient_missing",
+    "200",
+    "201",
+    "200",
+    "200",
+    "200",
+    "200",
+    "200",
+    "200",
+    "200",
+    "404",
+    "404",
+    "patient_not_found",
+    "404",
+    "404",
+    "patient_not_found",
+    "200",
+    "200",
+    "200"
+  ],
+  "browser_external_requests_blocked": 2
+}

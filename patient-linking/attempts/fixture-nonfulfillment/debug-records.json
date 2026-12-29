@@ -1,0 +1,16 @@
+{
+  "orders": [
+    {
+      "order_id": "DL-KUDR8",
+      "status": "PENDING_PAYMENT",
+      "customer_id": "engineer_dev_link_s1"
+    }
+  ],
+  "reviews": [
+    {
+      "checkout_intent_id": "engineer_dev_link_s1_intent",
+      "patient_id": null,
+      "status": "NOT_SUBMITTED"
+    }
+  ]
+}
