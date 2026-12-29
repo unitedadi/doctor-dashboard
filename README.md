@@ -14,7 +14,7 @@ Local dev runs on Vite and uses `.env.development`:
 ```env
 VITE_API_BASE=/api
 VITE_DOCTOR_ID=doctor_sami_dev
-VITE_API_PROXY_TARGET=https://api-staging.dardoc.com
+VITE_API_PROXY_TARGET=http://127.0.0.1:3991
 ```
 
 `/api` is proxied by Vite to the backend target, so browser code can keep calling `/api/...` locally.
@@ -62,7 +62,7 @@ and cleanup when leaving Schedule. Authentication bypass is limited to this loca
 
 Status: local synthetic qualification; hosted Dev sign-in is not provisioned. Production main and PR 37 remain held. Dedicated integration target: `staging/lifestyle-rx`, with automatic Vercel deployment disabled for it and `codex/lifestyle-rx-devtest`.
 
-Shared API: https://api-staging.dardoc.com. The committed development configuration now targets staging rather than production and defaults to the development-only `mp_engineer_dev` workspace. The local synthetic backend is http://127.0.0.1:3991. Do not enable a bypass against shared Dev before dataset and outbound isolation are verified.
+Optional staging API: https://api-staging.dardoc.com (verify dataset and outbound isolation before use). The committed development and test configurations target loopback and defaults to the development-only `mp_engineer_dev` workspace. The local synthetic backend is http://127.0.0.1:3991. Do not enable a bypass against shared Dev before dataset and outbound isolation are verified.
 
 Seed from the RealBackend README, heading **Dev/test environment**. Doctor: **Dr. Engineer Test (dev)**, `engineer_dev_doctor`, doctor-engineer@example.com. Ops: **Engineer Ops Test (dev)**, `engineer_dev_ops_user`, ops-engineer@example.com. No real identities or patient examples are required.
 
@@ -78,7 +78,25 @@ Hosted secret-store binding remains unavailable; required Dev-only secret name i
 
 Payment simulations: from RealBackend, `node --test scripts/devtest/payments.test.mjs`. These model invoices and retries without contacting Stripe; they are not Stripe test-mode provider proof.
 
-Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Fresh screenshots/video and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
+Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Screenshots and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
+
+## Endpoint safety regression
+
+Development and test default to the isolated loopback backend on port 3991; no server means requests fail locally.
+Vite refuses production and unknown backend aliases, even with `--mode production` on a dev server.
+Only loopback and the explicit staging API hostname are allowed. The browser validates its API configuration too,
+and local authenticated requests and the Vite proxy refuse redirects. Do not add production aliases to this allowlist.
+Production builds retain their existing endpoint configuration and Clerk authentication.
+Run `node --test test/nonProductionEndpoints.test.mjs` for the refusal regressions.
+
+## Direct Purchase review actions (local proof)
+
+The Doctor Portal offers Approve, Reject, Request Info, No Answer, missing-DOB entry and recording an answer.
+Ops/Pharmacy shows durable callback and manual patient-matching work, with explicit patient selection and audited return to doctor.
+No Ops handoff approves a prescription. Rejected orders stay blocked.
+The paired local harness uses the real portal components, backend routes, disposable SQL and synthetic directory records.
+It simulates paid orders and does not contact a gateway or messaging provider. Hosted staging remains unproven and required before Done.
+Screenshots only: `/workspace/lrx-usage-videos/lrx-review-actions/`, also published separately on Doctor Portal branch `proof/lrx-review-actions`.
 
 ## Direct Purchase prescription PDF
 

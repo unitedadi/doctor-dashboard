@@ -1,3 +1,6 @@
+import { validatePortalEndpoints } from './lib/nonProductionEndpoints.js';
+validatePortalEndpoints(import.meta.env, import.meta.env.DEV || import.meta.env.MODE === 'test');
+
 export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? "/api" : "");
 export const LOCAL_PREVIEW = import.meta.env.DEV && import.meta.env.VITE_LOCAL_PREVIEW_DATA !== "false" && (
   import.meta.env.VITE_SKIP_CLERK === "1" || import.meta.env.VITE_SKIP_CLERK === "true"
