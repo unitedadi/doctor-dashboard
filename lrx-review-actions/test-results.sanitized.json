@@ -311,7 +311,7 @@
       }
     ]
   },
-  "native-purchase": {
+  "vitest.rx-purchase.config": {
     "success": true,
     "total": 74,
     "passed": 74,
