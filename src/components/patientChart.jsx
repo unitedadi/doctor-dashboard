@@ -6,7 +6,7 @@ import { BHealthPhoto } from "./BHealthPhoto.js";
 import PatientDemographics from "./patientDemographics.jsx";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID } from "../config.js";
-import { fetchJson } from "../lib/authFetch.js";
+import { authFetch, fetchJson } from "../lib/authFetch.js";
 import { ConsultFollowUpPicker } from "./consultFollowUpPicker.jsx";
 import {
   availableConsultOutcomes,
