@@ -56,14 +56,14 @@ Earlier development attempts found fixture-schema/household constraints, a missi
 
 ## PR and CI
 
-Original PR 9089 remains completed: https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9089 . It was not completed again. Fresh read-only lookup found automatic **Fast Dev 24118 succeeded** for exact merge `69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8`. This corrects the earlier report that no run was yet observed. Later Fast Dev 24123 failed for tested product base `8952173`, and latest observed 24145 failed for `c5f63a1`; these were not retried or repaired. See `ci.json` for full identifiers.
+Original PR 9089 remains completed: https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9089 . It was not completed again. Fresh read-only lookup found automatic **Fast Dev 24118 succeeded** for exact merge `69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8`. This corrects the earlier report that no run was yet observed. Later Fast Dev 24123 failed for tested product base `8952173`, and latest observed 24156 failed for `451178f`; these were not retried or repaired. See `ci.json` for full identifiers.
 
-New verification PR: https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9107 . Its latest policy state is in `new-pr-ci.json`; an expired approval stopped completion before any merge submission. Only a fresh, successful latest-source required build may permit normal completion. No bypass, policy change, manual build or production action is authorized.
+New verification PR: https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9107 — **COMPLETED into dev**, merge `a9ea0f923dd8d770321b5fb41e1124db208c0b36`. Source `ec03e024f971ce4b82a08250717d25cc99978d84`. Required admission CI **24159 succeeded** for exact PR merge snapshot `537daadda0c5d169d1b151e557f2f0103e6b31f3`, with approved/unexpired required policy. Earlier 24155 approval expired; the guard stopped before submitting a write. Completion was submitted only once after current approval, then verified by fresh readback. No bypass or manual build was used.
+
+Definition 103 is admission validation, not the full test gate. No automatic Fast Dev 93 run for new merge a9ea0f9 was observed at the final read; no new deployment/runtime qualification is claimed. Old merge 69bfc4e has successful Fast Dev 24118. Later unrelated Fast Dev 24156 is failed on `451178fe6b2de2fe053347df8a90e001ddc05642`. These CI lookups were read-only. Final acceptance remains HELD until all predecessor usage tests pass.
 
 ## Artifacts
 
 All PNGs are synthetic; file names and SHA256 hashes are in `screenshots.json`. New screenshot paths include `LRX-03-*.png`, `LRX-08-action-*.png`, `LRX-09-*.png`, `LRX-12-*.png`, `LRX-13-*.png`, `membership/*.png`, and `notes-panels/*.png`. No videos, full DOM dumps, session storage, headers, tokens or provider credentials are published. Results/log files are sanitized and deliberately omit raw patient contents.
-
-Latest PR observation: PR 9107 is OPEN on source `ec03e024f971ce4b82a08250717d25cc99978d84`. Required admission run 24159 is queued/notStarted for current PR merge snapshot `537daadda0c5d169d1b151e557f2f0103e6b31f3`. Earlier run 24155 succeeded but its approval expired; no completion write was submitted while expired. Await the normal current check; no manual run or bypass.
 
 Current curated evidence has 43 new synthetic PNGs, plus the original parent screenshots preserved unchanged. All temporary databases and local listeners were removed.
