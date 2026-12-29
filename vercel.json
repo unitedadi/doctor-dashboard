@@ -44,9 +44,6 @@
     }
   ],
   "git": {
-    "deploymentEnabled": {
-      "staging/lifestyle-rx": false,
-      "codex/lifestyle-rx-devtest": false
-    }
+    "deploymentEnabled": false
   }
 }
