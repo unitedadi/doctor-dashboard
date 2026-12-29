@@ -1,0 +1,56 @@
+Unable to find image 'postgres:16-alpine' locally
+16-alpine: Pulling from library/postgres
+da0a1c98e295: Pulling fs layer
+5cc3e427388f: Pulling fs layer
+a2b870166818: Pulling fs layer
+365c3ede7f06: Pulling fs layer
+eb01f9050cf3: Pulling fs layer
+f13777ce9bf7: Pulling fs layer
+13b47050507d: Pulling fs layer
+59224c287858: Pulling fs layer
+a748ab29c343: Pulling fs layer
+0b8a90c2df3c: Pulling fs layer
+365c3ede7f06: Waiting
+eb01f9050cf3: Waiting
+f13777ce9bf7: Waiting
+13b47050507d: Waiting
+59224c287858: Waiting
+a748ab29c343: Waiting
+0b8a90c2df3c: Waiting
+5cc3e427388f: Verifying Checksum
+5cc3e427388f: Download complete
+a2b870166818: Verifying Checksum
+a2b870166818: Download complete
+da0a1c98e295: Verifying Checksum
+da0a1c98e295: Download complete
+da0a1c98e295: Pull complete
+5cc3e427388f: Pull complete
+a2b870166818: Pull complete
+eb01f9050cf3: Verifying Checksum
+365c3ede7f06: Verifying Checksum
+eb01f9050cf3: Download complete
+365c3ede7f06: Download complete
+365c3ede7f06: Pull complete
+eb01f9050cf3: Pull complete
+13b47050507d: Verifying Checksum
+59224c287858: Verifying Checksum
+13b47050507d: Download complete
+59224c287858: Download complete
+a748ab29c343: Download complete
+0b8a90c2df3c: Verifying Checksum
+0b8a90c2df3c: Download complete
+f13777ce9bf7: Verifying Checksum
+f13777ce9bf7: Download complete
+f13777ce9bf7: Pull complete
+13b47050507d: Pull complete
+59224c287858: Pull complete
+a748ab29c343: Pull complete
+0b8a90c2df3c: Pull complete
+Digest: sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+Status: Downloaded newer image for postgres:16-alpine
+Empty application schema ready: loopback 55432 / lifestyle_rx_synthetic_portals; no rows copied
+{"mode":"local-synthetic-seed","doctor":"engineer_dev_doctor","ops":"engineer_dev_ops_user","patients":["engineer_dev_patient_a","engineer_dev_patient_b"],"subscription":"engineer_dev_subscription","consultation":"engineer_dev_consultation","order":"engineer_dev_order","amount_fils":9900}
+{"stored_phone":"+971500000000","ordered_phone":"0500000000","expected_patient_id":"engineer_dev_link_s4-uae-local_patient_1","actual_patient_id":"engineer_dev_link_s4-uae-local_patient_1","payment_state":"PAID","review_state":"DOCTOR_REVIEW_REQUIRED","intake_pending":false,"scenario":"s4-uae-local","status":"PASS","linked_expected":true,"order_id":"DL-W6SDQ","patient_id":"engineer_dev_link_s4-uae-local_patient_1","http":{"create":201,"payment":200,"payment_replay":200,"create_replay":201,"doctor_chart":200},"assertions":[{"name":"create HTTP 201","pass":true},{"name":"payment webhook HTTP 200","pass":true},{"name":"one PAID order","pass":true},{"name":"correct member binding","pass":true},{"name":"review member binding","pass":true},{"name":"intake marker","pass":true},{"name":"review status","pass":true},{"name":"review routing audit count","pass":true},{"name":"pending review inbox row","pass":true},{"name":"no profile or directory mutation","pass":true},{"name":"webhook replay HTTP 200","pass":true},{"name":"create replay returns same order","pass":true},{"name":"replay leaves link/review/payment snapshot unchanged","pass":true},{"name":"real doctor chart HTTP 200","pass":true},{"name":"chart includes patient and order","pass":true}]}
+{"stored_phone":"+971500000000","ordered_phone":"971 50 000 0000","expected_patient_id":"engineer_dev_link_s4-uae-spaces_patient_1","actual_patient_id":"engineer_dev_link_s4-uae-spaces_patient_1","payment_state":"PAID","review_state":"DOCTOR_REVIEW_REQUIRED","intake_pending":false,"scenario":"s4-uae-spaces","status":"PASS","linked_expected":true,"order_id":"DL-NG1L3","patient_id":"engineer_dev_link_s4-uae-spaces_patient_1","http":{"create":201,"payment":200,"payment_replay":200,"create_replay":201,"doctor_chart":200},"assertions":[{"name":"create HTTP 201","pass":true},{"name":"payment webhook HTTP 200","pass":true},{"name":"one PAID order","pass":true},{"name":"correct member binding","pass":true},{"name":"review member binding","pass":true},{"name":"intake marker","pass":true},{"name":"review status","pass":true},{"name":"review routing audit count","pass":true},{"name":"pending review inbox row","pass":true},{"name":"no profile or directory mutation","pass":true},{"name":"webhook replay HTTP 200","pass":true},{"name":"create replay returns same order","pass":true},{"name":"replay leaves link/review/payment snapshot unchanged","pass":true},{"name":"real doctor chart HTTP 200","pass":true},{"name":"chart includes patient and order","pass":true}]}
+{"stored_phone":"0500000000","ordered_phone":"+971500000000","expected_patient_id":"engineer_dev_link_s4-uae-reverse_patient_1","actual_patient_id":"engineer_dev_link_s4-uae-reverse_patient_1","payment_state":"PAID","review_state":"DOCTOR_REVIEW_REQUIRED","intake_pending":false,"scenario":"s4-uae-reverse","status":"PASS","linked_expected":true,"order_id":"DL-QJRW0","patient_id":"engineer_dev_link_s4-uae-reverse_patient_1","http":{"create":201,"payment":200,"payment_replay":200,"create_replay":201,"doctor_chart":200},"assertions":[{"name":"create HTTP 201","pass":true},{"name":"payment webhook HTTP 200","pass":true},{"name":"one PAID order","pass":true},{"name":"correct member binding","pass":true},{"name":"review member binding","pass":true},{"name":"intake marker","pass":true},{"name":"review status","pass":true},{"name":"review routing audit count","pass":true},{"name":"pending review inbox row","pass":true},{"name":"no profile or directory mutation","pass":true},{"name":"webhook replay HTTP 200","pass":true},{"name":"create replay returns same order","pass":true},{"name":"replay leaves link/review/payment snapshot unchanged","pass":true},{"name":"real doctor chart HTTP 200","pass":true},{"name":"chart includes patient and order","pass":true}]}
+Owned synthetic database containers removed

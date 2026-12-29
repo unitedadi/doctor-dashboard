@@ -1,0 +1,116 @@
+{
+  "orders": [
+    {
+      "order_id": "DL-W6SDQ",
+      "customer_id": "engineer_dev_link_s4-uae-local",
+      "checkout_intent_id": "engineer_dev_link_s4-uae-local_intent",
+      "customer_name_snapshot": "Synthetic UAE Local Fiction",
+      "customer_phone_snapshot": "0500000000",
+      "status": "PAID",
+      "total_amount_fils": "12800",
+      "payment_provider": "adyen",
+      "payment_reference": "synthetic_psp_s4-uae-local",
+      "paid_at": "2026-12-29T12:12:23.197Z",
+      "fulfillment_required": true
+    }
+  ],
+  "members": [
+    {
+      "order_member_id": "1",
+      "order_id": "DL-W6SDQ",
+      "member_name": "Synthetic UAE Local Fiction",
+      "attributes_json": {
+        "gender": "other",
+        "patient_id": "engineer_dev_link_s4-uae-local_patient_1",
+        "date_of_birth": null,
+        "intake_pending": false
+      },
+      "created_at": "2026-12-29T12:12:23.072Z"
+    }
+  ],
+  "items": [
+    {
+      "order_id": "DL-W6SDQ",
+      "order_member_id": "1",
+      "product_id": "engineer_dev_rx_product"
+    }
+  ],
+  "reviews": [
+    {
+      "checkout_intent_id": "engineer_dev_link_s4-uae-local_intent",
+      "customer_id": "engineer_dev_link_s4-uae-local",
+      "patient_id": "engineer_dev_link_s4-uae-local_patient_1",
+      "status": "DOCTOR_REVIEW_REQUIRED",
+      "version": 2,
+      "cart_signature": "591a27c77f0bbb0c8fae6f80e7fcd21f5f4d751427c60c752e1c405cc2d635a5"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "1",
+      "checkout_intent_id": "engineer_dev_link_s4-uae-local_intent",
+      "actor_id": "system:paid_direct_purchase_route",
+      "action": "DOCTOR_REVIEW_REQUIRED",
+      "note": "Paid direct purchase DL-W6SDQ auto-routed for doctor review.",
+      "occurred_at": "2026-12-29T12:12:23.322Z",
+      "document_bytes": null,
+      "document_type": null
+    }
+  ],
+  "inbox": [
+    {
+      "order_id": "DL-W6SDQ",
+      "customer_id": "engineer_dev_link_s4-uae-local",
+      "customer_name_snapshot": "Synthetic UAE Local Fiction",
+      "customer_phone_snapshot": "0500000000",
+      "paid_at": "2026-12-29T12:12:23.197Z",
+      "checkout_intent_id": "engineer_dev_link_s4-uae-local_intent",
+      "patient_id": "engineer_dev_link_s4-uae-local_patient_1",
+      "status": "DOCTOR_REVIEW_REQUIRED",
+      "version": 2,
+      "has_document": false,
+      "prescription_reference": null,
+      "patient_name": "Synthetic UAE Local Fiction",
+      "patient_age": 35,
+      "patient_gender": "other",
+      "owning_doctor_id": "doctor_sami_dev"
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "DL-W6SDQ",
+      "provider": "adyen",
+      "provider_payment_id": "synthetic_psp_s4-uae-local",
+      "captured_amount": "12800",
+      "captured_currency": "AED"
+    }
+  ],
+  "dedupe": [
+    {
+      "provider": "adyen",
+      "provider_event_id": "AUTHORISATION:synthetic_psp_s4-uae-local",
+      "order_id": "DL-W6SDQ"
+    }
+  ],
+  "profiles": [
+    {
+      "patient_id": "engineer_dev_link_s4-uae-local_patient_1",
+      "customer_id": "engineer_dev_link_s4-uae-local",
+      "name": "Synthetic UAE Local Fiction",
+      "phone": "+971500000000",
+      "identity_status": "legacy"
+    }
+  ],
+  "directory": [
+    {
+      "_id": "engineer_dev_link_s4-uae-local_patient_1",
+      "patient_id": "engineer_dev_link_s4-uae-local_patient_1",
+      "userUUID": "engineer_dev_link_s4-uae-local",
+      "name": "Synthetic UAE Local Fiction",
+      "phone": "+971500000000",
+      "age": 35,
+      "gender": "other",
+      "isActive": true
+    }
+  ]
+}

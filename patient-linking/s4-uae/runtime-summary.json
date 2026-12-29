@@ -1,0 +1,25 @@
+{
+  "backend_error_codes": [
+    "doctor_portal_auth_required",
+    "201",
+    "200",
+    "provider_recipient_missing",
+    "200",
+    "201",
+    "200",
+    "201",
+    "200",
+    "provider_recipient_missing",
+    "200",
+    "201",
+    "200",
+    "201",
+    "200",
+    "provider_recipient_missing",
+    "200",
+    "201",
+    "200",
+    "200"
+  ],
+  "browser_external_requests_blocked": 0
+}

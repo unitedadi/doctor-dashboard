@@ -1,6 +1,6 @@
 # PR 9065 patient-linking usage proof — local synthetic copy
 
-This is isolated usage evidence, not shared Dev or release qualification. Scenarios 1, 2, 3, 5 and 6 passed. Scenario 4 passed separator formatting and invalid-number checks; the positive UAE international/local pair remains unproven pending permission for an obviously fake UAE fixture. No verified fiction-only UAE mobile range was available. No positive UAE number was used.
+This is isolated usage evidence, not shared Dev or release qualification. All six scenarios pass. Separate job `lrx9065s4` completed only the three positive UAE scenario 4 variants with the explicitly approved made-up mobile. Scenarios 1, 2, 3, 5 and 6 and the earlier scenario 4 checks are preserved; they were not rerun.
 
 ## Code
 
@@ -38,7 +38,7 @@ For every executed case: checkout POST returned **201**, payment webhook POST **
 | 1. Unique normalized name + mobile | PASS | Correct chart patient; intake false; DOCTOR_REVIEW_REQUIRED v2; one routing event | `s1` |
 | 2. Same mobile, different name | PASS | Null patient; intake true; NOT_SUBMITTED v1; one pending-intake inbox row, no routing event | `s2` |
 | 3. Two matching chart members | PASS | Neither linked; same pending-intake review state, one inbox row | `s3` |
-| 4. Phone formats | PARTIAL | Reserved US fiction number with spaces/dashes/parentheses links; invalid UK fiction mobile and literal UAE X placeholders do not link. Positive +971/05 pair not run | `s4-spaces`, `s4-invalid-uk`, `s4-invalid-uae` |
+| 4. Phone formats | PASS | Earlier separator/invalid checks preserved; all three positive UAE variants link, PAID, intake false, DOCTOR_REVIEW_REQUIRED v2; replays stable | Earlier prefixes plus `s4-uae/s4-uae-local`, `s4-uae/s4-uae-spaces`, `s4-uae/s4-uae-reverse` |
 | 5. No matching member | PASS | Null patient, pending intake; link/review state unchanged by payment | `s5` |
 | 6. Payment and keyed-create replay | PASS | One order/member/payment/dedupe row per case; same patient, review version, inbox count and audit rows | Each prefix's replay files; `results.json` |
 
@@ -53,4 +53,9 @@ Additional files: `results.json` assertion index; `usage.log` sanitized executio
 
 `attempts/fixture-nonfulfillment/` preserves pilot evidence, not final passing results. A reserved UK mobile was rejected by this version of libphonenumber; a consultation fixture initially lacked track enrollment; an incorrectly nonfulfillment SKU caused payment 500 `vertical_order_items_missing`; a second subscription in one household violated its uniqueness constraint. These were harness/fixture problems. Final fixtures use one household subscription, proper track enrollment, reserved North American 202-555-01xx numbers and a fulfillment SKU. Application code and guards were not weakened. Owned stores were recreated; no shared record was reset.
 
-No defect in PR 9065 was demonstrated by the completed cases, so no fix PR or CI build was opened/queued. Positive UAE local/international equivalence is the remaining usage-proof gap; passing invalid UAE placeholder rejection is not evidence for that positive case.
+No defect in PR 9065 was demonstrated. No fix PR, CI build, merge or release was needed. The separate scenario 4 completion below closes the positive UAE-format coverage gap.
+
+
+## Scenario 4 completion — lrx9065s4
+
+See [s4-uae/README.md](s4-uae/README.md) for the three new cases, literal phone provenance, exact HTTP outcomes, environment/safety checks and preserved run-specific harness. All 45 new assertions passed. The same pinned backend SHA and all four recorded source hashes match the earlier run. Original evidence files and other scenario results are preserved.

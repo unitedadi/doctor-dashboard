@@ -1,0 +1,12 @@
+{
+  "tested_dev_sha": "c5f63a1fbaa0282dd476881b1b83dc5f861735a5",
+  "pr_merge_commit": "8df311cb0e3e2b78f732a81b5c58334c5f168687",
+  "pr_merge_is_ancestor": true,
+  "matching_code_changed_from_earlier_run": false,
+  "source_sha256": {
+    "src/services/rxPurchaseReview.ts": "158cb0d14060fb36947756ac7734267ebe2509d48352ffc932e1f87c7bd103bd",
+    "src/services/phoneNumber.ts": "ee248c5a2d0d38015a2a8f2b175b66dd7d0ded5446e3441ac152c6fc6bef448b",
+    "src/services/customerDirectory.ts": "e9f65d7f6dcca633a76d102619f40310dc99e72eee0acb861ef289fe22cbc5e7",
+    "src/services/verticalOrderWriter.ts": "ddb4cd2e4779713815ad0e59d07a8e69c359b71de7638a00c865a3a81f1b827a"
+  }
+}

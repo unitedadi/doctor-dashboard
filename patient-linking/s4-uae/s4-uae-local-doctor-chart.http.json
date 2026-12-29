@@ -1,0 +1,164 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/doctor/patients/engineer_dev_link_s4-uae-local_patient_1/chart?doctor_id=engineer_dev_doctor",
+    "auth": "dev-test doctor session"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "patient": {
+        "id": "engineer_dev_link_s4-uae-local_patient_1",
+        "customer_id": "engineer_dev_link_s4-uae-local",
+        "name": "Synthetic UAE Local Fiction",
+        "initials": "SU",
+        "phone": "0500000000",
+        "email": "patient@example.com",
+        "age": 35,
+        "sex": "other",
+        "address": "DXB"
+      },
+      "program": {
+        "subscription_status": "ACTIVE",
+        "source": "rx",
+        "membership_label": "Lifestyle Rx - active",
+        "chat": {
+          "available": false,
+          "subscription_status": "ACTIVE",
+          "unlocked_at": null,
+          "unavailable_message": "Chat unlocks after a qualifying consultation is completed.",
+          "unavailable_reason": "chat_locked"
+        },
+        "track_keys": []
+      },
+      "clinical": {
+        "demographics": {},
+        "allergies": [],
+        "conditions": [],
+        "current_medications": [],
+        "assessment": {
+          "clinical_data": {
+            "status": "COMPLETE",
+            "recovery_required": false,
+            "missing_fields": []
+          },
+          "basic": {
+            "gender": "other",
+            "age_years": 35,
+            "allergies": [],
+            "conditions": []
+          },
+          "submissions": []
+        }
+      },
+      "consultations": [
+        {
+          "id": "engineer_dev_link_s4-uae-local_patient_1_consult",
+          "source": "rx",
+          "scheduled_at": "2026-12-30T12:12:22.908725+00:00",
+          "status": "BOOKED",
+          "completed_at": null,
+          "outcome": null,
+          "title": "Weight Loss Rx consultation",
+          "doctor_notes": null
+        }
+      ],
+      "prescriptions": [],
+      "medication_delivery": [
+        {
+          "order_id": "DL-W6SDQ",
+          "status": "READY_FOR_FULFILLMENT",
+          "paid_at": "2026-12-29T12:12:23.197+00:00",
+          "delivered_at": null,
+          "items": [
+            {
+              "name": "Synthetic RX item",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "refills": [],
+      "lifecycle": {
+        "consultation": {
+          "key": "SCHEDULED",
+          "label": "Consultation scheduled",
+          "at": "2026-12-30T12:12:22.908725+00:00"
+        },
+        "prescription": {
+          "key": "NOT_ISSUED",
+          "label": "Prescription not issued",
+          "at": null,
+          "id": null
+        },
+        "payment": {
+          "key": "PAID",
+          "label": "Paid",
+          "at": "2026-12-29T12:12:23.197+00:00",
+          "order_id": "DL-W6SDQ"
+        },
+        "fulfillment": {
+          "key": "READY_FOR_FULFILLMENT",
+          "label": "Ready For Fulfillment",
+          "at": "2026-12-29T12:12:23.197+00:00",
+          "order_id": "DL-W6SDQ"
+        },
+        "refill": {
+          "key": "NOT_DUE",
+          "label": "Not due",
+          "at": null,
+          "id": null
+        },
+        "next_clinical_action": {
+          "key": "REVIEW_DATA_QUALITY",
+          "label": "Review data quality",
+          "owner": "clinical_ops"
+        },
+        "contradictions": [
+          {
+            "key": "PAID_ORDER_WITHOUT_PRESCRIPTION",
+            "label": "Paid medication order exists but no prescription is visible."
+          },
+          {
+            "key": "MEDICATION_ORDER_WITHOUT_VISIBLE_PRESCRIPTION",
+            "label": "Medication order exists but no prescription is visible."
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "type": "consultation",
+          "occurred_at": "2026-12-30T12:12:22.908725+00:00",
+          "title": "Weight Loss Rx consultation",
+          "description": null
+        },
+        {
+          "type": "medication_delivery",
+          "occurred_at": "2026-12-29T12:12:23.197+00:00",
+          "title": "Medication order",
+          "description": "Synthetic RX item x1"
+        }
+      ],
+      "lab_requests": [],
+      "notes": [],
+      "action_events": [],
+      "treatment_guides": [],
+      "next_actions": [
+        {
+          "key": "REVIEW_DATA_QUALITY",
+          "label": "Review data quality",
+          "priority": 5,
+          "reason": "Paid medication order exists but no prescription is visible."
+        },
+        {
+          "key": "UPCOMING_CONSULTATION",
+          "label": "Complete scheduled consultation",
+          "priority": 30,
+          "reason": "Weight Loss Rx consultation"
+        }
+      ],
+      "lab_result_consultations": [],
+      "lab_result_handoffs": []
+    }
+  }
+}

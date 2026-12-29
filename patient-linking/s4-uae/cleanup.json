@@ -1,0 +1,8 @@
+{
+  "owned_database_containers_removed": true,
+  "containers": [
+    "lrx9065s4-pg",
+    "lrx9065s4-mongo"
+  ],
+  "provider_workers_started": false
+}
