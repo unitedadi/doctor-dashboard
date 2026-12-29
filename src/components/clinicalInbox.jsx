@@ -1,8 +1,9 @@
+import LabReportActions from "./labReportActions.jsx";
 import InboxReviewActions from "./inboxReviewActions.jsx";
 import * as React from "react";
 import RefillMedicationContext from "./refillMedicationContext.jsx";
 import { API_BASE, DOCTOR_ID } from "../config.js";
-import { authFetch, fetchJson } from "../lib/authFetch.js";
+import { fetchJson } from "../lib/authFetch.js";
 import { clinicalTaskCategory, isDoctorClinicalTask } from "../lib/clinicalInboxSummary.js";
 
 /* global React */
@@ -72,28 +73,13 @@ const CATEGORY_COPY = {
   lab_results_ready: {
     label: "Lab results ready",
     queueLabel: "Review lab results",
-    reason: "A doctor-prescribed lab order now has its final report.",
-    decision: "Open the signed report and review it through the current PDF workflow.",
-    closes: "Task closure is not available from this dashboard yet.",
+    reason: "A lab report is available for this patient.",
+    decision: "Open the report and review the results.",
+    closes: "Close the task after review. The report stays in the patient file.",
     actionFallback: "Download PDF",
     tone: "critical",
   },
 };
-
-async function downloadLabReport(reportUrl) {
-  if (!reportUrl) return;
-  const response = await authFetch(reportUrl.startsWith("http") ? reportUrl : `${API_BASE}${reportUrl}`);
-  if (!response.ok) throw new Error("Could not open the lab report.");
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = "lab-results.pdf";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
-}
 
 function titleCase(value) {
   return String(value || "")
@@ -166,6 +152,12 @@ function sourceMeta(task) {
 
 function lifecycleForTask(task) {
   const category = String(task?.category || "").toLowerCase();
+  if (category === "lab_results_ready" && task.source !== "doctor_lab_request") {
+    return [
+      { label: "Report available", meta: formatDateTime(task.occurredAt), state: "done" },
+      { label: "Doctor review", meta: "Open the PDF", state: "current" },
+    ];
+  }
   if (category === "lab_results_ready") {
     return [
       { label: "Prescribed", meta: "Doctor request created", state: "done" },
@@ -355,9 +347,6 @@ function TaskDetail({ onResolved, onRefresh, task, onOpenPatient, onOpenChat, on
     .map((item) => typeof item === "string" ? item : item?.name || item?.title)
     .find(Boolean) || "Not listed";
   const primaryAction = () => {
-    if (task.action === "REVIEW_LAB_RESULTS" || task.category === "lab_results_ready") {
-      return downloadLabReport(task.reportUrl).catch((err) => window.alert(err.message));
-    }
     if (task.action === "RECORD_CONSULT_OUTCOME" || task.category === "needs_outcome") {
       return onRecordOutcome?.(task);
     }
@@ -426,7 +415,9 @@ function TaskDetail({ onResolved, onRefresh, task, onOpenPatient, onOpenChat, on
       {task.category === "refill_review" ? <RefillMedicationContext context={task.raw?.medication_context} /> : null}
 
       <div className="clinical-detail-actions">
-        {!task.category.startsWith("purchase_") && task.category !== "prescription_reconciliation" && <button className="clinical-primary-action" onClick={primaryAction} disabled={!actionLabel}>
+        {task.category === "lab_results_ready" ?
+          <LabReportActions key={task.id} url={task.reportUrl} task={task} onResolved={onResolved} /> :
+          !task.category.startsWith("purchase_") && task.category !== "prescription_reconciliation" && <button className="clinical-primary-action" onClick={primaryAction} disabled={!actionLabel}>
           {actionLabel}
         </button>}
         {task.category === "needs_prescription" && <button className="clinical-secondary-action" onClick={() => onRecordOutcome?.(task)}>Record a different outcome</button>}
@@ -468,7 +459,9 @@ function ClinicalInboxView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescri
   const PatientChatDrawer = window.DD_PatientChatDrawer;
   const ConsultOutcomeModal = window.DD_ConsultOutcomeModal;
   const tasks = useMemoI(() => inbox.tasks.map(mapClinicalTask).filter(isDoctorClinicalTask), [inbox.tasks]);
-  const { loading, error } = inbox;
+  const { loading, error, refresh } = inbox;
+  // Uploads and bookings can arrive while the doctor is reading a chart.
+  useEffectI(() => { refresh?.(); }, [refresh]);
   const [selectedId, setSelectedId] = useStateI(null);
   const [search, setSearch] = useStateI("");
 

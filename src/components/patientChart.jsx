@@ -1,3 +1,4 @@
+import LabReportActions from "./labReportActions.jsx";
 import { mergePatientNotes, noteSourceLabel } from "../lib/patientNotes.js";
 import NoteVersions from "./NoteVersions.jsx";
 import PrescriptionItems from "./PrescriptionItems.jsx";
@@ -71,21 +72,6 @@ function formatDateTime(value) {
   }).format(date);
 }
 
-async function downloadLabReport(reportUrl) {
-  if (!reportUrl) return;
-  const response = await authFetch(reportUrl.startsWith("http") ? reportUrl : `${API_BASE}${reportUrl}`);
-  if (!response.ok) throw new Error("Could not open the lab report.");
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = "lab-results.pdf";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
-}
-
 function PrescriptionPdfButton({ prescription, doctorId }) {
   const [error, setError] = useStatePC("");
   const [opening, setOpening] = useStatePC(false);
@@ -111,7 +97,7 @@ function PrescriptionPdfButton({ prescription, doctorId }) {
 
 function LabRequestsSummary({ requests }) {
   const items = asArray(requests);
-  if (!items.length) return null;
+  if (!items.length) return <ChartSection title="Lab requests"><p>No lab requests yet.</p></ChartSection>;
   return (
     <ChartSection title="Lab requests" subtitle="Tests prescribed by the doctor and their current journey state.">
       <div className="patient-lab-request-list">
@@ -128,9 +114,7 @@ function LabRequestsSummary({ requests }) {
                 {request.doctor_note ? <p>Doctor note: {request.doctor_note}</p> : null}
               </div>
               {request.report_url ? (
-                <button type="button" className="btn-ghost" onClick={() => downloadLabReport(request.report_url).catch((err) => window.alert(err.message))}>
-                  Download results
-                </button>
+                <LabReportActions url={request.report_url} />
               ) : null}
             </article>
           );
@@ -140,18 +124,26 @@ function LabRequestsSummary({ requests }) {
   );
 }
 
-function LabResultHandoffs({ reports }) {
+function LabResultHandoffs({ reports, consultations }) {
   const items = asArray(reports);
-  if (!items.length) return null;
   return (
-    <ChartSection title="Shared lab results" subtitle="Reports shared for this patient's consultations.">
+    <ChartSection title="Shared lab results" subtitle="Lab reports and booked results consultations.">
+      {!items.length && <p>No lab reports yet.</p>}
+      {asArray(consultations).map(visit => (
+        <details key={visit.consultation_id} className="patient-lab-request">
+          <summary>Lab results consultation · {formatDateTime(visit.slot_start_ts)}</summary>
+          <div>
+            <strong>{titleCase(visit.status)} · Lab review</strong>
+            <span>{formatDateTime(visit.slot_start_ts)} · Dubai time</span>
+            <span>Consultation {visit.consultation_id}</span>
+          </div>
+        </details>
+      ))}
       <div className="patient-lab-request-list">
         {items.map((report) => (
           <article className="patient-lab-request" key={report.note_id}>
             <div><strong>Lab report · {report.order_id}</strong><span>{formatDateTime(report.created_at)}</span></div>
-            <button type="button" className="btn-ghost" onClick={() => downloadLabReport(report.report_url).catch((err) => window.alert(err.message))}>
-              Download results
-            </button>
+            <LabReportActions url={report.report_url} />
           </article>
         ))}
       </div>
@@ -2194,7 +2186,7 @@ function PatientChart({
           </ChartSection>
         ) : null}
 
-        <LabResultHandoffs reports={chart.lab_result_handoffs} />
+        <LabResultHandoffs reports={chart.lab_result_handoffs} consultations={chart.lab_result_consultations} />
         <PatientTreatmentGuides
           patientId={chart.patient?.id || patientId}
           guides={chart.treatment_guides}
