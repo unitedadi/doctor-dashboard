@@ -20,3 +20,4 @@ PASS 16-ops-withdrawn.png
 PASS 17-empty-chart.png
 Upload 201. Report appeared with one of two member reports uploaded. Booking 200. Both downloads matched original PDF bytes. Closure persisted and removed task from refreshed inbox while retaining the PDF. Withdrawal preview and confirmation 200. Both previously accessible doctor PDF routes returned 404 after removal.
 Unrelated demographics store and chat push were unavailable on the harness.
+Screenshots captured on the combined local synthetic rerun against backend c5f63a1fbaa0282dd476881b1b83dc5f861735a5. Same portal trees as merged PRs 39 and 144.

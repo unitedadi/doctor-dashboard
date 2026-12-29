@@ -14,3 +14,11 @@ Follow-up PR 9096, commit 53a176adb92951f777f7ed3e4680124c498a7e7e
 Fast Dev 24123 reported an inventory mismatch. Two new guarded lab endpoints added to the reviewed inventory.
 PASS node scripts/dardoc_bot_route_inventory.cjs --check
 PASS targeted route inventory assertion, test/dardocBotClient.test.ts (1 selected, 1 passed)
+
+Local combined regression on c5f63a1fbaa0282dd476881b1b83dc5f861735a5 including the parallel pharmacy trigger inventory correction
+PASS all 191 lab checks above repeated on combined source
+PASS test/registeredLabQaMigratedSchema.test.ts 2/2
+PASS test/registeredLabQa.test.ts 19/19
+PASS test/registeredLabQaSafety.test.ts 7/7
+PASS route inventory check on 53a176adb92951f777f7ed3e4680124c498a7e7e as recorded above
+220 distinct backend checks passed including the targeted inventory assertion. Repeated runs are counted once.
