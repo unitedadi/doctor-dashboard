@@ -6,7 +6,7 @@ const source = await readFile(new URL('../src/components/prescribe.jsx', import.
 const publish = source.slice(source.indexOf('const publishPrescription ='));
 const payloadSource = publish.slice(publish.indexOf('const payload ='), publish.indexOf('const data = await fetchJson'));
 const payload = new Function('isQuickWlpMode', 'isAmendMode', 'initialConsultationId', 'patient',
-  'quickWlpDoctorId', 'quickWlpSellerId', 'items', 'amendReason', `${payloadSource}; return payload;`);
+  'quickWlpDoctorId', 'quickWlpSellerId', 'items', 'amendReason', `const amendSource="quickwlp_prescription"; ${payloadSource}; return payload;`);
 
 test('QuickWLP prescribing sends the exact consultation opened by the doctor', () => {
   const result = payload(true, false, 'followup-2', { doctorId: 'doctor-1' }, 'doctor-1', 'seller-1', [], '');
