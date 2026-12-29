@@ -1,0 +1,16 @@
+
+> doctor-dashboard@0.0.0 test:appointments
+> node scripts/check-appointment-refresh.mjs
+
+PASS mp_sami: polling, new booked patient without DOB, selected patient and sidebar count
+PASS mp_sami: focus, reconnect, hidden pause and visibility return
+PASS mp_sami: API outage/malformed response preserves data, visible warning, recovery
+PASS mp_sami: overlap deduplication, slow response, timeout and retry
+PASS mp_sami: date change cancels stale request, failed date never shows wrong appointments
+PASS mp_sami: cleanup, doctor scoping, no mutations or runtime errors
+PASS mp_marwa: polling, new booked patient without DOB, selected patient and sidebar count
+PASS mp_marwa: focus, reconnect, hidden pause and visibility return
+PASS mp_marwa: API outage/malformed response preserves data, visible warning, recovery
+PASS mp_marwa: overlap deduplication, slow response, timeout and retry
+PASS mp_marwa: date change cancels stale request, failed date never shows wrong appointments
+PASS mp_marwa: cleanup, doctor scoping, no mutations or runtime errors

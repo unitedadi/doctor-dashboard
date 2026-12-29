@@ -1,0 +1,10 @@
+
+ RUN  v1.6.1 /workspace/RealBackend
+
+ ✓ test/patientNoteTimeline.test.ts  (5 tests) 7463ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  07:57:05
+   Duration  8.91s (transform 692ms, setup 0ms, collect 951ms, tests 7.46s, environment 0ms, prepare 135ms)
+
