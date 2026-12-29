@@ -1,0 +1,35 @@
+{
+  "database": "lifestyle_rx_synthetic_run_45b5e81937284210b28303af9504e69f",
+  "orders": [
+    {
+      "order_id": "DL-P02DU",
+      "checkout_intent_id": "chkint_MlcFCq1rXHYbhg",
+      "status": "PAID",
+      "total_amount_fils": "15800",
+      "currency_code": "AED",
+      "customer_id": "engineer_dev_customer"
+    }
+  ],
+  "intents": [
+    {
+      "checkout_intent_id": "chkint_MlcFCq1rXHYbhg",
+      "customer_id": "engineer_dev_customer",
+      "source": "weight_loss_product_purchase"
+    }
+  ],
+  "providerMode": "simulation",
+  "charges": 1,
+  "providerAudit": [
+    {
+      "kind": "payment_created",
+      "id": "sim_a0b77857-57f0-4a0f-9645-af1a82f7b847",
+      "order_id": "DL-P02DU",
+      "amount": 15800
+    },
+    {
+      "kind": "signed_webhook",
+      "status": 200,
+      "order_id": "DL-P02DU"
+    }
+  ]
+}

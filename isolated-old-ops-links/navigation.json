@@ -1,0 +1,27 @@
+[
+  {
+    "name": "root",
+    "path": "/lifestyle-rx",
+    "result": "/rx-programs-v2?queue=payment&status=open&program=all&treatment=all&ownership=all&period=this_month&date_from=2026-12-01&date_to=2026-12-29"
+  },
+  {
+    "name": "retention-filters",
+    "path": "/lifestyle-rx/retention?date_from=2026-12-01&date_to=2026-12-29&owner_email=ops-engineer%40example.com&program=peptides",
+    "result": "/rx-programs-v2?queue=payment&status=open&program=all&treatment=peptides&ownership=member&owner=ops-engineer%40example.com&date_from=2026-12-01&date_to=2026-12-29&period=custom"
+  },
+  {
+    "name": "customer-only",
+    "path": "/lifestyle-rx?customer_id=engineer_dev_customer&period=last_7_days",
+    "result": "/rx-programs-v2?queue=payment&status=open&program=all&treatment=all&ownership=all&period=last_7_days&customer_id=engineer_dev_customer"
+  },
+  {
+    "name": "filtered-bookmark",
+    "path": "/lifestyle-rx?bucket=refill_due&model=subscription&program=weight_loss&ownership=assigned_to_me&date_from=2026-12-01&date_to=2026-12-29",
+    "result": "/rx-programs-v2?queue=refill&case_type=refill_due&status=open&program=lifestyle_rx&treatment=weight_loss&ownership=mine&date_from=2026-12-01&date_to=2026-12-29&period=custom"
+  },
+  {
+    "name": "deep-case",
+    "path": "/lifestyle-rx/pipeline?customer_id=engineer_dev_customer&obligation_id=engineer_dev_case&case_status=closed&model=direct_rx",
+    "result": "/rx-programs-v2?queue=payment&status=closed&program=direct_rx&treatment=all&ownership=all&customer_id=engineer_dev_customer&case_id=engineer_dev_case&period=this_month&date_from=2026-12-01&date_to=2026-12-29"
+  }
+]

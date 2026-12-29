@@ -1,0 +1,48 @@
+{
+  "readbacks": [
+    {
+      "status": "PAUSED",
+      "pause_months": 1,
+      "pause_resumes_at": "2027-02-28T09:14:59.000Z",
+      "current_period_end_at": "2027-01-31T09:15:00.000Z"
+    },
+    {
+      "status": "PAUSED",
+      "pause_months": 2,
+      "pause_resumes_at": "2027-03-31T09:14:59.000Z",
+      "current_period_end_at": "2027-01-31T09:15:00.000Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "PAUSE",
+      "actor_user_id": "engineer_dev_ops_user",
+      "months": 1,
+      "previous_status": "ACTIVE",
+      "status": "PAUSED"
+    },
+    {
+      "action": "RESUME",
+      "actor_user_id": "engineer_dev_ops_user",
+      "months": 1,
+      "previous_status": "PAUSED",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "PAUSE",
+      "actor_user_id": "engineer_dev_ops_user",
+      "months": 2,
+      "previous_status": "ACTIVE",
+      "status": "PAUSED"
+    },
+    {
+      "action": "RESUME",
+      "actor_user_id": "engineer_dev_ops_user",
+      "months": 2,
+      "previous_status": "PAUSED",
+      "status": "ACTIVE"
+    }
+  ],
+  "invalidThreeMonthsHTTP": 400,
+  "paymentMode": "simulation"
+}

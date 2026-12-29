@@ -1,0 +1,64 @@
+{
+  "feature": "nurse-roster-caresuite-parity",
+  "baseUrl": "http://localhost:3003",
+  "stamp": "2026-12-29T12-32-08-715Z",
+  "steps": [
+    {
+      "name": "open-week-grid-search",
+      "ok": true
+    },
+    {
+      "name": "day-view-timed-bands",
+      "ok": true
+    },
+    {
+      "name": "filters-lab-emirate",
+      "ok": true
+    },
+    {
+      "name": "day-dialog-review-confirm",
+      "ok": true
+    },
+    {
+      "name": "phase3-schedule-writes",
+      "ok": true
+    },
+    {
+      "name": "day-dialog-hours",
+      "ok": true
+    },
+    {
+      "name": "day-dialog-audit",
+      "ok": true
+    },
+    {
+      "name": "priority-zero-preserved",
+      "ok": true
+    },
+    {
+      "name": "nurse-schedule-redirect-phase5",
+      "ok": true
+    }
+  ],
+  "screenshots": {
+    "weekGrid": "nurse-roster-week-grid-2026-12-29T12-32-08-715Z.png",
+    "dayView": "nurse-roster-day-view-2026-12-29T12-32-08-715Z.png",
+    "dialogReview": "nurse-roster-day-dialog-review-2026-12-29T12-32-08-715Z.png",
+    "dialogHours": "nurse-roster-day-dialog-hours-2026-12-29T12-32-08-715Z.png",
+    "dialogAudit": "nurse-roster-day-dialog-audit-2026-12-29T12-32-08-715Z.png",
+    "redirect": "nurse-schedule-redirect-2026-12-29T12-32-08-715Z.png"
+  },
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <RedirectBoundary>\n      <RedirectErrorBoundary router={{...}}>\n        <InnerLayoutRouter url={\"/nurse-r...\"} tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>\n          <SegmentViewNode type=\"page\" pagePath=\"nurse-rost...\">\n            <SegmentTrieNode>\n            <ClientPageRoot Component={function NurseRosterPage} serverProvidedParams={{...}}>\n              <NurseRosterPage params={Promise} searchParams={Promise}>\n                <Suspense fallback={<div>}>\n                  <NurseRosterPageInner>\n                    <div className=\"min-h-full...\">\n                      <Header>\n                      <main className=\"p-5 md:p-8\">\n                        <div>\n                        <div className=\"mb-4 flex ...\" data-roster-toolbar={true}>\n                          <div>\n                          <div>\n                          <div>\n                          <label>\n                          <label className=\"relative m...\">\n                            <MagnifyingGlassIcon>\n                            <input\n                              aria-label=\"Search roster\"\n                              type=\"search\"\n                              placeholder=\"Search nurse, booking, customer\u2026\"\n                              value=\"testnursealpha\"\n                              onChange={function onChange}\n                              className=\"h-10 w-full rounded-full border border-dark-teal/5 bg-beige/80 pl-10 pr-4 tex...\"\n-                             style={{caret-color:\"transparent\"}}\n                            >\n                          ...\n                        ...\n          ...\n        ...\n"
+  ],
+  "ok": true
+}

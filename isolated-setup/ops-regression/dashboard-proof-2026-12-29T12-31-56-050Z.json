@@ -1,0 +1,22 @@
+{
+  "feature": "dashboard",
+  "baseUrl": "http://localhost:3003",
+  "beforePath": "dashboard-before-2026-12-29T12-31-56-050Z.png",
+  "afterPath": "dashboard-after-today-2026-12-29T12-31-56-050Z.png",
+  "todayPressed": "true",
+  "beforeHadDashboard": true,
+  "afterHadDashboard": true,
+  "beforeHas7000": true,
+  "afterHas1000": true,
+  "beforeHadLast7": true,
+  "afterHadTodayActive": true,
+  "afterSample": "Dashboard\nQuick Order\nB2B / Ruuby Create\nTimeline\nBookings\nRx Programs\nPharmacy Ops\nNew\nPartners\nPartner Commissions\nNurse Roster\nSupplements\nCustomers\nLeave cover\nEngineer Ops Test (dev)\n\nops-engineer@example.com\n\nSigned in\nDashboard\n\nLifestyle Rx & medication performance\n\nRefresh\nToday\nLast 7 days\nThis month\nLast month\nCustom\nProgram\nAll\nWeight loss\nPeptides\nModel\nAll\nSubscription\nQuick WLP / Quick Consult\nDirect Rx\nRevenue & orders\n\nPaid collections for the selected period \u00b7 comparison: 28 Dec 2026 to 28 Dec 2026\n\nTotal gross revenue\n\nAED 1,000\n\nComparison unavailable\n\nMedication revenue\n\nAED 900\n\nComparison unavailable\n\nSubscription revenue\n\nAED 100\n\nComparison unavailable\n\nPaid medication orders\n\n10\n\nComparison unavailable\n\nMedication AOV\n\nAED 90\n\nComparison unavailable\n\nRevenue trend\n\nNo trend data\n\nWhere revenue comes from\n\nMedication purchase flows and subscription payments\n\nTotal Rx revenue\n\nAED 1,000\n\nLifestyle Rx\n\n10 orders\n\nAED 900\n\n90%\n\nSubscription fees\n\n1 events\n\nAED 100\n\n10%\n\nDelivery of paid orders\n\n0 open \u00b7 0 delivered \u00b7 current delivery status\n\nCompletion mix\n\n0% delivered \u00b7 0% open\n\nOpen\n\n0\n\nAED 0\n\nPaid, not delivered\n\nDelayed\n\n0\n\nOver SLA\n\nExceptions\n\n0\n\nAED 0\n",
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "passed": true
+}

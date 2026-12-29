@@ -1,0 +1,4414 @@
+{
+  "results": [
+    {
+      "name": "doctor sign in and chart",
+      "status": "PASS"
+    },
+    {
+      "name": "old Ops links",
+      "status": "PASS"
+    },
+    {
+      "name": "website checkout purchase",
+      "status": "PASS"
+    },
+    {
+      "name": "Ops pharmacy queue",
+      "status": "PASS"
+    },
+    {
+      "name": "Ops RX and subscription pause resume",
+      "status": "PASS"
+    },
+    {
+      "name": "Pharmacist pharmacy and privilege boundaries",
+      "status": "PASS"
+    }
+  ],
+  "blocked": [],
+  "network": [
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/dev-test/sign-in",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/chat/push",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/consultation-feedback/metrics",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/consultation-feedback/metrics",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/chat/push",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/dashboard/appointments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/clinical-inbox",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patient-directory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/dashboard/appointments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/clinical-inbox",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/clinical-inbox",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/notes",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/clinical-inbox",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/prescribable-patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/prescribable-patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/dashboard/appointments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/lifestyle-rx",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/ea249b1f85da502b.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/app/layout.ea249b1f85da502b.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/webpack.ea249b1f85da502b.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/lifestyle-rx/retention",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/a36702003b8313c7.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/webpack.a36702003b8313c7.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/lifestyle-rx",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/lifestyle-rx",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/cases",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/lifestyle-rx/pipeline",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/case",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/0d8aac71a6d2c8d0.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/webpack.0d8aac71a6d2c8d0.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/b40526dfaca95dae.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/webpack.b40526dfaca95dae.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/bookings/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/lab-results/reviews",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/sellers",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/8a0fe93c06702866.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/webpack/webpack.8a0fe93c06702866.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/customers/engineer_dev_customer",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/customers/%5Bid%5D/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/profile",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/orders",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/laboratory/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/body-composition-scan/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/iv-drips/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/verticals/iv-drips/products",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/address-management",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/wallet/transactions",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/wallet",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/member-mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/address-management",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/member-mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "GET",
+      "status": 409
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/wegovy",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/wegovy/semaglutide-signal.png",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/app/weight-loss-rx/%5Bproduct%5D/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/wegovy/appetite-receptors.png",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/launch-last-frame-20260911.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/food.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/water.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/medication.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/symptoms.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/notifications.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/guidance.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/patterns.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app/not-found.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/trusight/features/revised/weight.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/source-page/additional-page-brand-cta-hers.webp",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app/error.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app/weight-loss-rx/error.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/shared/tabby-fill.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/image",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app/weight-loss-rx/%5Bproduct%5D/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/_app-pages-browser_src_app_weight-loss-rx_components_trusight-launch-section_tsx.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/_app-pages-browser_src_app_weight-loss-rx_components_more-care-section_tsx.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/_app-pages-browser_src_app_weight-loss-rx_components_trusight-launch-section_tsx.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/_app-pages-browser_src_app_weight-loss-rx_components_more-care-section_tsx.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/dubai/weight-loss-rx/wegovy",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/weight-loss-rx/more-care/phone-shape.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/_app-pages-browser_src_app_weight-loss-rx_products_checkout-drawer_tsx.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/_app-pages-browser_src_app_weight-loss-rx_products_checkout-drawer_tsx.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/chunks/_app-pages-browser_src_components_account_account-controls_tsx.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/webpack/edeca67ef18c1de0.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/webpack/app/layout.edeca67ef18c1de0.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/webpack/webpack.edeca67ef18c1de0.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/api/weight-loss-purchase",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/dubai/weight-loss-rx/wegovy",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/c/chkint_MlcFCq1rXHYbhg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/_next/static/css/app/weight-loss-rx/%5Bproduct%5D/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/main.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@vite/client",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@react-refresh",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/react.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/react-dom_client.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/react-router-dom.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/local-rx-sandbox.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Notice.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/dev-error-transcript.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Orchestrator.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/@tanstack_react-query.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/telemetry.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/memberAccess.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/styles/tokens.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/index.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@fs/workspace/lifestyle-rx/dardoc-checkout/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-4MBMRILA.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-Z4WRKI5V.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/api-url.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/firebase_auth.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/auth/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/gtm.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/datalayer.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/firebase.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/endpoint-verifier.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/link-attribution.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/consultation-checkout/ConsultationCheckout.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/RxCartStage.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/analytics.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/client-id.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-YV42OEBC.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-3ACJWOJ2.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-CD6IU4OL.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/firebase_app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/timeslot/datetime.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/cn.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-cart-ui.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/WegovyCashback.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/checkout-ui.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-product-image.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-injection-needles.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/clsx.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/zod.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/tailwind-merge.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/wegovy-cashback.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-VX4J23AY.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/LocalRxSandbox.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/LocalRxSignIn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Flow.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3994",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/timeslot/TimeSlot.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/Address.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/addons/Addons.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/Members.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/PrescriptionGate.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/plan/Plan.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/IvServiceCartStage.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/iv-recipient-service.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/selection.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/cart.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/emirate.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Stepper.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/ContinueBar.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/timeslot/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/cart-adapter.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/recovery.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/DevForceErrorPanel.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/hydrate.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/AddAddressDialog.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/serviceability.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/_brand/CheckIcon.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/_brand/Skeleton.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/copy.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/addons/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/pricing.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/validation.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/navigation.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/AddMemberDialog.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/react-hook-form.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/@hookform_resolvers_zod.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/validation.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/@radix-ui_react-dialog.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/MapStep.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/memberDraft.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/chunk-O4WM752J.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/node_modules/.vite/deps/@googlemaps_js-api-loader.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/geocoding.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/address/recents.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/rx-products/needles.png",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/cart",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/dev-test/sign-in",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/claim",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/customers/engineer_dev_customer/addresses",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/Summary.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/CheckoutIcon.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/local-flu-vaccine-sandbox.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/apple-pay-domain.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/rx-products/tabby.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/customers/engineer_dev_customer/wallet",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/verticals/shipments/checkout/quote",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/verticals/shipments/checkout/quote",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/verticals/shipments/checkout/create",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "origin": "http://127.0.0.1:3997",
+      "path": "/simulate/sim_a0b77857-57f0-4a0f-9645-af1a82f7b847",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3997",
+      "path": "/simulate/sim_a0b77857-57f0-4a0f-9645-af1a82f7b847/paid",
+      "method": "POST",
+      "status": 303
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/booking/return",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/main.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@vite/client",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@react-refresh",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/local-rx-sandbox.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Notice.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/dev-error-transcript.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/members/memberAccess.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/styles/tokens.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/Orchestrator.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/telemetry.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/index.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/@fs/workspace/lifestyle-rx/dardoc-checkout/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/api-url.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/summary/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/gtm.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/auth/api.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/datalayer.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/firebase.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/link-attribution.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/RxCartStage.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/analytics.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/endpoint-verifier.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/client-id.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/consultation-checkout/ConsultationCheckout.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/WegovyCashback.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-cart-ui.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/checkout-ui.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-product-image.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/rx-injection-needles.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/timeslot/datetime.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/cn.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/wegovy-cashback.ts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/Return.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/PaymentStatusReturn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/TamaraReturn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/RxPurchaseReturn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/AdyenRedirectReturn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/lib/LocalRxSignIn.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/orchestrator/CheckoutIcon.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/RxPatientIntake.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/PaymentCelebration.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3995",
+      "path": "/src/features/booking/PrescriptionUpload.tsx",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/dev-test/sign-in",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/members",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU/intake",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3991",
+      "path": "/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/pharmacy-ops",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/pharmacy-ops/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/b-health",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/lifestyle-rx/work-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/orders/DL-P02DU/prescription-amendments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/bookings/1/fulfillment-events",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/orders/DL-P02DU/prescription-review",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/orders/DL-P02DU/prescription-review",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/lifestyle-rx/work-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/lifestyle-rx/work-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/rx-programs-v2/page.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/rx-programs-v2/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/ops-assignees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/rx-ops-v2/mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/customers/engineer_dev_customer",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/app/customers/%5Bid%5D/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/profile",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/laboratory/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/iv-drips/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/verticals/body-composition-scan/customers/engineer_dev_customer/bookings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/orders",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/wallet",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/verticals/iv-drips/products",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/wallet/transactions",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/member-mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/address-management",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/member-mode",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/address-management",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/patients",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "GET",
+      "status": 409
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/resume-pause",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/resume-pause",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/admin/customers/engineer_dev_customer/rx/overview",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3993",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/pharmacy-ops",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/dardoc-logo.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app/pharmacy-ops/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/__nextjs_original-stack-frames",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/telemetry/events",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/ops/verticals/shipments/b-health",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/rx-programs-v2",
+      "method": "GET",
+      "status": 307
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/webpack/4d2bece4551cd1a1.webpack.hot-update.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/pharmacy-ops",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/ops/verticals/shipments/pharmacy-queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/api/proxy/admin/lifestyle-rx/work-queue",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/webpack/app/layout.4d2bece4551cd1a1.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/webpack/webpack.4d2bece4551cd1a1.hot-update.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/__nextjs_original-stack-frames",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/unauthorized",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/css/app/layout.css",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/webpack.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app-pages-internals.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app/unauthorized/page.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/app/layout.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/_next/static/chunks/main-app.js",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "origin": "http://127.0.0.1:3996",
+      "path": "/icon.svg",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "database": "lifestyle_rx_synthetic_run_45b5e81937284210b28303af9504e69f",
+  "backendHTTP": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/shipments/products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/consultation-feedback/metrics",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/chat/push",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patient-directory",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/demographics",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/doctor/patients/engineer_dev_patient_a/notes",
+      "status": 201,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/clinical-inbox",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/prescribable-patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/prescribable-patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/rx/tracks/weight-loss/prescribable-products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/dashboard/appointments",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/patients/engineer_dev_patient_a/chart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/case",
+      "status": 404,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/dashboard",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lab-results/reviews",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/sellers",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/profile",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/laboratory/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/body-composition-scan/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/iv-drips/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/verticals/iv-drips/products",
+      "status": 404,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/address-management",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/wallet/transactions",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/wallet",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/member-mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/address-management",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/member-mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 409,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/shipments/products",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/rx/product-purchases",
+      "status": 201,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/cart",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/claim",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/intents/chkint_MlcFCq1rXHYbhg/orchestration",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/customers/engineer_dev_customer/addresses",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/customers/engineer_dev_customer/wallet",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/verticals/shipments/checkout/quote",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/verticals/shipments/checkout/quote",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/verticals/shipments/checkout/create",
+      "status": 201,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/integrations/adyen/webhook",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/sign-in",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/members",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/members",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU/intake",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/order",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/rx/product-purchases/chkint_MlcFCq1rXHYbhg/orders/DL-P02DU",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/work-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/orders/DL-P02DU/prescription-amendments",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/bookings/1/fulfillment-events",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/orders/DL-P02DU/prescription-review",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/orders/DL-P02DU/prescription-review",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/work-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/lifestyle-rx/work-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/cases",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/rx-ops-v2/mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/profile",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/laboratory/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/iv-drips/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/verticals/body-composition-scan/customers/engineer_dev_customer/bookings",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/wallet",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/verticals/iv-drips/products",
+      "status": 404,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/wallet/transactions",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/member-mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/address-management",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/member-mode",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/address-management",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/patients",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 409,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/resume-pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/resume-pause",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/cancellation",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/customers/engineer_dev_customer/rx/overview",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 400,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/b-health",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "GET",
+      "path": "/ops/verticals/shipments/pharmacy-queue",
+      "status": 200,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/telemetry/events",
+      "status": 202,
+      "origin": "http://127.0.0.1:3991"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/customers/engineer_dev_customer/rx/subscriptions/engineer_dev_subscription/pause",
+      "status": 403,
+      "origin": "http://127.0.0.1:3991"
+    }
+  ]
+}

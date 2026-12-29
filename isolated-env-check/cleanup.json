@@ -1,0 +1,37 @@
+{
+  "ownedRunDatabasesRemaining": 0,
+  "ports": [
+    {
+      "port": 3991,
+      "closed": true
+    },
+    {
+      "port": 3992,
+      "closed": true
+    },
+    {
+      "port": 3993,
+      "closed": true
+    },
+    {
+      "port": 3994,
+      "closed": true
+    },
+    {
+      "port": 3995,
+      "closed": true
+    },
+    {
+      "port": 3996,
+      "closed": true
+    },
+    {
+      "port": 3997,
+      "closed": true
+    }
+  ],
+  "sharedSettingsChanged": false,
+  "productionCalls": 0,
+  "devDatabaseAccess": false,
+  "release105Queued": false
+}

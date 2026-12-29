@@ -1,0 +1,82 @@
+{
+  "baseSHA": "6209cb714991279c44a6798dedda5ac19f7b3a2c",
+  "basePassed": 1131,
+  "baseFailed": 18,
+  "featurePassed": 1132,
+  "featureFailed": 18,
+  "newFailures": [],
+  "unchangedFailures": [
+    [
+      "app/api/articles/webhook/route.test.ts",
+      "Ryze publishing and image handoff requires uploaded, reviewed variants; attaches completed images without changing article text"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages hides unproven general claims on /ar/home-nursing/newborn-care in visible copy, schema and metadata"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages hides unproven general claims on /home-nursing/newborn-care in visible copy, schema and metadata"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages renders Arabic abu-dhabi and preserves reciprocal hreflang"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages renders Arabic dubai and preserves reciprocal hreflang"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages renders abu-dhabi with one FAQPage matching visible answers, local Service and breadcrumbs"
+    ],
+    [
+      "app/home-nursing/newborn-care/city-content.test.tsx",
+      "newborn city pages renders dubai with one FAQPage matching visible answers, local Service and breadcrumbs"
+    ],
+    [
+      "app/iv-drips/abu-dhabi-page.test.tsx",
+      "renders precisely the local graph without inherited FAQPage or other schema"
+    ],
+    [
+      "app/sitemap.test.ts",
+      "excludes peptide discovery and ads from the .com sitemap while retaining unrelated articles"
+    ],
+    [
+      "app/weight-loss-rx/assessment/arabic-translation-coverage.test.ts",
+      "Arabic assessment translation coverage tolerates backend apostrophe and whitespace variants"
+    ],
+    [
+      "lib/blog/article-route.test.ts",
+      "cleans store metadata titles and the rendered H1/JSON-LD input without editing body or slug"
+    ],
+    [
+      "lib/blog/article-route.test.ts",
+      "preserves store titles on .co and /v1"
+    ],
+    [
+      "lib/geo/metadata.test.ts",
+      "English-only Abu Dhabi IV hreflang uses self en-ae and x-default without enabling Arabic"
+    ],
+    [
+      "lib/i18n/site-localization.test.tsx",
+      "Arabic presentation uses the Arabic wordmark spelling in customer-facing copy"
+    ],
+    [
+      "lib/quick-consult/server.test.ts",
+      "consultation booking rejects paused peptide-origin bookings before any upstream calls: /v1/abu-dhabi/peptide-therapy"
+    ],
+    [
+      "lib/seo/rating-claims.test.ts",
+      "public rating claims has no hardcoded 4.9 claims in site source, translations or metadata"
+    ],
+    [
+      "proxy.test.ts",
+      "restricted peptide restoration routing keeps old mixed-compound articles/campaigns away from public content"
+    ],
+    [
+      "proxy.test.ts",
+      "untranslated Arabic IV route keeps the 308 redirect to English Abu Dhabi IV"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "doctor": {
+    "passed": 116,
+    "failed": 0,
+    "command": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test"
+  },
+  "ops": {
+    "passed": 418,
+    "failed": 0,
+    "command": "npm test"
+  },
+  "checkout": {
+    "passed": 509,
+    "failed": 0,
+    "command": "npm test"
+  },
+  "website": {
+    "passed": 1132,
+    "failed": 18,
+    "basePassed": 1131,
+    "baseFailed": 18,
+    "newFailures": 0,
+    "command": "npx vitest run --reporter=json"
+  },
+  "backendFeatures": {
+    "command": "node scripts/devtest/regressions.mjs",
+    "passed": 63,
+    "failed": 0
+  },
+  "paymentAndNetworkSafety": {
+    "passed": 8,
+    "failed": 0,
+    "command": "node --test scripts/devtest/provider.test.mjs scripts/devtest/payments.test.mjs scripts/devtest/network-guard.test.mjs"
+  },
+  "disposableDatabase": {
+    "passed": 2,
+    "failed": 0,
+    "command": "node --test scripts/devtest/disposable.test.mjs"
+  },
+  "doctorCheckScripts": {
+    "appointment-refresh": "PASS",
+    "prescription-cross-track": "PASS (7 contexts)",
+    "cancel-after-start": "PASS",
+    "ended-booked-calls": "PASS",
+    "intake-whatsapp": "PASS (8 synthetic scenarios, no delivered messages)"
+  },
+  "opsRegression": {
+    "Dashboard": "PASS (synthetic read-only stub: AED 7000 -> AED 1000)",
+    "NurseRoster": "PASS (synthetic read-only stub; 9 steps)"
+  },
+  "typechecks": {
+    "RealBackend": "PASS",
+    "Ops": "PASS",
+    "Checkout": "PASS"
+  },
+  "websiteBFF": {
+    "passed": 23,
+    "failed": 0
+  },
+  "opsRedirectTests": {
+    "passed": 7,
+    "failed": 0
+  }
+}
