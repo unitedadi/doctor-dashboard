@@ -1,0 +1,21 @@
+name: Isolated Lifestyle RX safety
+on:
+  pull_request:
+    branches: [staging/lifestyle-rx]
+permissions:
+  contents: read
+jobs:
+  isolated-test-safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+          npm test
