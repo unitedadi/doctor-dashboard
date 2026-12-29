@@ -1,0 +1,14 @@
+{
+  "pr": "https://dev.azure.com/ado-dardoc/RealBackend/_git/RealBackend/pullrequest/9089",
+  "mergeSha": "69bfc4e5fbb8ad64138fe9068f3c36f1eb16dcc8",
+  "files": {
+    "README.md": {
+      "sourcePath": "docs/acceptance/lifestyle-rx/README.md",
+      "sha256": "034de0e922612cdb457f1939d33b7fa03893966cf5089589dc4ff10d4f570d79"
+    },
+    "RUN-REPORT.md": {
+      "sourcePath": "docs/acceptance/lifestyle-rx/RUN-REPORT.md",
+      "sha256": "05df20e0302ca340b36c4c98a60b3e893f51b0f5fa596534caac14ab805acc4f"
+    }
+  }
+}
