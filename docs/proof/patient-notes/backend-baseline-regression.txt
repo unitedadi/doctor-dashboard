@@ -1,0 +1,38 @@
+
+ RUN  v1.6.1 /workspace/RealBackend
+
+ ❯ test/patientNoteTimeline.test.ts  (4 tests | 1 failed | 3 skipped) 2915ms
+   ❯ test/patientNoteTimeline.test.ts > patient notes in isolated in-memory PostgreSQL > completes the actual Rx service without losing earlier notes or unrelated metadata, including an empty completion payload
+     → expected { outcome: 'COMPLETED' } to match object { …(3) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/patientNoteTimeline.test.ts > patient notes in isolated in-memory PostgreSQL > completes the actual Rx service without losing earlier notes or unrelated metadata, including an empty completion payload
+AssertionError: expected { outcome: 'COMPLETED' } to match object { …(3) }
+
+- Expected
++ Received
+
+  Object {
+-   "note": "Earlier clinical context",
+    "outcome": "COMPLETED",
+-   "staff_booking_exception": Object {
+-     "approved": true,
+-   },
+  }
+
+ ❯ test/patientNoteTimeline.test.ts:39:40
+     37|   await seedConsult();
+     38|   const result=await completeRxConsultation({consultationId:'consult',…
+     39|   expect(result.completion_notes_json).toMatchObject({note:'Earlier cl…
+       |                                        ^
+     40|   expect((await listPatientNoteTimeline(state.db,'patient')).map(n=>n.…
+     41|   await state.db.exec(`UPDATE rx.consultations SET status='BOOKED' WHE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  07:54:14
+   Duration  4.50s (transform 578ms, setup 0ms, collect 785ms, tests 2.92s, environment 0ms, prepare 254ms)
+

@@ -13,6 +13,10 @@ export const SUPPLEMENT_SELLER_ID = import.meta.env.VITE_SUPPLEMENT_SELLER_ID ||
 export const NEEDLES_PRODUCT_ID = import.meta.env.VITE_NEEDLES_PRODUCT_ID || "product_76351c184fac";
 
 export const DOCTOR_ACCOUNTS = {
+  ...(import.meta.env.MODE === "development" ? {mp_engineer_dev: {
+    accountId: "mp_engineer_dev", doctorId: "engineer_dev_doctor",
+    profile: {name: "Dr. Engineer Test (dev)", email: "doctor-engineer@example.com", title: "Synthetic test doctor", initials: "ET", license: "SYNTHETIC-NOT-A-LICENSE"},
+  }} : {}),
   mp_sami: {
     accountId: "mp_sami",
     doctorId: import.meta.env.VITE_DOCTOR_ID || "doctor_sami_dev",

@@ -1,0 +1,13 @@
+
+ RUN  v1.6.1 /workspace/RealBackend
+
+stdout | verification/patientNoteUsage.test.ts > records the real paired Portal and backend note journey against isolated PostgreSQL
+PASS: all five note surfaces, 108+ notes, saving, refresh, source labels, fresh chat and version history. Proof: /workspace/doctor-dashboard/output/patient-notes-proof
+
+ ✓ verification/patientNoteUsage.test.ts  (6 tests) 31989ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  08:04:49
+   Duration  33.40s (transform 745ms, setup 0ms, collect 916ms, tests 31.99s, environment 0ms, prepare 151ms)
+

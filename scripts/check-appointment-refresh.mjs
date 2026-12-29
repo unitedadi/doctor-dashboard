@@ -42,7 +42,7 @@ try {
     if (server.exitCode !== null) throw new Error(serverOutput)
     return fetch(origin).then(r => r.ok).catch(() => false)
   }, 'local test server')
-  browser = await chromium.launch({ channel: 'chromium' })
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : { channel: 'chromium' })
   for (const [account, doctorId] of [['mp_sami', 'doctor_sami_dev'], ['mp_marwa', 'doctor_marwa']]) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
     const page = await context.newPage()
@@ -55,7 +55,7 @@ try {
     let renamed = false
     page.on('pageerror', error => errors.push(error.message))
     await page.clock.install({ time: new Date('2026-09-24T06:00:00Z') })
-    await page.clock.pauseAt(new Date('2026-09-24T06:00:00Z'))
+    await page.clock.pauseAt(new Date('2026-09-24T06:00:10Z'))
     await context.route('**/*', async route => {
       const request = route.request()
       const url = new URL(request.url())

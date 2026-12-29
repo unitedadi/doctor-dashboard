@@ -80,6 +80,12 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Task History
 
+### 2026-12-29 - Lifestyle RX notes and timeline
+
+- Source: Aditya-approved disappearing follow-up notes task, Codex Cloud only. Complete timeline/source labels, version history, fresh chat reads, draft preservation and task/hub/schedule save propagation.
+- Verification: 108 Portal tests, both appointment refresh workspaces, development build, and paired real-PostgreSQL/backend/React usage journey passed. Screenshots, silent video and logs: docs/proof/patient-notes/Proof.md.
+- Main is production-connected; merge stays held under this run's no-production-release instruction. Shared Portal/Ops staging and Samah example-patient recovery checks remain outstanding; task is not Done.
+
 ### 2026-12-28 14:41 +04 - B. Health pack photos
 
 - Samarth requested the correct supplement photos during prescribing and review.
