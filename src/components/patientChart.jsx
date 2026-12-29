@@ -1317,7 +1317,7 @@ function TaskClinicalCard({
               <strong>{prescriptionStatusLabel(latestPrescription)}</strong>
             </div>
             {latestPrescription.can_amend ? (
-              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button>
+              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button>
             ) : null}
           </div>
           <div className="appointment-summary-row">
@@ -1859,7 +1859,7 @@ function HubPatientChart({
                 <PrescriptionTitle prescription={latestPrescription} />
                 <em>{[prescriptionStatusLabel(latestPrescription), formatMoneyFils(latestPrescription.amount_fils), formatShortDate(latestPrescription.issued_at)].filter(Boolean).join(" · ")}</em>
               </div>
-              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button> : null}
+              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button> : null}
             </div>
           ) : null}
         </section>
@@ -2226,16 +2226,19 @@ function PatientChart({
               {prescriptions.length ? (
                 <div className={focusedMode ? "patient-care-subsection" : ""}>
                   {focusedMode ? <h4>Latest prescription</h4> : null}
+                  {onPrescribe && <button type="button" className="btn-ghost" onClick={() => onPrescribe({patientId: patient.id, customerId: patient.customer_id, trackKey, mode: "direct", consultationId: null, chart})}>New prescription / add items</button>}
+                  <p>Prescriptions can be corrected until dispatch. Every earlier version stays in this file.</p>
                   <div className="patient-medication-list">
                     {prescriptions.map((prescription) => (
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
                           <PrescriptionTitle prescription={prescription} />
                           <p>{[prescriptionStatusLabel(prescription), prescription.rx_number, formatMoneyFils(prescription.amount_fils), prescription.issued_at ? `Issued ${formatDateTime(prescription.issued_at)}` : ""].filter(Boolean).join(" · ")}</p>
+                          {prescription.amendment_blocked_reason === "prescription_dispatched" ? <p>Dispatched · editing locked</p> : null}
                           {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>
                         {prescription.pdf_url ? <PrescriptionPdfButton prescription={prescription} doctorId={patientPayload.doctor_id} /> : null}
-                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Re-issue</button> : null}
+                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Edit prescription</button> : null}
                         {prescription.can_withdraw ? <WithdrawPrescriptionButton prescription={prescription} onWithdrawn={refreshChart} /> : null}
                       </div>
                     ))}

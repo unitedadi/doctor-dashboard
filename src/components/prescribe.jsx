@@ -336,9 +336,9 @@ function prescriptionWorkflowCopy(workflowMode, activeTrack, patientsLoading) {
   const copy = {
     reissue: {
       title: "Re-issue prescription",
-      subtitle: "Review the unpaid prescription, update medication, and issue the replacement.",
+      subtitle: "Correct medication before dispatch and keep the earlier prescription in the patient file.",
       reviewTitle: "Review prescription",
-      typeLabel: "Re-issue unpaid prescription",
+      typeLabel: "Replacement prescription",
       cta: "Re-issue prescription",
       pendingCta: "Re-issuing...",
       success: "Prescription re-issued",
@@ -693,14 +693,14 @@ function amendmentLineLabel(item) {
   return `${name}${quantity > 1 ? ` x${quantity}` : ""}`;
 }
 
-function AmendmentOriginalPrescription({ items, compact = false }) {
+function AmendmentOriginalPrescription({ items, status, compact = false }) {
   const lines = listItems(items);
   if (!lines.length) return null;
   return (
     <div className={compact ? "rx-amend-original compact" : "rx-amend-original"}>
       <div className="rx-amend-original-head">
         <span>Original prescription</span>
-        <strong>Issued · unpaid</strong>
+        <strong>{status === "PAID" ? "Paid · before dispatch" : "Current prescription"}</strong>
       </div>
       <div className="rx-amend-original-list">
         {lines.map((item, index) => (
@@ -720,10 +720,12 @@ function AmendmentOriginalPrescription({ items, compact = false }) {
 function AmendmentReviewPanel({
   patient,
   amendItems,
+  amendStatus,
   cart,
   cartTotal,
   amendReason,
   setAmendReason,
+  updateCartInstructions,
   removeCart,
   hasUnpricedCartItems,
   supplementIssue,
@@ -740,7 +742,7 @@ function AmendmentReviewPanel({
       </div>
 
       <div className="rx-amend-compare">
-        <AmendmentOriginalPrescription items={amendItems} compact />
+        <AmendmentOriginalPrescription items={amendItems} status={amendStatus} compact />
 
         <div className="rx-amend-replacement">
         <div className="rx-amend-section-title">
@@ -761,7 +763,7 @@ function AmendmentReviewPanel({
                 <span>Qty {item.quantity}</span>
                 <span>{cartItemPriceLabel(item)}</span>
               </div>
-              <div className="ds">{item.doctor_instructions}</div>
+              <label>Instructions for {item.name}<textarea className="rx-amend-instructions" aria-label={`Instructions for ${item.name}`} maxLength={1000} value={item.doctor_instructions || ""} onChange={event => updateCartInstructions(item.id,event.target.value)} /></label>
             </div>
           ))}
         </div>
@@ -772,7 +774,7 @@ function AmendmentReviewPanel({
         <div className="rx-issue-note">A current catalogue price is unavailable. Refresh the catalogue before re-issuing.</div>
       ) : null}
 
-      <p className="rx-amend-consequence">Issuing this replacement supersedes the original unpaid prescription.</p>
+      <p className="rx-amend-consequence">Issuing this replacement keeps the original version in the patient file. Paid price changes require Ops review; no charge or refund is automatic.</p>
 
       <div className="field-block rx-amend-reason">
         <label htmlFor="rx-amend-reason">Reason</label>
@@ -1115,7 +1117,10 @@ function PrescribeView({
   );
   const hasClinicalBlocker = !isQuickWlpMode && missingClinicalFields.length > 0;
   const refillContextReady = !initialRefillRequestId || Boolean(refillContext && !refillContextLoading && !refillContextError);
-  const canPublish = Boolean(refillContextReady && cart.length && !supplementIssue && !hasUnpricedCartItems && !hasClinicalBlocker && !publishing && patient && (!isQuickWlpMode || demographicsReady) && (isQuickWlpMode || patient.customerId) && (!isAmendMode || amendReason.trim().length >= 3));
+  const requiresIssueReason = !isAmendMode && !isQuickWlpMode && !initialRefillRequestId && (
+    !initialConsultationId || initialPrescriptionMode === "direct" || (patientChart?.program?.subscription_status || patient?.subscriptionStatus) === "EXPIRED"
+  );
+  const canPublish = Boolean(refillContextReady && cart.length && !supplementIssue && !hasUnpricedCartItems && !hasClinicalBlocker && !publishing && patient && (!isQuickWlpMode || demographicsReady) && (isQuickWlpMode || patient.customerId) && (!(isAmendMode || requiresIssueReason) || amendReason.trim().length >= 3));
   const labPatientId = isQuickWlpMode ? patient?.labPatientId : patient?.id;
   const labConsultationId = initialConsultationId || patient?.latestCompletedConsultationId || "";
   const labConsultationSource = initialConsultationSource || (isQuickWlpMode ? "QUICKWLP" : "RX");
@@ -1176,6 +1181,8 @@ function PrescribeView({
     setTrackKey(patient.trackKey);
     setProductCatalogKey(patient.trackKey);
     setCart([]);
+    setAmendPrefilled(false);
+    setAmendReason("");
     setAutoNeedlesDismissed(false);
     setQuery("");
     setOrderMode(initialOrderMode === "lab" ? "lab" : "medication");
@@ -1186,7 +1193,8 @@ function PrescribeView({
     setClinicalProfileOpen(false);
     setClinicalBlockerFields([]);
     labIdempotencyKey.current = "";
-  }, [initialOrderMode, patient?.key]);
+  // Loading the directory must not erase a draft for the same clinical member.
+  }, [initialOrderMode, patient?.id, patient?.customerId, patient?.trackKey]);
 
   useEffectR(() => {
     if (!patient || orderMode !== "lab") return undefined;
@@ -1640,7 +1648,9 @@ function PrescribeView({
     setSentToast("");
     try {
       const items = prescriptionItems(cart);
-      const endpoint = isQuickWlpMode
+      const endpoint = isAmendMode && amendSource === "doctor_prescription"
+        ? `${API_BASE}/doctor/prescriptions/${encodeURIComponent(initialAmendId)}/amend`
+        : isQuickWlpMode
         ? isAmendMode
           ? `${API_BASE}/doctor/quickwlp/prescriptions/${encodeURIComponent(initialAmendId)}/amend`
           : `${API_BASE}/doctor/quickwlp/requests/${encodeURIComponent(patient.id)}/prescriptions`
@@ -1649,7 +1659,9 @@ function PrescribeView({
           : isAmendMode
             ? `${API_BASE}/doctor/rx/care-plans/${encodeURIComponent(initialAmendId)}/amend`
             : `${API_BASE}/doctor/patients/${patient.id}/rx/tracks/${trackKey}/prescriptions`;
-      const payload = isQuickWlpMode
+      const payload = isAmendMode && amendSource === "doctor_prescription"
+        ? {doctor_id: DOCTOR_ID, reason: amendReason.trim(), items}
+        : isQuickWlpMode
         ? {
           doctor_id: patient.doctorId || quickWlpDoctorId,
           seller_id: quickWlpSellerId,
@@ -1667,9 +1679,10 @@ function PrescribeView({
         };
       // An expired membership must not route a clinician's follow-up into care-plan eligibility.
       if (!isQuickWlpMode && !initialRefillRequestId && !isAmendMode && (
-        !initialConsultationId || (patientChart?.program?.subscription_status || patient.subscriptionStatus) === "EXPIRED"
+        initialPrescriptionMode === "direct" || !initialConsultationId || (patientChart?.program?.subscription_status || patient.subscriptionStatus) === "EXPIRED"
       )) {
         payload.issue_mode = "DIRECT";
+        payload.reason = amendReason.trim();
         const request = JSON.stringify({ endpoint, payload });
         if (prescriptionAttempt.current?.request !== request) {
           prescriptionAttempt.current = { request, key: crypto.randomUUID() };
@@ -1848,7 +1861,7 @@ function PrescribeView({
 
                 {workflowMode === "refill" ? <RefillReviewContext context={refillContext} loading={refillContextLoading} error={refillContextError} onRetry={() => setRefillContextRetry(value => value + 1)} /> : null}
 
-                {isAmendMode && <AmendmentOriginalPrescription items={amendItems} />}
+                {isAmendMode && <AmendmentOriginalPrescription items={amendItems} status={chartAmendPrescription?.checkout_status || chartAmendPrescription?.status} />}
 
                 {!isAmendMode && (
                   <div className="rx-order-mode" aria-label="Prescription type">
@@ -2005,10 +2018,12 @@ function PrescribeView({
             <AmendmentReviewPanel
               patient={patient}
               amendItems={amendItems}
+              amendStatus={chartAmendPrescription?.checkout_status || chartAmendPrescription?.status}
               cart={cart}
               cartTotal={cartTotal}
               amendReason={amendReason}
               setAmendReason={setAmendReason}
+              updateCartInstructions={(id,value) => setCart(current => current.map(item => item.id === id ? {...item,doctor_instructions:value} : item))}
               removeCart={removeCart}
               hasUnpricedCartItems={hasUnpricedCartItems}
               supplementIssue={supplementIssue}
@@ -2157,6 +2172,10 @@ function PrescribeView({
                         : "Complete the required prescription details to continue."}
                   </div>
                 ) : null}
+                {requiresIssueReason && <label className="field-block">Reason for new prescription or added items
+                  <textarea aria-label="Reason for new prescription or added items" maxLength={1000} value={amendReason} onChange={event => setAmendReason(event.target.value)} />
+                  <small>No follow-up appointment is required. This reason is recorded in the patient file.</small>
+                </label>}
                 <button
                   className="dd-btn-block"
                   disabled={!canPublish}
