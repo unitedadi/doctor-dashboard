@@ -1,0 +1,6 @@
+Synthetic isolated verification. Before-fix log is an expected regression reproduction.
+{"usage_steps":28,"passed":28,"failed":0}
+ Test Files  4 passed (4)
+      Tests  75 passed (75)
+   Start at  13:52:57
+   Duration  105.62s (transform 23.26s, setup 0ms, collect 45.31s, tests 57.50s, environment 1ms, prepare 963ms)

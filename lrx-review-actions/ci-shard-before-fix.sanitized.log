@@ -1,0 +1,6 @@
+Synthetic isolated verification. Before-fix log is an expected regression reproduction.
+Error: test_evidence_shard_total_mismatch
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed | 33 skipped (39)
+   Start at  13:51:23
+   Duration  1.04s (transform 357ms, setup 0ms, collect 434ms, tests 117ms, environment 0ms, prepare 174ms)

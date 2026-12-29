@@ -1,0 +1,26 @@
+{
+  "source": "a9977bb00aa36b9901d114d53cc309df1ae82c9d",
+  "dev": "d4e25feec750067f2b64fbc7bb3c1a8349a42119",
+  "merge_snapshot": "19a219e1f0f8fcf6f0677c4850f3c4f82f40bb9d",
+  "cause": "seven-lane producers 3-7 inherited shared default of nine",
+  "fix": "five explicit shardCount: 7 producer settings",
+  "verifier_changed": false,
+  "cloud_nine_shard_lane_changed": false,
+  "regression_before": "expected test_evidence_shard_total_mismatch",
+  "shard_tests_passed": 39,
+  "release_preflight_passed": 221,
+  "preflight_includes_shard_tests": true,
+  "focused_tests_including_usage_passed": 75,
+  "usage_steps_passed": 28,
+  "mandatory": {
+    "id": 24271,
+    "result": "succeeded"
+  },
+  "full_validation": {
+    "id": 24272,
+    "result": "pending"
+  },
+  "production_release": false,
+  "video": false,
+  "all_prs": "open; portals held until verified backend-first rollout"
+}
