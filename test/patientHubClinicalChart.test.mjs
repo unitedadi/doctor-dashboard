@@ -218,8 +218,10 @@ test("expired WLP chart preserves clinical history from the chart response", asy
     await t.test("the prescribing form submits direct mode for the selected member and reuses its key after a failed response", async () => {
       await page.evaluate(() => window.mountPrescribe());
       await page.locator('.rx-product-row').filter({ hasText: 'Synthetic Medication' }).getByRole('button', { name: 'Add', exact: true }).click();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('synthetic_retry', { exact: true }).waitFor();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('Prescription issued', { exact: true }).first().waitFor();
       assert.equal(prescriptions.length, 2);
@@ -250,14 +252,17 @@ test("expired WLP chart preserves clinical history from the chart response", asy
         prescriptions: [{ id: 'unpaid-prescription', status: 'ISSUED', can_amend: true, items: [] }] };
       await page.evaluate(chart => window.mountChart('unpaid-expired-test', 'mp_sami', chart), chart);
       await page.getByRole('button', { name: 'Re-issue prescription', exact: true }).waitFor();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       assert.equal((await page.evaluate(() => window.lastPrescriptionAction)).patientId, 'unpaid-expired-test');
     });
     await t.test("expired consultation follow-ups use direct mode and retain a safe retry key", async () => {
       await page.evaluate(() => window.mountPrescribe('expired-follow-up'));
       await page.locator('.rx-product-row').filter({ hasText: 'Synthetic Medication' }).getByRole('button', { name: 'Add', exact: true }).click();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('synthetic_expired_retry', { exact: true }).waitFor();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('Prescription issued', { exact: true }).first().waitFor();
       assert.equal(prescriptions.length, 4);
@@ -274,6 +279,7 @@ test("expired WLP chart preserves clinical history from the chart response", asy
       membershipStatus = "ACTIVE";
       await page.evaluate(() => window.mountPrescribe('explicit-rx-consultation'));
       await page.locator('.rx-product-row').filter({ hasText: 'Synthetic Medication' }).getByRole('button', { name: 'Add', exact: true }).click();
+      if (await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).count()) await page.getByRole('textbox', {name:'Reason for new prescription or added items'}).fill('New prescription after clinical review');
       await page.getByRole('button', { name: 'Issue prescription', exact: true }).click();
       await page.getByText('Prescription issued', { exact: true }).first().waitFor();
       assert.equal(prescriptions.length, 5);

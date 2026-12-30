@@ -36,7 +36,7 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Auth: Clerk in normal app usage.
 - Local UI review: use `VITE_SKIP_CLERK=1` so Codex/Playwright can render the app without OAuth.
 - API base:
-  - Local development uses `VITE_API_BASE=/api`.
+  - Local development uses `VITE_API_BASE=/api` and loopback port 3991; production endpoints are refused.
   - Vite proxies `/api` to `VITE_API_PROXY_TARGET`.
   - Production should use `https://realbackend-api-prod.ambitiousmeadow-4e77b741.uaenorth.azurecontainerapps.io`.
 - Current doctor account defaults to `mp_sami` / `doctor_sami_dev`.
@@ -79,6 +79,12 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Code changes should stay local/reviewable until Aditya approves push.
 
 ## Task History
+
+### 2026-12-29 - Lifestyle RX notes and timeline
+
+- Source: Aditya-approved disappearing follow-up notes task, Codex Cloud only. Complete timeline/source labels, version history, fresh chat reads, draft preservation and task/hub/schedule save propagation.
+- Verification: 108 Portal tests, both appointment refresh workspaces, development build, and paired real-PostgreSQL/backend/React usage journey passed. Screenshots, silent video and logs: docs/proof/patient-notes/Proof.md.
+- Main is production-connected; merge stays held under this run's no-production-release instruction. Shared Portal/Ops staging and Samah example-patient recovery checks remain outstanding; task is not Done.
 
 ### 2026-12-28 14:41 +04 - B. Health pack photos
 
@@ -256,3 +262,15 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Removed the `For Doctors` capsule from the sidebar brand area.
 - Added `VITE_SKIP_CLERK` support so automated screenshots can bypass Clerk and render the actual dashboard shell.
 - Verification: `npm run build` passed locally and on the Mac mini; skip-Clerk dashboard screenshot was attached to Linear.
+
+### 2026-12-29 - Direct Purchase review actions
+
+- Source: Aditya Lifestyle RX task. New doctor decisions, inline missing DOB and endpoint isolation. Synthetic screenshot-only proof; no video. Hosted staging proof remains required before Done.
+
+### 2026-12-29 — Lifestyle RX prescription edits
+
+- Source: prescription edits task 4452ef154ee781fe9f41c8884540e8be. Feature PR target is deployment-disabled staging/lifestyle-rx; main is held.
+- Added clinician correction/direct-issue controls and reasons (doctor), and read-only paid price-change alerts in pharmacy order details (Ops). No automatic financial action is offered.
+- Verification is synthetic/local only; see docs/proof/lrx-rx-edits.md. ERX PDF dependency and hosted portal staging proof remain mandatory before Done. No real record or production release was changed.
+
+- Prescription edits final local qualification: real signed-in Doctor/Ops portals, guarded backend and disposable synthetic PostgreSQL; 4/4 usage checks, 12 screenshots, immutable ERX versions. Transferable proof: https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-rx-edits . Hosted staging remains required before Done.

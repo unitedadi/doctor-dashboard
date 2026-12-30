@@ -1,3 +1,5 @@
+import { mergePatientNotes, noteSourceLabel } from "../lib/patientNotes.js";
+import NoteVersions from "./NoteVersions.jsx";
 import * as React from "react";
 import { API_BASE, DOCTOR_ID, LOCAL_PREVIEW } from "../config.js";
 import { fetchJson } from "../lib/authFetch.js";
@@ -754,10 +756,15 @@ function ClinicalChatHeader({ channel, context, contextLoading, contextError, fa
   );
 }
 
-function ClinicalDoctorNotes({ patientId, initialNotes = [] }) {
+export function ClinicalDoctorNotes(props) {
+  return <ClinicalDoctorNotesForPatient key={props.patientId} {...props} />;
+}
+
+function ClinicalDoctorNotesForPatient({ patientId, initialNotes = [] }) {
   const seededNotes = asArray(initialNotes);
   const seededNotesKey = seededNotes.map((note) => note.note_id || note.created_at || note.note_text).join("|");
   const [notes, setNotes] = useStateC(seededNotes);
+  const acceptedNotes = React.useRef([]);
   const [draft, setDraft] = useStateC("");
   const [category, setCategory] = useStateC("CLINICAL_NOTE");
   const [loading, setLoading] = useStateC(true);
@@ -767,16 +774,11 @@ function ClinicalDoctorNotes({ patientId, initialNotes = [] }) {
 
   const loadNotes = React.useCallback(async () => {
     if (!patientId) return;
-    if (seededNotes.length) {
-      setNotes(seededNotes);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     setError("");
     try {
       const data = await fetchDoctorNotes(patientId);
-      setNotes(asArray(data.notes));
+      setNotes(mergePatientNotes(asArray(data.notes), acceptedNotes.current));
     } catch {
       setError("Could not load notes.");
     } finally {
@@ -804,7 +806,8 @@ function ClinicalDoctorNotes({ patientId, initialNotes = [] }) {
         note_category: category,
         context_type: "CHAT",
       });
-      setNotes((current) => [data.note, ...current]);
+      acceptedNotes.current = mergePatientNotes([data.note], acceptedNotes.current);
+      setNotes((current) => mergePatientNotes([data.note], current));
       setDraft("");
       setSaved(true);
     } catch {
@@ -842,13 +845,13 @@ function ClinicalDoctorNotes({ patientId, initialNotes = [] }) {
         <p className="clinical-file-empty">Loading notes...</p>
       ) : notes.length ? (
         <div className="clinical-note-list">
-          {notes.slice(0, 5).map((note) => (
+          {notes.map((note) => (
             <article key={note.note_id} className="clinical-note-item">
               <div>
                 <strong>{note.actor?.display_name || "Clinical team"}</strong>
-                <span>{noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatContextDateTime(note.created_at)}</span>
+                <span>{noteSourceLabel(note.source)} · {noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatContextDateTime(note.created_at)}</span>
               </div>
-              <p>{note.note_text}</p>
+              <p>{note.note_text}</p><NoteVersions note={note} />
             </article>
           ))}
         </div>

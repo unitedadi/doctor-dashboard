@@ -1,0 +1,28 @@
+name: Lifestyle RX checks
+on:
+  pull_request:
+    branches: [staging/lifestyle-rx]
+  push:
+    branches: [feat/lrx-rx-edits]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Doctor portal tests and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Select Linux Chromium
+        run: node --input-type=module -e 'import {chromium} from "playwright"; import fs from "node:fs"; fs.appendFileSync(process.env.GITHUB_ENV, "PLAYWRIGHT_CHROMIUM_EXECUTABLE="+chromium.executablePath()+"\n")'
+      - run: npm test
+      - run: npm run build:dev
+        env:
+          VITE_API_BASE: http://127.0.0.1:3991
+          VITE_API_PROXY_TARGET: http://127.0.0.1:3991

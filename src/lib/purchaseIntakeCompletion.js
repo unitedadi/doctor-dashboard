@@ -37,8 +37,8 @@ export function memberFieldsForSelection(member) {
 export function initialIntakeSelection(context, task) {
   const members = Array.isArray(context?.members) ? context.members : [];
   const lockedPatientId = context?.linked_patient_id || context?.required_patient_id || '';
-  const selectedPatientId = lockedPatientId
-    || (members.length === 1 ? members[0].patient_id : '');
+  // A sole account member is not proof of the purchaser's identity. Require a bound link or an explicit choice.
+  const selectedPatientId = lockedPatientId;
   const selectedMember = members.find((m) => m.patient_id === selectedPatientId) || null;
   if (selectedMember) {
     return {
