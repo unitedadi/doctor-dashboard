@@ -999,7 +999,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
           <section className="apt-call-filters" aria-label="Appointment call types">
             <div className="apt-call-controls">
               <label>Date<input type="date" value={selectedDate} onChange={event => { if (event.target.value) { setSelectedDate(event.target.value); setScheduleScope("day"); } }} /></label>
-              <label>Call type<select value={callTypeFilter} onChange={event => setCallTypeFilter(event.target.value)}>
+              <label>Call type<select aria-label="Call type" value={callTypeFilter} onChange={event => setCallTypeFilter(event.target.value)}>
                 <option value="">All call types</option>
                 {CALL_TYPES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
               </select></label>
@@ -1077,7 +1077,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
                           <div className="apt-name">{a.patient.name}</div>
                           <div className="apt-meta">
                             <span>{appointmentRowContext(a)}</span>
-                            {a.callTypeLabel && <span>{a.callTypeLabel}</span>}
+                            {a.callTypeLabel && <span>· {a.callTypeLabel}</span>}
                           </div>
                         </div>
                         <div className="apt-row-decision">
