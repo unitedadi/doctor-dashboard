@@ -547,9 +547,16 @@ function mapAppointment(item) {
     b2bCommissionBps: item.b2b_commission_bps,
     b2bPromoCode: item.b2b_promo_code || "",
     doctorId: item.doctor_id,
+    callType: item.call_type,
+    callTypeLabel: item.call_type_label,
     workbench: item.workbench || null,
   };
 }
+
+const CALL_TYPES = [
+  ['unqualified', 'Unqualified'], ['weight_loss_program', 'Weight Loss Program'],
+  ['follow_up', 'Follow-up'], ['lab_result_consultation', 'Lab Result Consultation'],
+];
 
 function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescribeQuickWlp, onTodayCountChange }) {
   const { I, Avatar, Topbar, StatusChip, ClinicalContextBanner, ConfirmationModal, ActionToast } = window.DD_UI;
@@ -581,6 +588,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
   const [profilesLoaded, setProfilesLoaded] = useStateA(false);
   const [callToast, setCallToast] = useStateA("");
   const [statusFilter, setStatusFilter] = useStateA("all");
+  const [callTypeFilter, setCallTypeFilter] = useStateA("");
   const [scheduleScope, setScheduleScope] = useStateA("day");
   const [nowMs, setNowMs] = useStateA(() => Date.now());
   const [outcomeTarget, setOutcomeTarget] = useStateA(null);
@@ -766,9 +774,13 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
     selectedConditions ||
     selectedAssessment.latest_submitted_at
   );
-  const scheduleAppointments = useMemoA(() => (
+  const scopedAppointments = useMemoA(() => (
     scheduleScope === "week" ? allAppointments : allAppointments.slice(0, today.length)
   ), [allAppointments, scheduleScope, today.length]);
+  const scheduleAppointments = useMemoA(() => (
+    callTypeFilter ? scopedAppointments.filter(appointment => appointment.callType === callTypeFilter) : scopedAppointments
+  ), [scopedAppointments, callTypeFilter]);
+  const callTypeCounts = useMemoA(() => Object.fromEntries(CALL_TYPES.map(([key]) => [key, scopedAppointments.filter(appointment => appointment.callType === key).length])), [scopedAppointments]);
   const statusCounts = useMemoA(() => {
     return scheduleAppointments.reduce((counts, appointment) => {
       const bucket = appointmentStatusBucket(appointment.status);
@@ -811,7 +823,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
   }, [loadPatientProfiles, selected?.id]);
 
   useEffectA(() => {
-    if (!visibleAppointments.length) return;
+    if (!visibleAppointments.length) { setSelectedId(null); return; }
     if (visibleAppointments.some((appointment) => appointment.id === selectedId)) return;
     setSelectedId(visibleAppointments[0].id);
   }, [selectedId, visibleAppointments]);
@@ -984,6 +996,19 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
       />
       <div className="apt-layout">
         <div className="apt-main dd-scroll">
+          <section className="apt-call-filters" aria-label="Appointment call types">
+            <div className="apt-call-controls">
+              <label>Date<input type="date" value={selectedDate} onChange={event => { if (event.target.value) { setSelectedDate(event.target.value); setScheduleScope("day"); } }} /></label>
+              <label>Call type<select value={callTypeFilter} onChange={event => setCallTypeFilter(event.target.value)}>
+                <option value="">All call types</option>
+                {CALL_TYPES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select></label>
+              <span>My schedule · Dubai time</span>
+            </div>
+            <div className="apt-call-counts" aria-live="polite">
+              {CALL_TYPES.map(([key, label]) => <span key={key}>{label} <strong>{loading ? "…" : callTypeCounts[key]}</strong></span>)}
+            </div>
+          </section>
           <div className="apt-status-filters" aria-label="Appointment status filters">
             {APPOINTMENT_STATUS_FILTERS.map((filter) => (
               <button
@@ -1052,6 +1077,7 @@ function AppointmentsView({ onOpenPatient, onOpenChat, onPrescribeRx, onPrescrib
                           <div className="apt-name">{a.patient.name}</div>
                           <div className="apt-meta">
                             <span>{appointmentRowContext(a)}</span>
+                            {a.callTypeLabel && <span>{a.callTypeLabel}</span>}
                           </div>
                         </div>
                         <div className="apt-row-decision">

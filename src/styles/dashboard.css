@@ -10300,3 +10300,11 @@ body {
 details.patient-lab-request { display: block; margin-bottom: 12px; }
 .patient-lab-request > div:first-child { flex: 1 1 200px; }
 .patient-lab-request summary { cursor: pointer; font-weight: 600; }
+
+.apt-call-filters { margin: 0 0 18px; padding: 14px; border: 1px solid #173d3e20; border-radius: 14px; background: #faf5eb; }
+.apt-call-controls, .apt-call-counts { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
+.apt-call-controls label { display: grid; gap: 5px; font-size: 12px; }
+.apt-call-controls input, .apt-call-controls select { color: inherit; background: #fffcf5; border: 1px solid #173d3e35; border-radius: 8px; padding: 8px; max-width: 100%; }
+.apt-call-controls > span { font-size: 12px; padding-bottom: 8px; }
+.apt-call-counts { margin-top: 12px; font-size: 12px; }
+.apt-call-counts strong { margin-left: 5px; }
