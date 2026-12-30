@@ -10234,6 +10234,26 @@ body {
   width: clamp(48px, 4vw, 60px);
   height: clamp(48px, 4vw, 60px);
 }
+.bh-ingredient-note { margin: 8px 0 0; }
+.bh-ingredients { margin-top: 4px; }
+.bh-ingredient-note,
+.bh-ingredients {
+  color: var(--dd-text-secondary);
+  font: 400 12px/1.5 "Google Sans Flex", var(--dd-font);
+}
+.bh-ingredients > span { color: var(--dd-text-primary); }
+.bh-ingredients button {
+  margin-inline-start: 6px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--dd-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bh-ingredients button:focus-visible { outline: 2px solid var(--dd-accent); outline-offset: 2px; }
 .bh-picker h4 { font-weight: 400; cursor: default; }
 .bh-picker .rx-product-row { cursor: default; }
 .bh-picker .selected .bh-badge { background: var(--dd-bg); }

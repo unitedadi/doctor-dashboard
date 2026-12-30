@@ -1,3 +1,4 @@
+import { ingredientText, ingredientPreview } from "../lib/bHealthIngredients.js";
 import { BHealthPhoto } from "./BHealthPhoto.js";
 import * as React from "react";
 
@@ -9,6 +10,30 @@ const reasons = {
   PACK_REVIEW: "Pack under review",
   STOCK_UNKNOWN: "Stock unknown",
 };
+
+function PackIngredients({ pack, term }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const text = ingredientText(pack);
+  if (!text) return <div className="bh-ingredients">Ingredients unavailable · Check the pack label</div>;
+  const preview = ingredientPreview(text);
+  const showMatch = term && text.toLowerCase().includes(term) && !preview.toLowerCase().includes(term);
+  const open = expanded || Boolean(showMatch);
+  return (
+    <div className="bh-ingredients">
+      <span>Key ingredients</span> · {open ? text : preview}
+      {preview !== text && !showMatch && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={(open ? "Show fewer ingredients for " : "Show more ingredients for ") + pack.name}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {open ? "Less" : "More"}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function BHealthPicker({ data, error, retry, retrying, query, cart, add, change, formatPrice }) {
   const [routine, setRoutine] = React.useState(false);
@@ -36,8 +61,13 @@ export default function BHealthPicker({ data, error, retry, retrying, query, car
         }));
       })
       .sort((a, b) => a.rank - b.rank);
-    const matches = (p) => [heading.title, p.name, p.brand, p.sku].join(" ").toLowerCase().includes(term);
-    if (!packs.some(matches)) return null;
+    const matchesProduct = (p) => [heading.title, p.name, p.brand, p.sku].join(" ").toLowerCase().includes(term);
+    const matchesIngredient = (p) => ingredientText(p).toLowerCase().includes(term);
+    // Keep the original stock alternatives on product lookups. Ingredient searches
+    // should never imply that a different formulation shares the same ingredient.
+    const ingredientSearch = Boolean(term) && packs.some(matchesIngredient);
+    const visible = ingredientSearch ? packs.filter(p => matchesProduct(p) || matchesIngredient(p)) : packs;
+    if (!ingredientSearch && !packs.some(matchesProduct)) return null;
     function line(p) {
       const current = cart.find((i) => i.product_id === p.product_id);
       const price = formatPrice(p.customer_unit_fils);
@@ -53,6 +83,7 @@ export default function BHealthPicker({ data, error, retry, retrying, query, car
               <div className="ds">
                 <span className="bh-badge">{p.role === "MAIN" ? "Main" : "Alternative"}</span> {p.brand} · {p.sku}
               </div>
+              <PackIngredients pack={p} term={term} />
             </div>
           </div>
           <div className="rx-product-price">{p.available ? price : reasons[p.reason] || "Unavailable"}</div>
@@ -97,9 +128,9 @@ export default function BHealthPicker({ data, error, retry, retrying, query, car
         </div>
       );
     }
-    const main = packs.filter((p) => p.role === "MAIN"),
-      other = packs.filter((p) => p.role !== "MAIN");
-    const reveal = !main.some((p) => p.available) || Boolean(term && other.some(matches));
+    const main = visible.filter((p) => p.role === "MAIN"),
+      other = visible.filter((p) => p.role !== "MAIN");
+    const reveal = !main.some((p) => p.available) || Boolean(term && (ingredientSearch || other.some(matchesProduct)));
     return (
       <div key={need.key}>
         {main.map(line)}
@@ -156,6 +187,7 @@ export default function BHealthPicker({ data, error, retry, retrying, query, car
       <label>
         <input type="checkbox" checked={routine} onChange={(e) => setRoutine(e.target.checked)} /> Routine only
       </label>
+      <p className="bh-ingredient-note">Check the pack label for the full ingredient list and allergens.</p>
       {groups.length ? groups : <p>No matching supplements</p>}
     </div>
   );

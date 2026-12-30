@@ -3,6 +3,9 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import React from "react";
+import { ingredientText, ingredientPreview } from "../src/lib/bHealthIngredients.js";
+import ingredients from "../src/lib/bHealthIngredients.json" with { type: "json" };
+import skus from "../src/lib/bHealthPhotos.json" with { type: "json" };
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { fetchJson, setApiTokenProvider } from "../src/lib/authFetch.js";
@@ -142,4 +145,46 @@ test("picker pairs main and alternative photos with exact variants, preserving p
   assert.match(html, /primePB\.png.*Main.*Out of stock.*disabled=""[^>]*>Add/);
   assert.match(html, /primeberry\.png.*Alternative.*1900.*>Add/);
   assert.equal((html.match(/referrerPolicy="no-referrer"/gi) || []).length, 2);
+});
+
+test("every B. Health photo has an exact ingredient mapping and a recorded reference", async () => {
+  const sources = await readFile(new URL("../docs/b-health-ingredients.md", import.meta.url), "utf8");
+  assert.deepEqual(Object.keys(ingredients).sort(), [...skus].sort());
+  for (const sku of skus) {
+    const text = ingredientText({ product_id: "bh-" + sku, sku });
+    assert.ok(text.trim().length, sku);
+    assert.ok(sources.includes("| " + sku + " | ["), sku);
+    assert.doesNotMatch(text, /[<>]|https?:|…/);
+    const preview = ingredientPreview(text);
+    assert.ok(preview === text || text.startsWith(preview.slice(0, -1) + ","), sku);
+    assert.equal((preview.match(/[(]/g) || []).length, (preview.match(/[)]/g) || []).length);
+  }
+  assert.equal(ingredientText({ product_id: "bh-primePB", sku: "primeberry" }), "");
+  assert.equal(ingredientText({ product_id: "bh-PRIMEPB", sku: "PRIMEPB" }), "");
+  assert.equal(ingredientText({ name: "Butyrate", sku: "BB-BUCM100" }), "");
+  assert.notEqual(ingredients["56363"], ingredients.P57084);
+  assert.match(ingredients.EPO180, /gelatine/i);
+  assert.doesNotMatch(ingredients.EPO8, /gelatine/i);
+});
+
+test("ingredient search reveals only exact matching flavours including alternative and unavailable rows", async () => {
+  const Picker = await loadPicker();
+  const packs = ["primevanilla", "primePB", "unknown"];
+  const catalogue = {
+    version: "v1",
+    programmes: [{ key: "PG", title: "General", headings: [{ key: "H", title: "Protein", type: "Routine",
+      rows: [{ key: "N", options: packs.map((key, rank) => ({ product_key: key, role: rank ? "ALTERNATIVE" : "MAIN", rank })) }] }] }],
+    products: packs.map(key => ({ key, packs: [{ supplier_sku: key }] })),
+    offers: packs.map((sku, i) => ({ ...offer, sku, product_id: "bh-" + sku, available: i !== 1, reason: i === 1 ? "OUT_OF_STOCK" : null })),
+  };
+  const render = query => renderToStaticMarkup(React.createElement(Picker, { data: catalogue, query, cart: [], formatPrice: String }));
+  const html = render("  PEANUT flour  ");
+  assert.match(html, /<details open="">.*Alternative.*peanut flour.*Out of stock.*disabled=""[^>]*>Add/);
+  assert.doesNotMatch(html, /primevanilla|Ingredients unavailable/);
+  assert.match(render("contains peanuts"), /Contains peanuts/);
+  assert.match(render("coconut cream"), /primevanilla.*coconut cream.*>Add/);
+  assert.match(render("unknown"), /Ingredients unavailable/);
+  assert.match(render("primevanilla"), /Alternatives \(2\)/);
+  assert.match(render(""), /Show more ingredients/);
+  assert.match(render("nothing matches"), /No matching supplements/);
 });
