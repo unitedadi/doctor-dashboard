@@ -1,3 +1,5 @@
+import { assertNonProductionEndpoint } from './nonProductionEndpoints.js';
+const isolatedRun = import.meta.env?.DEV || import.meta.env?.MODE === 'test';
 let apiTokenProvider = null;
 
 export function setApiTokenProvider(provider) {
@@ -35,6 +37,7 @@ async function isStaleTokenRefusal(response) {
 }
 
 export async function authFetch(url, options = {}) {
+  if (isolatedRun) assertNonProductionEndpoint(String(url));
   const headers = new Headers(options.headers || {});
   const attach = shouldAttachAuth(url) && apiTokenProvider && !headers.has("Authorization");
 
@@ -46,12 +49,13 @@ export async function authFetch(url, options = {}) {
   let response = await fetch(url, {
     ...options,
     headers,
+    ...(isolatedRun ? { redirect: 'error' } : {}),
   });
   if (attach && (await isStaleTokenRefusal(response))) {
     const fresh = await apiTokenProvider({ skipCache: true });
     if (fresh) {
       headers.set("Authorization", `Bearer ${fresh}`);
-      response = await fetch(url, { ...options, headers });
+      response = await fetch(url, { ...options, headers, ...(isolatedRun ? { redirect: 'error' } : {}) });
     }
   }
   if (response.ok && !["GET", "HEAD"].includes(String(options.method || "GET").toUpperCase()) && shouldAttachAuth(url)) {

@@ -1,12 +1,16 @@
 import {assertDoctorTestTargets} from './scripts/test-targets.mjs';
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+// @ts-expect-error shared runtime JS contract
+import { validatePortalEndpoints } from './src/lib/nonProductionEndpoints.js'
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const proxyTarget = env.VITE_API_PROXY_TARGET
-  assertDoctorTestTargets(mode,env);
+export default defineConfig(({ mode, command }) => {
+  const processEnv = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
+  const env = { ...loadEnv(mode, process.cwd(), ''), ...processEnv }
+  validatePortalEndpoints(env, command === 'serve' || mode !== 'production' || process.env.NODE_ENV === 'test')
+  assertDoctorTestTargets(mode, env);
+  const proxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:3991'
 
   return {
     plugins: [react()],
@@ -18,6 +22,7 @@ export default defineConfig(({ mode }) => {
             '/api': {
               target: proxyTarget,
               changeOrigin: true,
+              followRedirects: false,
               headers: {
                 'ngrok-skip-browser-warning': 'true',
               },

@@ -14,7 +14,7 @@ Local dev runs on Vite and uses `.env.development`:
 ```env
 VITE_API_BASE=/api
 VITE_DOCTOR_ID=doctor_sami_dev
-VITE_API_PROXY_TARGET=https://api-staging.dardoc.com
+VITE_API_PROXY_TARGET=http://127.0.0.1:3991
 ```
 
 `/api` is proxied by Vite to the backend target, so browser code can keep calling `/api/...` locally.
@@ -111,6 +111,26 @@ Screenshots and sanitized logs are published in [doctor-dashboard proof/lrx-usag
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test` runs the unit/browser tests. Run every `scripts/check-*.mjs` with the same browser variable. Those regression tools intercept their synthetic API boundary and block nonlocal requests; the main isolated usage runner instead exercises the actual local backend. Development defaults point at loopback, and development/staging target checks refuse production and shared Dev URLs. `VITE_DEVTEST_SIGN_IN=true` is set only by the local runner.
 
 Staging branch guards apply regardless of the build mode: a production endpoint is refused. This source branch is held for review; its hosted deployment is disabled, and no shared hosted configuration or alias was changed.
+
+Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Screenshots and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
+
+## Endpoint safety regression
+
+Development and test default to the isolated loopback backend on port 3991; no server means requests fail locally.
+Vite refuses production and unknown backend aliases, even with `--mode production` on a dev server.
+Only loopback and the explicit staging API hostname are allowed. The browser validates its API configuration too,
+and local authenticated requests and the Vite proxy refuse redirects. Do not add production aliases to this allowlist.
+Production builds retain their existing endpoint configuration and Clerk authentication.
+Run `node --test test/nonProductionEndpoints.test.mjs` for the refusal regressions.
+
+## Direct Purchase review actions (local proof)
+
+The Doctor Portal offers Approve, Reject, Request Info, No Answer, missing-DOB entry and recording an answer.
+Ops/Pharmacy shows durable callback and manual patient-matching work, with explicit patient selection and audited return to doctor.
+No Ops handoff approves a prescription. Rejected orders stay blocked.
+The paired local harness uses the real portal components, backend routes, disposable SQL and synthetic directory records.
+It simulates paid orders and does not contact a gateway or messaging provider. Hosted staging remains unproven and required before Done.
+Screenshots only: `/workspace/lrx-usage-videos/lrx-review-actions/`, also published separately on Doctor Portal branch `proof/lrx-review-actions`.
 
 ## Direct Purchase prescription PDF
 
