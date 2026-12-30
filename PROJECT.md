@@ -70,6 +70,8 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 
 ## Current Known Decisions
 
+- For B. Health prescribing, keep ingredient summaries tied to the exact supplier SKU and product ID. See `docs/b-health-ingredients.md` for sources and formulation checks.
+
 - Use `https://rx.dardoc.co` for doctor sign-in. The .com alias points to the same Vercel project but is rejected by the current Clerk instance. Send its entry and chart URLs to .co before loading Clerk.
 
 - Use Linear as the review board for Mac mini tasks.
@@ -274,3 +276,9 @@ The business goal is to reduce manual founder/CX intervention by giving doctors 
 - Verification is synthetic/local only; see docs/proof/lrx-rx-edits.md. ERX PDF dependency and hosted portal staging proof remain mandatory before Done. No real record or production release was changed.
 
 - Prescription edits final local qualification: real signed-in Doctor/Ops portals, guarded backend and disposable synthetic PostgreSQL; 4/4 usage checks, 12 screenshots, immutable ERX versions. Transferable proof: https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-rx-edits . Hosted staging remains required before Done.
+
+### 2026-12-30 15:52 GST — B. Health ingredients
+
+- Samarth requested product ingredients in the prescribing list. Added searchable, expandable summaries for 90 packs in BHealthPicker with exact pack matching, source notes and scoped styles.
+- Passed 117 tests, the production build and seven synthetic prescribing flows. Checked the Butyrate row visually and verified search reveals hidden text while preserving stock restrictions and selection.
+- Recheck summaries when formulations change. Full allergen information stays on the pack. New or mismatched SKUs show an unavailable notice.

@@ -68,8 +68,8 @@ try {
         version:'test',programmes:[{key:'P',title:'Programme',headings:[{key:'H',type:'Routine',title:'Test need',rows:[
           {key:'N',options:[{rank:0,role:'MAIN',product_key:'A'},{rank:1,role:'ALTERNATIVE',product_key:'B'}]}
         ]}]}],
-        products:['A','B'].map(key=>({key,packs:[{supplier_sku:key}]})),
-        offers:['A','B'].map(sku=>({sku,product_id:'bh-'+sku,name:'Pack '+sku,customer_unit_fils:1000,available:sku==='B',reason:sku==='A'?'OUT_OF_STOCK':null}))
+        products:[{key:'A',packs:[{supplier_sku:'BB-BUCM100'}]},{key:'B',packs:[{supplier_sku:'BB-BUCM250'}]}],
+        offers:['BB-BUCM100','BB-BUCM250'].map((sku,i)=>({sku,product_id:'bh-'+sku,name:'Butyrate (Cal-Mag) · '+(i?'250':'100')+' Capsules',brand:'BodyBio',customer_unit_fils:i?34000:16600,available:i===1,reason:i?null:'OUT_OF_STOCK'}))
       }})
       if (url.pathname.endsWith('/quickwlp/products')) {
         const catalog = url.searchParams.get('catalog')
@@ -121,12 +121,24 @@ try {
     await page.locator('.rx-product-source-tabs button').filter({hasText:'B. Health'}).click()
     await page.locator('.bh-picker summary').first().click({timeout:5000})
     assert.ok(await page.locator('.bh-picker').getByText('Out of stock').isVisible())
-    const alternate=page.locator('.bh-picker .rx-product-row').filter({hasText:'Pack B'})
+    const primary=page.locator('.bh-picker .rx-product-row').filter({hasText:'BB-BUCM100'})
+    assert.ok(await primary.getByRole('button',{name:'Add',exact:true}).isDisabled())
+    assert.match(await primary.locator('.bh-ingredients').innerText(), /Butyric acid, calcium hydroxide, magnesium hydroxide/)
+    await primary.getByRole('button',{name:/Show more ingredients/}).click()
+    assert.match(await primary.locator('.bh-ingredients').innerText(), /purified water/)
+    assert.ok(await primary.getByRole('button',{name:'Add',exact:true}).isDisabled())
+    await primary.getByRole('button',{name:/Show fewer ingredients/}).click()
+    const alternate=page.locator('.bh-picker .rx-product-row').filter({hasText:'BB-BUCM250'})
     assert.ok(await alternate.isVisible())
     await alternate.getByRole('button',{name:'Add',exact:true}).click()
     assert.ok(await alternate.locator('.rx-product-qty').isVisible())
     await page.locator('.bh-picker summary').first().click()
     assert.equal(await alternate.isVisible(),false)
+    const search = page.getByPlaceholder('Search products or ingredients')
+    await search.fill('purified water')
+    assert.ok(await primary.isVisible())
+    assert.match(await primary.locator('.bh-ingredients').innerText(), /purified water/)
+    assert.ok(await alternate.locator('.rx-product-qty').isVisible())
     assert.deepEqual(writes, [], 'No prescription or other API writes in smoke test')
     assert.deepEqual(errors, [], 'No browser errors')
     await context.close()

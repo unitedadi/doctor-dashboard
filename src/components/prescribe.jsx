@@ -1937,7 +1937,7 @@ function PrescribeView({
                       className="rx-search-input"
                       value={query}
                       onChange={(event) => setQuery(event.target.value)}
-                      placeholder={`Search ${activeProductCatalog.label.toLowerCase()} products`}
+                      placeholder={productCatalogKey === BH.key ? "Search products or ingredients" : `Search ${activeProductCatalog.label.toLowerCase()} products`}
                     />
                   </div>
                   <div className="rx-track-tabs rx-product-source-tabs">
