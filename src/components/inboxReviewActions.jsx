@@ -10,6 +10,9 @@ import {
 
 export default function InboxReviewActions({ task, onResolved, onRefresh }) {
   const [note, setNote] = useState('');
+  const [reviewDob, setReviewDob] = useState('');
+  const [needsRefresh, setNeedsRefresh] = useState(false);
+  const waitingForInfo = task.raw?.review_status === 'INFO_REQUESTED';
   const [prescriptionId, setPrescriptionId] = useState(task.raw?.related_prescriptions?.length === 1 ? task.raw.related_prescriptions[0].prescription_id : '');
   const [busy, setBusy] = useState(false);
   const [intakeAction, setIntakeAction] = useState('');
@@ -91,12 +94,14 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
     setBusy(true);
     setIntakeAction(approveOrder ? 'approve' : 'save');
     try {
-      await fetchJson(`${API_BASE}/doctor/purchase-reviews/${encodeURIComponent(task.orderId)}/complete-intake`, {
+      const result = await fetchJson(`${API_BASE}/doctor/purchase-reviews/${encodeURIComponent(task.orderId)}/complete-intake`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(built.payload),
       });
-      if (approveOrder) {
+      if (result.status === 'PATIENT_MATCH_REQUIRED') {
+        onResolved?.(task.id); onRefresh?.();
+      } else if (approveOrder) {
         onResolved?.(task.id);
       } else {
         onRefresh?.();
@@ -142,20 +147,38 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (err) { setError(err.message); }
   };
+  const decide = async (action) => {
+    if (busy || needsRefresh || !note.trim()) return;
+    setBusy(true); setError('');
+    try {
+      await fetchJson(`${API_BASE}/doctor/purchase-reviews/${encodeURIComponent(task.orderId)}/decision`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ doctor_id: DOCTOR_ID, version: task.raw.review_version, action, note: note.trim() })
+      });
+      onRefresh?.();
+      if (['reject','no_answer'].includes(action)) onResolved?.(task.id);
+      setNote('');
+    } catch (err) {
+      setError(`${err.message}. Refresh this order to check its saved status before trying again.`);
+      setNeedsRefresh(true);
+    } finally { setBusy(false); }
+  };
   const approve = async () => {
     if (busy) return;
     setBusy(true); setError('');
     try {
       await fetchJson(`${API_BASE}/doctor/purchase-reviews/${encodeURIComponent(task.orderId)}/approve`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ doctor_id: DOCTOR_ID, version: task.raw.review_version })
+        body: JSON.stringify({ doctor_id: DOCTOR_ID, version: task.raw.review_version, ...(reviewDob ? { date_of_birth: reviewDob } : {}) })
       });
       onResolved?.(task.id);
     } catch (err) {
       const messages = {
+        prescription_pdf_configuration_required: 'The doctor signing details are unavailable. The prescription has not been approved. Please ask the clinic administrator to check them.',
         order_already_has_prescription: 'This order already has a prescription. Refreshing the inbox.',
         purchase_review_changed: 'This review changed. Refresh the inbox before trying again.',
-        patient_profile_incomplete: 'Patient details are incomplete. Open the chart and complete the required patient details before approving.'
+        patient_profile_incomplete: 'Patient details are incomplete. Enter the missing date of birth here, or complete any other missing details in the chart.',
+        invalid_patient_date_of_birth: 'Enter a valid date of birth for a patient aged 18 or older.'
       };
       setError(messages[err.message] || err.message);
       if (err.message === 'order_already_has_prescription') onResolved?.(task.id);
@@ -192,7 +215,7 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
               onChange={(event) => onSelectMember(event.target.value)}
               disabled={busy || (lockedToMember && members.length <= 1)}
             >
-              {!lockedToMember && <option value="">Add a new patient</option>}
+              {!lockedToMember && <option value="">Match by name and mobile / ask Ops</option>}
               {members.map((member) => (
                 <option key={member.patient_id} value={member.patient_id}>
                   {member.name || 'Unnamed member'}{member.date_of_birth ? ` · DOB ${member.date_of_birth}` : ''}{member.missing_fields?.length ? ' (details incomplete)' : ''}
@@ -266,7 +289,10 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
       {task.raw.delivered_at && <p role="note">This order was already delivered. Check its existing prescription records first; do not create a duplicate simply to clear this task.</p>}
       {task.raw.has_document && <button type="button" className="clinical-secondary-action" onClick={openDocument}>View uploaded prescription</button>}
       {error && <p role="alert">{error}</p>}
-      <button className="clinical-primary-action" type="button" disabled={busy} onClick={approve}>{busy ? 'Approving…' : 'Approve'}</button>
+      {!task.raw.patient_date_of_birth && <label>Missing date of birth (DD/MM/YYYY)
+        <input type="text" inputMode="numeric" placeholder="DD/MM/YYYY" value={reviewDob} onChange={e => setReviewDob(e.target.value)} disabled={busy || needsRefresh || waitingForInfo} />
+      </label>}
+      <button className="clinical-primary-action" type="button" disabled={busy || needsRefresh || waitingForInfo || (!task.raw.patient_date_of_birth && !reviewDob)} onClick={approve}>{busy ? 'Approving…' : 'Approve'}</button>
     </> : <form onSubmit={submit}>
         <p>This visit is still open. Confirm whether a later prescription covers its medication decision.</p>
         <label>Prescription covering this visit<select value={prescriptionId} onChange={e => setPrescriptionId(e.target.value)} required>
@@ -279,5 +305,17 @@ export default function InboxReviewActions({ task, onResolved, onRefresh }) {
       {error && <p role="alert">{error}</p>}
       <button className="clinical-primary-action" type="submit" disabled={busy || !prescriptionId}>{busy ? 'Saving…' : 'Confirm and clear this visit'}</button>
     </form>}
+    {(purchase || intake) && <div className="inbox-review-decisions">
+      {waitingForInfo && <p role="status">Waiting for an answer: {task.raw.requested_info}</p>}
+      <label>{waitingForInfo ? 'Patient answer' : 'Review note or information requested'}
+        <textarea value={note} onChange={e => setNote(e.target.value)} maxLength={2000} rows={3} disabled={busy || needsRefresh} />
+      </label>
+      {waitingForInfo ? <button type="button" disabled={busy || needsRefresh || !note.trim()} onClick={() => decide('answer_info')}>Record answer</button> : <>
+        <button type="button" disabled={busy || needsRefresh || !note.trim()} onClick={() => decide('reject')}>Reject</button>
+        <button type="button" disabled={busy || needsRefresh || !note.trim()} onClick={() => decide('request_more_info')}>Request Info</button>
+        <button type="button" disabled={busy || needsRefresh || !note.trim()} onClick={() => decide('no_answer')}>No Answer</button>
+      </>}
+      <p>Request Info keeps the review open. No Answer creates an Ops callback. Rejection blocks dispensing.</p>
+    </div>}
   </section>;
 }

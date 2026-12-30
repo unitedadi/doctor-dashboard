@@ -1,3 +1,6 @@
+import LabReportActions from "./labReportActions.jsx";
+import { mergePatientNotes, noteSourceLabel } from "../lib/patientNotes.js";
+import NoteVersions from "./NoteVersions.jsx";
 import PrescriptionItems from "./PrescriptionItems.jsx";
 import { BHealthPhoto } from "./BHealthPhoto.js";
 import PatientDemographics from "./patientDemographics.jsx";
@@ -69,24 +72,32 @@ function formatDateTime(value) {
   }).format(date);
 }
 
-async function downloadLabReport(reportUrl) {
-  if (!reportUrl) return;
-  const response = await authFetch(reportUrl.startsWith("http") ? reportUrl : `${API_BASE}${reportUrl}`);
-  if (!response.ok) throw new Error("Could not open the lab report.");
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = "lab-results.pdf";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+function PrescriptionPdfButton({ prescription, doctorId }) {
+  const [error, setError] = useStatePC("");
+  const [opening, setOpening] = useStatePC(false);
+  async function open() {
+    if (opening) return;
+    setOpening(true); setError("");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const url = new URL(`${API_BASE}${prescription.pdf_url}`, window.location.origin);
+      url.searchParams.set("doctor_id", doctorId || DOCTOR_ID);
+      const response = await authFetch(url.toString());
+      if (!response.ok) throw new Error("Could not open prescription PDF. Please try again.");
+      const blobUrl = URL.createObjectURL(await response.blob());
+      if (tab) tab.location.href = blobUrl;
+      else { const link = document.createElement("a"); link.href = blobUrl; link.download = "prescription.pdf"; link.click(); }
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch (e) { tab?.close(); setError(e.message); }
+    finally { setOpening(false); }
+  }
+  return <div><button type="button" disabled={opening} onClick={open}>{opening ? "Opening…" : "Open prescription PDF"}</button>{error && <p role="alert">{error}</p>}</div>;
 }
 
 function LabRequestsSummary({ requests }) {
   const items = asArray(requests);
-  if (!items.length) return null;
+  if (!items.length) return <ChartSection title="Lab requests"><p>No lab requests yet.</p></ChartSection>;
   return (
     <ChartSection title="Lab requests" subtitle="Tests prescribed by the doctor and their current journey state.">
       <div className="patient-lab-request-list">
@@ -103,9 +114,7 @@ function LabRequestsSummary({ requests }) {
                 {request.doctor_note ? <p>Doctor note: {request.doctor_note}</p> : null}
               </div>
               {request.report_url ? (
-                <button type="button" className="btn-ghost" onClick={() => downloadLabReport(request.report_url).catch((err) => window.alert(err.message))}>
-                  Download results
-                </button>
+                <LabReportActions url={request.report_url} />
               ) : null}
             </article>
           );
@@ -115,18 +124,26 @@ function LabRequestsSummary({ requests }) {
   );
 }
 
-function LabResultHandoffs({ reports }) {
+function LabResultHandoffs({ reports, consultations }) {
   const items = asArray(reports);
-  if (!items.length) return null;
   return (
-    <ChartSection title="Shared lab results" subtitle="Reports shared for this patient's consultations.">
+    <ChartSection title="Shared lab results" subtitle="Lab reports and booked results consultations.">
+      {!items.length && <p>No lab reports yet.</p>}
+      {asArray(consultations).map(visit => (
+        <details key={visit.consultation_id} className="patient-lab-request">
+          <summary>Lab results consultation · {formatDateTime(visit.slot_start_ts)}</summary>
+          <div>
+            <strong>{titleCase(visit.status)} · Lab review</strong>
+            <span>{formatDateTime(visit.slot_start_ts)} · Dubai time</span>
+            <span>Consultation {visit.consultation_id}</span>
+          </div>
+        </details>
+      ))}
       <div className="patient-lab-request-list">
         {items.map((report) => (
           <article className="patient-lab-request" key={report.note_id}>
             <div><strong>Lab report · {report.order_id}</strong><span>{formatDateTime(report.created_at)}</span></div>
-            <button type="button" className="btn-ghost" onClick={() => downloadLabReport(report.report_url).catch((err) => window.alert(err.message))}>
-              Download results
-            </button>
+            <LabReportActions url={report.report_url} />
           </article>
         ))}
       </div>
@@ -1144,12 +1161,15 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
 
   useEffectPC(() => {
     setNotes(asArray(chart?.notes));
+  }, [chart?.notes]);
+
+  useEffectPC(() => {
     setDraft("");
     setCategory("CLINICAL_NOTE");
     setComposing(false);
     setSaved(false);
     setError("");
-  }, [chart?.patient?.id, chart?.notes]);
+  }, [chart?.patient?.id]);
 
   const save = async () => {
     const noteText = draft.trim();
@@ -1165,8 +1185,7 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
         note_category: category,
         context_type: contextType || "SCHEDULE",
       });
-      const nextNotes = [data.note, ...notes];
-      setNotes(nextNotes);
+      setNotes(current => mergePatientNotes([data.note], current));
       setDraft("");
       setSaved(true);
       setComposing(false);
@@ -1178,28 +1197,28 @@ function DoctorNotesCompact({ chart, contextType, onNoteSaved }) {
     }
   };
 
-  const latestNote = notes[0];
 
   return (
     <div className="appointment-clinical-block">
       <div className="appointment-clinical-head">
         <div>
-          <span>Doctor notes</span>
-          <strong>{latestNote ? "Latest note" : "No notes yet"}</strong>
+          <span>Patient notes timeline</span>
+          <strong>{notes.length ? `${notes.length} notes` : "No notes yet"}</strong>
         </div>
         <button type="button" className="btn-ghost" onClick={() => setComposing((value) => !value)}>
           {composing ? "Cancel" : "Add note"}
         </button>
       </div>
-      {latestNote ? (
-        <article className="appointment-note-preview">
+      {notes.map(latestNote => (
+        <article className="appointment-note-preview" key={latestNote.note_id}>
           <div>
             <strong>{latestNote.actor?.display_name || "Clinical team"}</strong>
-            <span>{noteCategoryLabel(latestNote.note_category)} · {formatDateTime(latestNote.created_at)}</span>
+            <span>{noteSourceLabel(latestNote.source)} · {noteCategoryLabel(latestNote.note_category)} · {formatDateTime(latestNote.created_at)}</span>
           </div>
           <p>{latestNote.note_text}</p>
+          <NoteVersions note={latestNote} />
         </article>
-      ) : null}
+      ))}
       {composing ? (
         <div className="appointment-note-composer">
           <NoteCategoryPicker value={category} onChange={setCategory} compact />
@@ -1298,7 +1317,7 @@ function TaskClinicalCard({
               <strong>{prescriptionStatusLabel(latestPrescription)}</strong>
             </div>
             {latestPrescription.can_amend ? (
-              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button>
+              <button type="button" className="btn-ghost" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button>
             ) : null}
           </div>
           <div className="appointment-summary-row">
@@ -1596,10 +1615,13 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
 
   useEffectPC(() => {
     setNotes(asArray(chart?.notes));
+  }, [chart?.notes]);
+
+  useEffectPC(() => {
     setDraft("");
     setCategory("CLINICAL_NOTE");
     setSaved(false);
-  }, [chart?.patient?.id, chart?.notes]);
+  }, [chart?.patient?.id]);
 
   const save = async () => {
     const noteText = draft.trim();
@@ -1615,8 +1637,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
         note_category: category,
         context_type: contextType || "PATIENT_CHART",
       });
-      const nextNotes = [data.note, ...notes];
-      setNotes(nextNotes);
+      setNotes(current => mergePatientNotes([data.note], current));
       setDraft("");
       setSaved(true);
       onNoteSaved?.(data.note);
@@ -1628,7 +1649,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
   };
 
   return (
-    <ChartSection title="Doctor notes" subtitle="Internal clinical handover and follow-up context." className="doctor-notes-section">
+    <ChartSection title="Patient notes timeline" subtitle="Clinical, consultation and Ops notes, newest first." className="doctor-notes-section">
       <div className="doctor-note-composer">
         <NoteCategoryPicker value={category} onChange={setCategory} categories={categories} />
         <textarea value={draft} onChange={(event) => { setDraft(event.target.value); setSaved(false); }} placeholder="Add a concise internal note..." maxLength={4000} rows={3} />
@@ -1640,13 +1661,13 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
       {error ? <div className="doctor-note-error">{error}</div> : null}
       {notes.length ? (
         <div className="doctor-note-list">
-          {notes.slice(0, 8).map((note) => (
+          {notes.map((note) => (
             <article className="doctor-note-card" key={note.note_id}>
               <div className="doctor-note-meta">
                 <strong>{note.actor?.display_name || "Clinical team"}</strong>
-                <span>{noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatDateTime(note.created_at)}</span>
+                <span>{noteSourceLabel(note.source)} · {noteCategoryLabel(note.note_category)} · {actorRoleLabel(note.actor?.actor_type)} · {formatDateTime(note.created_at)}</span>
               </div>
-              <p>{note.note_text}</p>
+              <p>{note.note_text}</p><NoteVersions note={note} />
             </article>
           ))}
         </div>
@@ -1658,7 +1679,7 @@ function DoctorNotes({ chart, contextType, onNoteSaved }) {
 }
 
 function Timeline({ events }) {
-  const list = asArray(events).slice(0, 12);
+  const list = asArray(events);
   if (!list.length) return <EmptyInline>No clinical timeline yet.</EmptyInline>;
   return (
     <div className="patient-care-timeline">
@@ -1707,6 +1728,7 @@ function ClinicalActionTrail({ events }) {
 }
 
 function HubPatientChart({
+  onNoteSaved,
   chart,
   lifecycle,
   medication,
@@ -1837,19 +1859,13 @@ function HubPatientChart({
                 <PrescriptionTitle prescription={latestPrescription} />
                 <em>{[prescriptionStatusLabel(latestPrescription), formatMoneyFils(latestPrescription.amount_fils), formatShortDate(latestPrescription.issued_at)].filter(Boolean).join(" · ")}</em>
               </div>
-              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Re-issue</button> : null}
+              {latestPrescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, latestPrescription)}>Edit prescription</button> : null}
             </div>
           ) : null}
         </section>
 
         <section className="hub-chart-column hub-chart-notes">
-          <div className="hub-chart-section-label">Doctor notes</div>
-          {asArray(chart.notes).length ? asArray(chart.notes).slice(0, 2).map((note, index) => (
-            <div className="hub-chart-note" key={note.note_id || note.id || `${note.created_at}-${index}`}>
-              <span>{note.actor?.display_name || "Clinical team"} · {formatDateTime(note.created_at)}</span>
-              <p>{note.note_text}</p>
-            </div>
-          )) : <EmptyInline>No doctor notes yet.</EmptyInline>}
+          <DoctorNotes chart={chart} contextType="PATIENT_HUB" onNoteSaved={onNoteSaved} />
         </section>
       </div>
 
@@ -1940,12 +1956,12 @@ function PatientChart({
   const quickConsultChart = isQuickConsultChart(chart, context);
   const recordOutcomeAction = isRecordOutcomeAction(nextAction) ? nextAction : null;
   const recordOutcomeAppointmentId = contextAppointmentId(context, chart);
-  const saveNoteLocally = (note) => setChart((current) => ({ ...current, notes: [note, ...asArray(current?.notes)] }));
+  const saveNoteLocally = (note) => setChart((current) => current?.patient?.id === note.patient_id ? ({ ...current, notes: mergePatientNotes([note], asArray(current?.notes)) }) : current);
   const refreshChart = () => {
     if (!chart?.patient?.id) return Promise.resolve();
     return fetchPatientChart(chart.patient.id, true)
       .then((data) => {
-        setChart(data);
+        setChart(current => current?.patient?.id === data.patient?.id ? { ...data, notes: mergePatientNotes(data.notes, current.notes) } : current);
         onChartLoaded?.(data);
       })
       .catch(() => undefined);
@@ -1998,6 +2014,7 @@ function PatientChart({
           latestPrescription={latestPrescription}
           appointmentId={context?.appointment?.id}
         />
+        <DoctorNotes chart={chart} contextType="SCHEDULE" onNoteSaved={saveNoteAndRefreshChart} />
       </div>
     );
   }
@@ -2006,6 +2023,7 @@ function PatientChart({
     return (
       <div className={`patient-chart-unified patient-chart-${mode} focus-${focus}`}>
         <TaskClinicalCard
+          onNoteSaved={saveNoteAndRefreshChart}
           chart={chart}
           lifecycle={lifecycle}
           latestPrescription={latestPrescription}
@@ -2168,7 +2186,7 @@ function PatientChart({
           </ChartSection>
         ) : null}
 
-        <LabResultHandoffs reports={chart.lab_result_handoffs} />
+        <LabResultHandoffs reports={chart.lab_result_handoffs} consultations={chart.lab_result_consultations} />
         <PatientTreatmentGuides
           patientId={chart.patient?.id || patientId}
           guides={chart.treatment_guides}
@@ -2208,15 +2226,19 @@ function PatientChart({
               {prescriptions.length ? (
                 <div className={focusedMode ? "patient-care-subsection" : ""}>
                   {focusedMode ? <h4>Latest prescription</h4> : null}
+                  {onPrescribe && <button type="button" className="btn-ghost" onClick={() => onPrescribe({patientId: patient.id, customerId: patient.customer_id, trackKey, mode: "direct", consultationId: null, chart})}>New prescription / add items</button>}
+                  <p>Prescriptions can be corrected until dispatch. Every earlier version stays in this file.</p>
                   <div className="patient-medication-list">
-                    {prescriptions.slice(0, focusedMode ? 1 : 6).map((prescription) => (
+                    {prescriptions.map((prescription) => (
                       <div key={prescription.id} className="patient-medication-row">
                         <div>
                           <PrescriptionTitle prescription={prescription} />
                           <p>{[prescriptionStatusLabel(prescription), prescription.rx_number, formatMoneyFils(prescription.amount_fils), prescription.issued_at ? `Issued ${formatDateTime(prescription.issued_at)}` : ""].filter(Boolean).join(" · ")}</p>
+                          {prescription.amendment_blocked_reason === "prescription_dispatched" ? <p>Dispatched · editing locked</p> : null}
                           {prescription.withdrawal?.reason ? <p>Withdrawn: {prescription.withdrawal.reason}</p> : null}
                         </div>
-                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Re-issue</button> : null}
+                        {prescription.pdf_url ? <PrescriptionPdfButton prescription={prescription} doctorId={patientPayload.doctor_id} /> : null}
+                        {prescription.can_amend ? <button type="button" onClick={() => onAmendPrescription?.(patientPayload, prescription)}>Edit prescription</button> : null}
                         {prescription.can_withdraw ? <WithdrawPrescriptionButton prescription={prescription} onWithdrawn={refreshChart} /> : null}
                       </div>
                     ))}
