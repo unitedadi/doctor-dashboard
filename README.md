@@ -60,23 +60,57 @@ and cleanup when leaving Schedule. Authentication bypass is limited to this loca
 
 ## Dev/test environment
 
-Status: local synthetic qualification; hosted Dev sign-in is not provisioned. Production main and PR 37 remain held. Dedicated integration target: `staging/lifestyle-rx`, with automatic Vercel deployment disabled for it and `codex/lifestyle-rx-devtest`.
+This is Engineer's **isolated local synthetic copy** of the staging source. Do not use shared Dev data, api-staging, Key Vault, hosted previews or production endpoints. No hosted environment or firewall change is required. Production authentication remains unchanged.
 
-Optional staging API: https://api-staging.dardoc.com (verify dataset and outbound isolation before use). The committed development and test configurations target loopback and defaults to the development-only `mp_engineer_dev` workspace. The local synthetic backend is http://127.0.0.1:3991. Do not enable a bypass against shared Dev before dataset and outbound isolation are verified.
+Check out these repositories as siblings: RealBackend (`dev`), doctor-dashboard, dardoc-ops-portal and dardoc-checkout (`staging/lifestyle-rx`), and dardoc-web-next (`lifestyle-rx-staging`). Use Node 24, Docker and locked `npm ci` dependencies in each repository. Install the Playwright Chromium dependency, or use `/usr/bin/chromium` on Linux.
 
-Seed from the RealBackend README, heading **Dev/test environment**. Doctor: **Dr. Engineer Test (dev)**, `engineer_dev_doctor`, doctor-engineer@example.com. Ops: **Engineer Ops Test (dev)**, `engineer_dev_ops_user`, ops-engineer@example.com. No real identities or patient examples are required.
-
-For the guarded local doctor sign-in, start the RealBackend synthetic server with its egress preload, then run:
+From RealBackend:
 
 ```sh
-VITE_DEVTEST_SIGN_IN=true VITE_API_BASE=http://127.0.0.1:3991 VITE_API_PROXY_TARGET=http://127.0.0.1:3991 npm run dev -- --host 127.0.0.1 --port 3992
+python3 scripts/devtest/bootstrap.py
+DEVTEST_DOCTOR_UI_REPO=../doctor-dashboard \
+DEVTEST_OPS_UI_REPO=../dardoc-ops-portal \
+DEVTEST_WEBSITE_REPO=../dardoc-web-next \
+DEVTEST_CHECKOUT_REPO=../dardoc-checkout \
+DEVTEST_WITH_PHARMACIST=true \
+node --require ./scripts/devtest/no-egress.cjs scripts/devtest/run.mjs
 ```
 
-Enter the process-supplied Dev secret at use time. The backend verifies it and returns a 15-minute opaque token held in browser memory. No secret is read from a VITE variable or included in the build. The frontend refuses this path outside development, on public hosts, or with a nonloopback backend; production keeps Clerk. The synthetic backend separately refuses production, mixed data and missing egress protection.
+Use absolute peer paths (or resolve the relative examples before invocation). The runner starts the actual local API, Doctor/Ops/website/checkout code, PostgreSQL and a synthetic Mongo directory. Bootstrap creates an owned, empty schema on loopback 55432. Each run creates a fresh uniquely named `lifestyle_rx_synthetic_run_*` database, copies **schema only**, verifies empty identity/order tables, then runs the idempotent synthetic seed. The seed runs before commerce fixtures; no production or Dev row is read or copied. Synthetic pharmacy fixtures are created only inside that disposable lifecycle. PostgreSQL and Mongo run databases are removed on success or failure. No workers or delivery consumers are started.
 
-Hosted secret-store binding remains unavailable; required Dev-only secret name is `DEVTEST_SIGN_IN_SECRET`, not provisioned by this task. The standalone RealBackend usage runner generates its secret in memory and needs no saved credential. Never put a secret in this README.
+| Piece | Loopback URL |
+|---|---|
+| RealBackend | http://127.0.0.1:3991 |
+| Doctor copy | http://127.0.0.1:3992 |
+| Ops copy | http://127.0.0.1:3993 |
+| Website copy | http://127.0.0.1:3994/weight-loss-rx/wegovy |
+| Checkout copy | http://127.0.0.1:3995/c/<synthetic-intent> |
+| Pharmacist copy (optional flag above) | http://127.0.0.1:3996/pharmacy-ops |
+| Payment double | http://127.0.0.1:3997 |
 
-Payment simulations: from RealBackend, `node --test scripts/devtest/payments.test.mjs`. These model invoices and retries without contacting Stripe; they are not Stripe test-mode provider proof.
+For interactive use add `--serve`. Supply `DEVTEST_SIGN_IN_SECRET` through a local process secret manager (at least 32 characters); never commit or print its value. With no supplied value, the automated runner generates it in memory and drives the sign-ins itself. Stop the runner with Ctrl-C to shut down its child processes and delete its run databases.
+
+Synthetic users: **Dr. Engineer Test (dev)** (`engineer_dev_doctor`, doctor-engineer@example.com), **Engineer Ops Test (dev)** (`engineer_dev_ops_user`, ops-engineer@example.com), **Engineer Pharmacist Test (dev)** (`engineer_dev_pharmacist_user`, pharmacist-engineer@example.com). The synthetic patient household is `engineer_dev_customer`, with separate Alex/Blair profiles and example.com contacts. The US 555 test number is invented and no delivery is allowed.
+
+Doctor sign-in uses the local secret form. Ops uses HTTP Basic username `engineer_dev_ops_user` and the same local secret; the pharmacist copy uses `engineer_dev_pharmacist_user`. The backend issues short-lived opaque sessions, stores only their hashes in memory, and accepts only fixed synthetic identities under the local guards. The server-side Ops proxy holds its backend token; no secret is built into a public bundle. A pharmacist retains pharmacy-only access and is refused privileged RX/subscription actions.
+
+Payment mode is **simulation**, not genuine Stripe TEST mode. No live payment key or provider is used. The local provider double accepts the SDK requests on loopback, preserves idempotency and sends a signed synthetic webhook through the actual backend handler. The stateful subscription model covers one/two skipped cycles, preserved month-end billing anchors, early/automatic resume, history, processing and retry behavior. Run in RealBackend:
+
+```sh
+node --test scripts/devtest/payments.test.mjs scripts/devtest/network-guard.test.mjs
+npx vitest run --config vitest.devtest.config.ts
+node --test scripts/devtest/disposable.test.mjs
+```
+
+Safety is fail-closed: explicit flags are off by default; local test builds refuse production/shared targets; exact loopback endpoint/host allowlists apply; production refuses test sign-in; live/unknown Stripe keys are refused; provider credentials are excluded. The no-egress preload blocks remote sockets, remote fetches and redirects; browser verification aborts nonloopback requests. Website CSP in isolated mode permits only the local checkout/payment double. No email, SMS, WhatsApp or live provider request is delivered. Do not point these flags or identities at any shared database.
+
+Screenshots and sanitized logs are published in [doctor-dashboard proof/lrx-usage](https://github.com/unitedadi/doctor-dashboard/tree/proof/lrx-usage), under `isolated-setup/`, `isolated-website/`, `isolated-old-ops-links/` and `isolated-env-check/`. No videos. Local proof does not authorize a release or satisfy production deployment gates. All production changes ship together later; never queue 105 for this verification.
+
+### Doctor checks
+
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test` runs the unit/browser tests. Run every `scripts/check-*.mjs` with the same browser variable. Those regression tools intercept their synthetic API boundary and block nonlocal requests; the main isolated usage runner instead exercises the actual local backend. Development defaults point at loopback, and development/staging target checks refuse production and shared Dev URLs. `VITE_DEVTEST_SIGN_IN=true` is set only by the local runner.
+
+Staging branch guards apply regardless of the build mode: a production endpoint is refused. This source branch is held for review; its hosted deployment is disabled, and no shared hosted configuration or alias was changed.
 
 Verification: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm test`, `npm run build:dev`; paired notes journey from RealBackend with `PATIENT_NOTES_UI_REPO` pointing here. Screenshots and results are in `docs/proof/devtest-20261229/`. The real local frontend sign-in and synthetic Patient hub pass. Shared hosted doctor login and paid Direct Purchase approval remain incomplete.
 
@@ -101,3 +135,7 @@ Screenshots only: `/workspace/lrx-usage-videos/lrx-review-actions/`, also publis
 ## Direct Purchase prescription PDF
 
 The patient file exposes authenticated **Open prescription PDF** controls for stored Direct Purchase prescriptions and retains the complete prescription list. Opening uses the existing signed-in API token and an object URL, with no token in a document URL. The paired RealBackend `scripts/devtest/prescription-usage.mjs` drives the real synthetic sign-in, purchase approval, chart, PDF and refresh journey. The local memory-only doctor session requires signing in again after refresh; the test then reopens the same persisted patient file. No production auth or routing is changed. Automatic Vercel deployment is disabled for this feature branch, which targets the existing `staging/lifestyle-rx` integration branch.
+
+### Hosted test-copy qualification (29 December 2026)
+
+Hosted use is currently blocked: no existing compatible isolated PostgreSQL/Mongo backend host or database binding was available through the inspected hosting access. Vercel frontend preview access alone does not provide that backend. The test profiles deliberately reject hosted environments and production/shared service overrides until a dedicated isolated host is provisioned and explicitly allowlisted. Do not relax the guards or point a preview at shared Dev. The old May dardoc-web-portal project and dardoc-web-staging.vercel.app alias must remain unchanged. See doctor-dashboard proof/lrx-usage, hosted-test-copy/README.md, for the exact capability checks and blocked browser verification.

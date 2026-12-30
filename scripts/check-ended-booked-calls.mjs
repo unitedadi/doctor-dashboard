@@ -40,13 +40,13 @@ function appointment(id, name, time, date, doctorId, source) {
 }
 try {
   await until(() => fetch(origin).then(r => r.ok).catch(() => false), 'local test server')
-  browser = await chromium.launch({ channel: 'chromium' })
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{channel:'chromium'})
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
   const page = await context.newPage()
   const errors = []
   const writes = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.clock.install({ time: new Date('2026-12-02T11:30:00Z') })
+  await page.clock.install({ time: new Date('2026-12-02T11:29:59Z') })
   await page.clock.pauseAt(new Date('2026-12-02T11:30:00Z'))
   const fixtures = (date) => [
     appointment('ended', 'Ended Booking', '14:00', date, 'doctor_sami_dev', 'quickwlp'),

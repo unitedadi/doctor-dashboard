@@ -39,7 +39,7 @@ let completed=false;
 try{
  for(let i=0;i<300;i++){if(server.exitCode!==null)throw Error(serverOutput);if(await fetch(origin).then(r=>r.ok).catch(()=>false))break;await delay(25);}
  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'/usr/bin/chromium'});
- const context=await browser.newContext({viewport:{width:1440,height:1000},recordVideo:{dir:output,size:{width:1440,height:1000}}});
+ const context=await browser.newContext({viewport:{width:1440,height:1000}});
  await context.route('**/*',async route=>{
   const req=route.request(),url=new URL(req.url());
   if(url.origin!==origin){forbidden.push(url.hostname);return route.abort();}
@@ -102,6 +102,6 @@ try{
  await page.screenshot({path:`${output}/chat-fresh-history.png`});
  assert.deepEqual(errors,[]);assert.ok(forbidden.every(host=>['fonts.googleapis.com','fonts.gstatic.com'].includes(host)));
  await context.close();
- await writeFile(`${output}/results.json`,JSON.stringify({result:'PASS',environment:'local synthetic API harness, no shared staging or production',initialNotes:108,saves:saved,chartReads:reads.length,modes:['full','task','hub','appointment','chat'],screenshots:bridge?12:11,video:true,actualBackendCompletion:completed,blockedExternalRequests:forbidden,deliveredExternalRequests:0,limitations:[bridge?'Actual completion service and PostgreSQL note/history writes are exercised through a loopback-only test bridge; external integrations are mocked.':'Consultation completion is covered by the separate actual-service PostgreSQL suite; browser API responses are mocked.','No shared Doctor Portal staging exists.','Samah example IDs are not supplied.']},null,2));
+ await writeFile(`${output}/results.json`,JSON.stringify({result:'PASS',environment:'local synthetic API harness, no shared staging or production',initialNotes:108,saves:saved,chartReads:reads.length,modes:['full','task','hub','appointment','chat'],screenshots:bridge?12:11,video:false,actualBackendCompletion:completed,blockedExternalRequests:forbidden,deliveredExternalRequests:0,limitations:[bridge?'Actual completion service and PostgreSQL note/history writes are exercised through a loopback-only test bridge; external integrations are mocked.':'Consultation completion is covered by the separate actual-service PostgreSQL suite; browser API responses are mocked.','No shared Doctor Portal staging exists.','Samah example IDs are not supplied.']},null,2));
  console.log(`PASS: all five note surfaces, 108+ notes, saving, refresh, source labels, fresh chat and version history. Proof: ${output}`);
 }catch(e){console.error(e);process.exitCode=1;}finally{await browser?.close();server.kill();await rm(harness,{recursive:true,force:true});}

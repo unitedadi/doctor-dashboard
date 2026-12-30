@@ -43,7 +43,7 @@ try {
     if (server.exitCode !== null) throw new Error(serverOutput)
     return fetch(origin).then(r => r.ok).catch(() => false)
   }, 'local test server')
-  browser = await chromium.launch({ channel: 'chromium' })
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{channel:'chromium'})
   for (const source of ['quickwlp', 'rx']) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
     const page = await context.newPage()
